@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K.Noor Tools: simple offline apps for small businesses</title>
+<meta name="description" content="K.Noor Tools makes simple Windows and offline apps for small businesses worldwide. Free K.Noor Downloader and the K.Noor Salon booking app.">
+<link rel="icon" href="favicon.ico">
+<style>
+:root{
+  --brand:#0f9a7e; --brand-d:#0b7562; --brand-l:#e6f6f2;
+  --ink:#14211e; --muted:#5b6b67; --line:#e3ebe9; --bg:#fbfdfc; --card:#fff;
+  --gold:#c98a1b; --r:16px; --shadow:0 1px 2px rgba(20,33,30,.06),0 8px 24px rgba(20,33,30,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 "Segoe UI",system-ui,-apple-system,"Noto Sans Arabic",Tahoma,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--brand-d)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+/* nav */
+header{position:sticky;top:0;z-index:10;background:rgba(251,253,252,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:24px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;white-space:nowrap;color:var(--ink);text-decoration:none}
+.logo span{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;font-size:18px}
+.links{display:flex;gap:20px;margin-inline-start:auto}
+.links a{color:var(--muted);text-decoration:none;font-size:15px}
+.links a:hover{color:var(--ink)}
+.lang{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;font:inherit;font-weight:600}
+.btn-p{background:var(--brand);color:#fff}.btn-p:hover{background:var(--brand-d)}
+.btn-o{background:#fff;color:var(--ink);border-color:var(--line)}.btn-o:hover{border-color:var(--brand)}
+/* hero */
+.hero{padding:80px 0 56px;text-align:center}
+.pill{display:inline-block;background:var(--brand-l);color:var(--brand-d);font-size:14px;font-weight:600;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.15;margin:0 auto 18px;max-width:780px;letter-spacing:-.02em}
+.lead{font-size:19px;color:var(--muted);max-width:640px;margin:0 auto 30px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+/* sections */
+section{padding:64px 0}
+.sec-h{text-align:center;margin-bottom:40px}
+.sec-h h2{font-size:clamp(26px,3.5vw,36px);margin:0 0 8px;letter-spacing:-.01em}
+.sec-h p{color:var(--muted);margin:0}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;box-shadow:var(--shadow)}
+/* products */
+.prod{display:flex;flex-direction:column}
+.prod-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.prod-top img,.prod-top .ic{width:56px;height:56px;border-radius:14px}
+.prod-top .ic{display:grid;place-items:center;background:#fdf3e1;font-size:28px}
+.prod h3{margin:0;font-size:22px}
+.tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.tag-free{background:var(--brand-l);color:var(--brand-d)}
+.tag-paid{background:#fdf3e1;color:var(--gold)}
+.prod ul{padding:0;margin:4px 0 24px;list-style:none}
+.prod li{padding:6px 0 6px 28px;position:relative}
+[dir=rtl] .prod li{padding:6px 28px 6px 0}
+.prod li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--brand);font-weight:700}
+.prod .btns{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+/* features */
+.feat .ic{font-size:26px;margin-bottom:8px}
+.feat h4{margin:0 0 6px;font-size:17px}
+.feat p{margin:0;color:var(--muted);font-size:15px}
+/* pricing */
+.price{text-align:center;position:relative}
+.price.best{border:2px solid var(--brand)}
+.price .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--brand);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
+.price h3{margin:0 0 4px}
+.amt{font-size:40px;font-weight:800;margin:12px 0 0}
+.amt small{font-size:16px;font-weight:600;color:var(--muted)}
+.per{color:var(--muted);font-size:14px;margin-bottom:18px}
+.price ul{text-align:start;list-style:none;padding:0;margin:0 0 22px}
+.price li{padding:5px 0;border-bottom:1px dashed var(--line);font-size:15px}
+/* faq */
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin:10px 0 0}
+/* contact */
+.contact{background:var(--ink);color:#fff;border-radius:24px;padding:48px 28px;text-align:center}
+.contact h2{margin:0 0 8px;font-size:30px}
+.contact p{color:#b9c9c5;margin:0 0 24px}
+.wa{background:#25d366;color:#08331b}.wa:hover{background:#1fbe5b}
+footer{padding:36px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:64px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer p{margin:0;max-width:640px}
+@media (max-width:720px){.links{display:none}.lang{margin-inline-start:auto}.card{padding:22px}.hero{padding:56px 0 40px}section{padding:48px 0}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><nav>
+  <a class="logo" href="#"><span>K</span>K.Noor Tools</a>
+  <div class="links">
+    <a href="#apps" data-t="navApps">Apps</a>
+    <a href="#salon" data-t="navSalon">K.Noor Salon</a>
+    <a href="#pricing" data-t="navPrice">Pricing</a>
+    <a href="#faq" data-t="navFaq">FAQ</a>
+    <a href="#contact" data-t="navContact">Contact</a>
+  </div>
+  <button class="lang" id="lang" aria-label="Switch language">العربية</button>
+</nav></div></header>
+
+<main>
+<!-- HERO -->
+<div class="hero"><div class="wrap">
+  <div class="pill" data-t="pill">Simple tools for small businesses, everywhere</div>
+  <h1 data-t="h1">Simple apps that work even without internet</h1>
+  <p class="lead" data-t="lead">K.Noor Tools builds easy, offline-ready software for salons, shops and small teams. Pay once, keep your data on your own device.</p>
+  <div class="cta">
+    <a class="btn btn-p" href="#salon" data-t="ctaSalon">See K.Noor Salon</a>
+    <a class="btn btn-o" href="#apps" data-t="ctaFree">Free downloader</a>
+  </div>
+</div></div>
+
+<!-- APPS -->
+<section id="apps"><div class="wrap">
+  <div class="sec-h"><h2 data-t="appsH">Our apps</h2><p data-t="appsP">One free tool for everyone, and business apps made for Saudi shops.</p></div>
+  <div class="grid g2">
+
+    <div class="card prod">
+      <div class="prod-top">
+        <img src="assets/downloader.png" alt="">
+        <div><h3>K.Noor Downloader</h3><span class="tag tag-free" data-t="free">FREE</span></div>
+      </div>
+      <p data-t="dlP">Save videos from YouTube, Facebook and Instagram to your Windows PC. Paste a link and click Download.</p>
+      <ul>
+        <li data-t="dl1">Best, 1080p, 720p, 480p or MP3 audio</li>
+        <li data-t="dl2">Progress, speed and time left</li>
+        <li data-t="dl3">No ads, no account</li>
+        <li data-t="dl4">Open source on GitHub</li>
+      </ul>
+      <div class="btns">
+        <a class="btn btn-p" href="https://github.com/Noorit006/knoor-downloader/releases/latest" data-t="dlBtn">⬇ Download for Windows</a>
+        <a class="btn btn-o" href="https://github.com/Noorit006/knoor-downloader" data-t="srcBtn">Source code</a>
+      </div>
+      <p class="note" data-t="dlNote">Windows 10/11, 64-bit. Only download videos you own or have permission to download.</p>
+    </div>
+
+    <div class="card prod">
+      <div class="prod-top">
+        <div class="ic">✂️</div>
+        <div><h3>K.Noor Salon</h3><span class="tag tag-paid" data-t="paid">FOR BUSINESS</span></div>
+      </div>
+      <p data-t="slP">Booking and queue app for barbershops and salons. Customers pick a barber and a time; your counter sees everything live.</p>
+      <ul>
+        <li data-t="sl1">Bookings per barber in 20-minute slots</li>
+        <li data-t="sl2">Prayer-time breaks built in</li>
+        <li data-t="sl3">English, Arabic and Urdu</li>
+        <li data-t="sl4">Works offline, data stays in the salon</li>
+      </ul>
+      <div class="btns">
+        <a class="btn btn-p" href="#pricing" data-t="slBtn">See prices</a>
+        <a class="btn btn-o" href="#contact" data-t="demoBtn">Ask for a demo</a>
+      </div>
+    </div>
+
+  </div>
+</div></section>
+
+<!-- SALON FEATURES -->
+<section id="salon" style="background:#fff;border-block:1px solid var(--line)"><div class="wrap">
+  <div class="sec-h"><h2 data-t="salonH">K.Noor Salon: everything a barbershop needs</h2><p data-t="salonP">Set it up once with your barbers, services, prices and hours.</p></div>
+  <div class="grid g3">
+    <div class="card feat"><div class="ic">📅</div><h4 data-t="f1h">Online-style booking</h4><p data-t="f1p">Customers choose a service, a barber and a free slot. No double bookings.</p></div>
+    <div class="card feat"><div class="ic">🧾</div><h4 data-t="f2h">Counter screen</h4><p data-t="f2p">See today's bookings, walk-ins and who's next on a tablet or PC.</p></div>
+    <div class="card feat"><div class="ic">🕌</div><h4 data-t="f3h">Prayer times</h4><p data-t="f3p">Slots close automatically during prayer breaks you set.</p></div>
+    <div class="card feat"><div class="ic">💈</div><h4 data-t="f4h">Your barbers, your services</h4><p data-t="f4p">Add barbers, days off, services, durations and prices in SAR.</p></div>
+    <div class="card feat"><div class="ic">📊</div><h4 data-t="f5h">Daily report</h4><p data-t="f5p">Bookings and earnings for the day and for each barber.</p></div>
+    <div class="card feat"><div class="ic">💾</div><h4 data-t="f6h">Backup in one click</h4><p data-t="f6p">Save and restore your data. Nothing is stored on our servers.</p></div>
+  </div>
+</div></section>
+
+<!-- PRICING -->
+<section id="pricing"><div class="wrap">
+  <div class="sec-h"><h2 data-t="priceH">K.Noor Salon pricing</h2><p data-t="priceP">Pay once. No monthly subscription required.</p></div>
+  <div class="grid g3">
+    <div class="card price">
+      <h3 data-t="p1">Starter</h3>
+      <div class="amt">299 <small>SAR</small></div><div class="per" data-t="once">one-time</div>
+      <ul><li data-t="p1a">1 device</li><li data-t="p1b">Up to 4 barbers</li><li data-t="p1c">Setup over WhatsApp</li><li data-t="p1d">3 months of updates</li></ul>
+      <a class="btn btn-o" href="#contact" data-t="buy">Get started</a>
+    </div>
+    <div class="card price best">
+      <div class="badge" data-t="popular">Most popular</div>
+      <h3 data-t="p2">Salon</h3>
+      <div class="amt">499 <small>SAR</small></div><div class="per" data-t="once">one-time</div>
+      <ul><li data-t="p2a">Counter + customer screen</li><li data-t="p2b">Unlimited barbers</li><li data-t="p2c">Your logo and colours</li><li data-t="p2d">1 year of updates and support</li></ul>
+      <a class="btn btn-p" href="#contact" data-t="buy">Get started</a>
+    </div>
+    <div class="card price">
+      <h3 data-t="p3">Support plan</h3>
+      <div class="amt">149 <small>SAR</small></div><div class="per" data-t="yearly">per year, optional</div>
+      <ul><li data-t="p3a">All new versions</li><li data-t="p3b">Priority WhatsApp help</li><li data-t="p3c">Help moving to a new device</li><li data-t="p3d">Cancel any time</li></ul>
+      <a class="btn btn-o" href="#contact" data-t="ask">Ask us</a>
+    </div>
+  </div>
+  <p class="note" style="text-align:center" data-t="vat">Prices in Saudi riyals.</p>
+</div></section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:0"><div class="wrap" style="max-width:780px">
+  <div class="sec-h"><h2 data-t="faqH">Questions</h2></div>
+  <details><summary data-t="q1">Does it really work without internet?</summary><p data-t="a1">Yes. K.Noor Salon runs on your device and saves data there. You only need internet to download it and for updates.</p></details>
+  <details><summary data-t="q2">What devices do I need?</summary><p data-t="a2">Any Windows PC, laptop or tablet with a modern browser. Android tablets also work.</p></details>
+  <details><summary data-t="q3">Can I try it first?</summary><p data-t="a3">Yes. Message us on WhatsApp and we will show you a live demo with your salon's name.</p></details>
+  <details><summary data-t="q4">Is K.Noor Downloader really free?</summary><p data-t="a4">Yes, free and open source. Please use it only for videos you own or have permission to download.</p></details>
+  <details><summary data-t="q5">How do I pay?</summary><p data-t="a5">Contact us on WhatsApp. We will send you an invoice and a payment link.</p></details>
+</div></section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding-top:0"><div class="wrap">
+  <div class="contact">
+    <h2 data-t="cH">Want K.Noor Salon in your shop?</h2>
+    <p data-t="cP">Send us a message. We reply in Arabic, English or Urdu.</p>
+    <a class="btn wa" href="https://wa.me/966510361730?text=Hello%20K.Noor%20Tools" data-t="waBtn">💬 Chat on WhatsApp</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><strong>K.Noor Tools</strong> · Riyadh, Saudi Arabia · © <span id="yr">2026</span></div>
+  <p data-t="legal">K.Noor Downloader is not affiliated with YouTube, Google, Meta, Facebook or Instagram. Users are responsible for respecting copyright and each site's terms.</p>
+</div></footer>
+
+<script>
+const AR = {
+  navApps:"التطبيقات", navSalon:"K.Noor Salon", navPrice:"الأسعار", navFaq:"الأسئلة", navContact:"تواصل",
+  pill:"أدوات بسيطة للأعمال الصغيرة في كل مكان",
+  h1:"تطبيقات بسيطة تعمل حتى بدون إنترنت",
+  lead:"K.Noor Tools تصنع برامج سهلة تعمل بدون إنترنت للصالونات والمحلات والفرق الصغيرة. ادفع مرة واحدة، وبياناتك تبقى على جهازك.",
+  ctaSalon:"شاهد K.Noor Salon", ctaFree:"برنامج التنزيل المجاني",
+  appsH:"تطبيقاتنا", appsP:"أداة مجانية للجميع، وتطبيقات أعمال مصممة للمحلات السعودية.",
+  free:"مجاني", paid:"للأعمال",
+  dlP:"احفظ الفيديوهات من يوتيوب وفيسبوك وإنستغرام على جهاز ويندوز. الصق الرابط واضغط تنزيل.",
+  dl1:"أفضل جودة، 1080p، 720p، 480p أو صوت MP3", dl2:"نسبة التقدم والسرعة والوقت المتبقي", dl3:"بدون إعلانات وبدون حساب", dl4:"مفتوح المصدر على GitHub",
+  dlBtn:"⬇ تنزيل لويندوز", srcBtn:"الكود المصدري",
+  dlNote:"ويندوز 10/11، 64 بت. نزّل فقط الفيديوهات التي تملكها أو لديك إذن بتنزيلها.",
+  slP:"تطبيق حجوزات وطابور للحلاقين والصالونات. العميل يختار الحلاق والوقت، والكاونتر يرى كل شيء مباشرة.",
+  sl1:"حجوزات لكل حلاق بفترات 20 دقيقة", sl2:"أوقات الصلاة مدمجة", sl3:"عربي وإنجليزي وأردو", sl4:"يعمل بدون إنترنت، والبيانات تبقى في الصالون",
+  slBtn:"شاهد الأسعار", demoBtn:"اطلب عرضًا",
+  salonH:"K.Noor Salon: كل ما يحتاجه محل الحلاقة", salonP:"جهّزه مرة واحدة بالحلاقين والخدمات والأسعار وساعات العمل.",
+  f1h:"حجز سهل", f1p:"العميل يختار الخدمة والحلاق والوقت المتاح. بدون تعارض في الحجوزات.",
+  f2h:"شاشة الكاونتر", f2p:"شاهد حجوزات اليوم والزبائن الحاضرين ومن التالي على تابلت أو كمبيوتر.",
+  f3h:"أوقات الصلاة", f3p:"الفترات تُغلق تلقائيًا أثناء أوقات الصلاة التي تحددها.",
+  f4h:"حلاقوك وخدماتك", f4p:"أضف الحلاقين وأيام الإجازة والخدمات والمدة والأسعار بالريال.",
+  f5h:"تقرير يومي", f5p:"الحجوزات والدخل لليوم ولكل حلاق.",
+  f6h:"نسخ احتياطي بضغطة", f6p:"احفظ بياناتك واسترجعها. لا شيء يُحفظ على خوادمنا.",
+  priceH:"أسعار K.Noor Salon", priceP:"ادفع مرة واحدة. بدون اشتراك شهري إلزامي.",
+  p1:"البداية", once:"مرة واحدة", p1a:"جهاز واحد", p1b:"حتى 4 حلاقين", p1c:"التجهيز عبر واتساب", p1d:"تحديثات لمدة 3 أشهر",
+  buy:"ابدأ الآن", popular:"الأكثر طلبًا",
+  p2:"الصالون", p2a:"كاونتر + شاشة العملاء", p2b:"عدد غير محدود من الحلاقين", p2c:"شعارك وألوانك", p2d:"سنة تحديثات ودعم",
+  p3:"خطة الدعم", yearly:"سنويًا، اختياري", p3a:"كل الإصدارات الجديدة", p3b:"مساعدة واتساب بأولوية", p3c:"مساعدة النقل لجهاز جديد", p3d:"إلغاء في أي وقت",
+  ask:"اسألنا", vat:"الأسعار بالريال السعودي.",
+  faqH:"الأسئلة الشائعة",
+  q1:"هل يعمل فعلًا بدون إنترنت؟", a1:"نعم. K.Noor Salon يعمل على جهازك ويحفظ البيانات عليه. تحتاج الإنترنت فقط للتنزيل والتحديثات.",
+  q2:"ما الأجهزة التي أحتاجها؟", a2:"أي كمبيوتر أو لابتوب أو تابلت ويندوز بمتصفح حديث. تابلت أندرويد يعمل أيضًا.",
+  q3:"هل أستطيع تجربته أولًا؟", a3:"نعم. راسلنا على واتساب وسنعرض لك نسخة تجريبية باسم صالونك.",
+  q4:"هل برنامج K.Noor Downloader مجاني فعلًا؟", a4:"نعم، مجاني ومفتوح المصدر. استخدمه فقط للفيديوهات التي تملكها أو لديك إذن بتنزيلها.",
+  q5:"كيف أدفع؟", a5:"تواصل معنا على واتساب، وسنرسل لك فاتورة ورابط دفع.",
+  cH:"تريد K.Noor Salon في محلك؟", cP:"أرسل لنا رسالة. نرد بالعربية أو الإنجليزية أو الأردو.", waBtn:"💬 تواصل عبر واتساب",
+  legal:"برنامج K.Noor Downloader غير تابع ليوتيوب أو جوجل أو ميتا أو فيسبوك أو إنستغرام. المستخدم مسؤول عن احترام حقوق النشر وشروط كل موقع."
+};
+const els = [...document.querySelectorAll("[data-t]")];
+const EN = Object.fromEntries(els.map(e => [e.dataset.t, e.textContent]));
+function setLang(l){
+  const d = l === "ar" ? AR : EN;
+  els.forEach(e => { const v = d[e.dataset.t]; if (v) e.textContent = v; });
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+  document.getElementById("lang").textContent = l === "ar" ? "English" : "العربية";
+  try { localStorage.setItem("lang", l); } catch (e) {}
+}
+document.getElementById("lang").onclick = () => setLang(document.documentElement.lang === "ar" ? "en" : "ar");
+let saved = null; try { saved = localStorage.getItem("lang"); } catch (e) {}
+if (saved === "ar" || (!saved && navigator.language.startsWith("ar"))) setLang("ar");
+document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
