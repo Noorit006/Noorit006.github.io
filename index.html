@@ -87,6 +87,8 @@ nav .l a{text-decoration:none}nav .l a:hover{color:#fff}
 .who span{padding:4px 12px;border-radius:999px;background:#fff;border:1px solid var(--line)}
 .who .on{background:var(--night);color:#fff;border-color:var(--night)}
 .card .row{margin-top:auto}
+@media(max-width:360px){.card .row .btn{white-space:normal;text-align:center}}
+.dlnote{margin:10px 0 0;font-size:13px;color:var(--mute)}.dlnote a{color:var(--leaf)}
 /* sections */
 .sec-h{max-width:640px;margin-bottom:44px}
 .sec-h h2{font-size:clamp(30px,3.8vw,46px)}
@@ -169,7 +171,8 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="pb"><i></i></div>
       <div class="ps"><span>1080p MP4</span><span>12.4 MB/s</span></div>
     </div>
-    <div class="row"><a class="btn leaf" href="https://github.com/Noorit006/knoor-downloader/releases/latest" data-t="dl">Download for Windows</a><a class="btn leaf" href="https://github.com/Noorit006/knoor-downloader-android/releases/latest" data-t="dla">Download for Android</a><a class="btn line" href="https://github.com/Noorit006/knoor-downloader" data-t="src">Source code</a></div>
+    <div class="row"><a class="btn leaf" href="https://github.com/Noorit006/knoor-downloader/releases/latest/download/KNoorDownloader-Windows-Setup.exe" download data-t="dl">Download for Windows</a><a class="btn leaf" href="https://github.com/Noorit006/knoor-downloader-android/releases/latest/download/KNoorDownloader-Android.apk" download data-t="dla">Download for Android</a><a class="btn line" href="https://github.com/Noorit006/knoor-downloader" data-t="src">Source code</a></div>
+    <p class="dlnote"><span data-t="dln">Windows 10/11 · 138 MB &nbsp;|&nbsp; Android 7+ · 56 MB.</span> <a href="https://github.com/Noorit006/knoor-downloader-android/releases/latest" data-t="dlo">Other versions</a></p>
   </div>
   <div class="card">
     <div class="top"><div class="ic" style="background:#fff3d1"><svg viewBox="0 0 24 24" stroke="#9a6a00"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 16 20 4M16 16 4 4"/></svg></div><div><h3>K.Noor Salon</h3><span class="tag s" data-t="biz">For business</span></div></div>
@@ -232,7 +235,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     n1:"التطبيقات", n2:"K.Noor Salon", n3:"الأسعار", n4:"الأسئلة",
     h1:"نُضيء برامج الأعمال الصغيرة", lead:"أدوات بسيطة للصالونات والمحلات والفرق الصغيرة. تعمل بدون إنترنت، تدفع مرة واحدة، وبياناتك تبقى على جهازك.",
     c1:"شاهد تطبيقاتنا", c2:"تواصل معنا", f1:"بدون رسوم شهرية", f2:"لغات", f3:"يعمل بدون إنترنت",
-    free:"مجاني", cvp:"حوّل أي فيديو إلى MP4 أو MP3 أو GIF وغيرها، على هاتفك أو حاسوبك. ملفاتك لا تغادر جهازك أبداً.", cvd:"بدون رفع", cvo:"افتح المحوّل", n5:"المحوّل", dlp:"احفظ الفيديوهات من يوتيوب وفيسبوك وإنستغرام على جهاز ويندوز أو هاتف أندرويد بصيغة MP4 أو MP3.", dl:"تنزيل لويندوز", dla:"تنزيل لأندرويد", src:"الكود المصدري",
+    free:"مجاني", cvp:"حوّل أي فيديو إلى MP4 أو MP3 أو GIF وغيرها، على هاتفك أو حاسوبك. ملفاتك لا تغادر جهازك أبداً.", cvd:"بدون رفع", cvo:"افتح المحوّل", n5:"المحوّل", dlp:"احفظ الفيديوهات من يوتيوب وفيسبوك وإنستغرام على جهاز ويندوز أو هاتف أندرويد بصيغة MP4 أو MP3.", dl:"تنزيل لويندوز", dla:"تنزيل لأندرويد", dln:"ويندوز 10/11 · ‏138 ميجابايت | أندرويد 7+ · ‏56 ميجابايت.", dlo:"إصدارات أخرى", src:"الكود المصدري",
     biz:"للأعمال", slp:"حجوزات وطابور للحلاقين. العميل يختار الحلاق والوقت، والكاونتر يرى كل شيء مباشرة.", sp:"شاهد الأسعار", dm:"اطلب عرضًا",
     sh:"كل ما يحتاجه محل الحلاقة", sp2:"جهّزه مرة واحدة بالحلاقين والخدمات والأسعار وساعات العمل، ثم افتحه كل صباح.",
     a1:"بدون تعارض في الحجوزات", b1:"خدمة، حلاق، ووقت متاح. وقت واحد لعميل واحد.",
