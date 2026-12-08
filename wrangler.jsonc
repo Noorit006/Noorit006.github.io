@@ -1,0 +1,15 @@
+// Cloudflare Workers static-site settings for knoortools.com (no build step).
+{
+  "name": "knoortools-site",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "knoortools.com", "custom_domain": true },
+    { "pattern": "www.knoortools.com", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./",
+    "html_handling": "auto-trailing-slash"
+  }
+}

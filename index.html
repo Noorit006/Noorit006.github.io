@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>K.Noor Tools</title>
-<meta name="description" content="K.Noor Tools makes simple offline apps for small businesses: the free K.Noor Downloader and the K.Noor Salon booking app.">
+<meta name="description" content="K.Noor Tools makes simple apps: the free K.Noor Converter and K.Noor Downloader, and the K.Noor Salon booking app for barbershops.">
+<link rel="canonical" href="https://knoortools.com/">
+<meta property="og:title" content="K.Noor Tools">
+<meta property="og:url" content="https://knoortools.com/">
+<meta name="theme-color" content="#0e0e12">
 <link rel="icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
@@ -54,7 +58,10 @@ nav .l a{text-decoration:none}nav .l a:hover{color:#fff}
 .facts div{font-size:14px;color:var(--mint)}
 .facts b{display:block;font-size:26px;color:#fff;font-weight:700}
 /* product cards */
-.cards{position:relative;z-index:3;max-width:1180px;margin:-110px auto 0;padding:0 max(5vw,16px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cards{position:relative;z-index:3;max-width:1180px;margin:-110px auto 0;padding:0 max(5vw,16px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fmts{display:flex;align-items:center;gap:8px;margin-bottom:12px}.fmts b{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-weight:600}.fmts b.to{background:#efe9ff;border-color:#d8ccff;color:#4b2bb3}
+.pb.v{background:#e6e0fb}.pb.v i{background:#6c4ad8}
 .card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 30px 60px -36px rgba(11,46,37,.45);display:flex;flex-direction:column}
 .card .top{display:flex;align-items:center;gap:14px;margin-bottom:16px}
 .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center}
@@ -131,7 +138,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <svg class="rays" viewBox="-100 -100 200 200" aria-hidden="true"><g id="rays" fill="#17493b"></g></svg>
   <nav>
     <a class="logo" href="#" aria-label="K.Noor Tools home"><svg viewBox="0 0 120 120" aria-hidden="true"><path fill="#c8f53c" fill-rule="evenodd" d="M60 8C64 40 80 56 112 60C80 64 64 80 60 112C56 80 40 64 8 60C40 56 56 40 60 8Z M60 34C62 50 70 58 86 60C70 62 62 70 60 86C58 70 50 62 34 60C50 58 58 50 60 34Z"/></svg>K.Noor Tools</a>
-    <div class="l"><a href="#apps" data-t="n1">Apps</a><a href="#salon" data-t="n2">K.Noor Salon</a><a href="#pricing" data-t="n3">Pricing</a><a href="#faq" data-t="n4">FAQ</a></div>
+    <div class="l"><a href="#apps" data-t="n1">Apps</a><a href="https://converter.knoortools.com/" data-t="n5">Converter</a><a href="#salon" data-t="n2">K.Noor Salon</a><a href="#pricing" data-t="n3">Pricing</a><a href="#faq" data-t="n4">FAQ</a></div>
     <button class="lang" id="lang">العربية</button>
   </nav>
   <div class="hc">
@@ -144,6 +151,16 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </header>
 
 <section class="cards" id="apps" aria-label="Apps">
+  <div class="card">
+    <div class="top"><div class="ic" style="background:#efe9ff"><svg viewBox="0 0 24 24" stroke="#4b2bb3"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg></div><div><h3>K.Noor Converter</h3><span class="tag" data-t="free">Free</span></div></div>
+    <p data-t="cvp">Convert any video to MP4, MP3, GIF and more, on your phone or computer. Your files never leave your device.</p>
+    <div class="demo" aria-hidden="true">
+      <div class="fmts"><b>MKV</b><span>&rarr;</span><b class="to">MP4</b></div>
+      <div class="pb v"><i></i></div>
+      <div class="ps"><span data-t="cvd">No upload</span><span>100% free</span></div>
+    </div>
+    <div class="row"><a class="btn leaf" href="https://converter.knoortools.com/" data-t="cvo">Open converter</a><a class="btn line" href="https://github.com/Noorit006/knoor-converter" data-t="src">Source code</a></div>
+  </div>
   <div class="card">
     <div class="top"><div class="ic" style="background:#e7f5ef"><svg viewBox="0 0 24 24" stroke="#0a7a5a"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></div><div><h3>K.Noor Downloader</h3><span class="tag" data-t="free">Free</span></div></div>
     <p data-t="dlp">Save videos from YouTube, Facebook and Instagram to your Windows PC or Android phone as MP4 or MP3.</p>
@@ -215,7 +232,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     n1:"التطبيقات", n2:"K.Noor Salon", n3:"الأسعار", n4:"الأسئلة",
     h1:"نُضيء برامج الأعمال الصغيرة", lead:"أدوات بسيطة للصالونات والمحلات والفرق الصغيرة. تعمل بدون إنترنت، تدفع مرة واحدة، وبياناتك تبقى على جهازك.",
     c1:"شاهد تطبيقاتنا", c2:"تواصل معنا", f1:"بدون رسوم شهرية", f2:"لغات", f3:"يعمل بدون إنترنت",
-    free:"مجاني", dlp:"احفظ الفيديوهات من يوتيوب وفيسبوك وإنستغرام على جهاز ويندوز أو هاتف أندرويد بصيغة MP4 أو MP3.", dl:"تنزيل لويندوز", dla:"تنزيل لأندرويد", src:"الكود المصدري",
+    free:"مجاني", cvp:"حوّل أي فيديو إلى MP4 أو MP3 أو GIF وغيرها، على هاتفك أو حاسوبك. ملفاتك لا تغادر جهازك أبداً.", cvd:"بدون رفع", cvo:"افتح المحوّل", n5:"المحوّل", dlp:"احفظ الفيديوهات من يوتيوب وفيسبوك وإنستغرام على جهاز ويندوز أو هاتف أندرويد بصيغة MP4 أو MP3.", dl:"تنزيل لويندوز", dla:"تنزيل لأندرويد", src:"الكود المصدري",
     biz:"للأعمال", slp:"حجوزات وطابور للحلاقين. العميل يختار الحلاق والوقت، والكاونتر يرى كل شيء مباشرة.", sp:"شاهد الأسعار", dm:"اطلب عرضًا",
     sh:"كل ما يحتاجه محل الحلاقة", sp2:"جهّزه مرة واحدة بالحلاقين والخدمات والأسعار وساعات العمل، ثم افتحه كل صباح.",
     a1:"بدون تعارض في الحجوزات", b1:"خدمة، حلاق، ووقت متاح. وقت واحد لعميل واحد.",
