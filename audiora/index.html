@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audiora · Edit audio like a document · K.Noor Tools</title>
+<meta name="description" content="Audiora is a desktop audio editor for Windows and Mac. Edit speech by editing its text, remove background noise with offline AI, and clean a whole folder of recordings at once. Coming soon.">
+<link rel="canonical" href="https://knoortools.com/audiora/">
+<meta property="og:title" content="Audiora by K.Noor Tools: edit audio like a document">
+<meta property="og:description" content="Delete a word in the text and it is gone from the recording. Offline AI noise removal and batch processing for Windows and Mac.">
+<meta property="og:url" content="https://knoortools.com/audiora/">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" type="image/svg+xml" href="/audiora/icon.svg">
+<link rel="apple-touch-icon" href="/audiora/icon.png">
+<meta property="og:image" content="https://knoortools.com/audiora/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Audiora product page. Same dark look as the app itself:
+   background #0f1115, panels #13161c / #171a21, accent teal #3dd6c3, Pro gold #f5b544. */
+:root{color-scheme:dark;--bg:#0f1115;--panel:#13161c;--card:#171a21;--line:#262b35;--text:#e8eaed;--mute:#9aa3b2;--teal:#3dd6c3;--teal2:#7fe6d9;--gold:#f5b544;--red:#f87171}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Readex Pro",system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.02em;font-weight:700}
+a{color:var(--teal)}
+.in{max-width:1160px;margin:0 auto;padding:0 max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn.teal{background:var(--teal);color:#0f1115}.btn.teal:hover{background:var(--teal2)}
+.btn.line{border:1px solid #3a4150;color:var(--text)}.btn.line:hover{border-color:var(--mute)}
+.btn.gold{background:var(--gold);color:#0f1115}
+
+nav{border-bottom:1px solid var(--line);background:rgba(15,17,21,.85);backdrop-filter:blur(8px);position:sticky;top:0;z-index:10}
+nav .in{display:flex;align-items:center;gap:22px;height:62px}
+nav a{color:var(--text);text-decoration:none;font-size:15px}
+nav .b{font-weight:700;font-size:17px}
+nav .sp{margin-inline-start:auto}
+nav .l{display:flex;gap:22px;opacity:.85}
+
+.hero{padding:72px 0 40px;position:relative}
+.hero::before{content:"";position:absolute;inset:-120px 0 auto;height:620px;background:radial-gradient(60% 55% at 50% 30%,rgba(61,214,195,.16),transparent 70%);pointer-events:none}
+.hero .in{position:relative;text-align:center}
+.logo{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:22px;margin-bottom:22px}
+.soon{display:inline-block;font-size:13px;font-weight:600;color:var(--gold);border:1px solid #5a4520;background:#1e1810;border-radius:999px;padding:5px 14px;margin-bottom:22px}
+h1{font-size:clamp(38px,6.4vw,68px);max-width:860px;margin:0 auto 18px}
+h1 em{font-style:normal;color:var(--teal)}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--mute);max-width:700px;margin:0 auto 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.note{font-size:14px;color:var(--mute);margin-top:16px}
+
+/* The app, drawn in HTML */
+.shot{margin:48px auto 0;max-width:1060px;border:1px solid var(--line);border-radius:16px;background:var(--bg);box-shadow:0 50px 120px -40px rgba(61,214,195,.25),0 30px 60px -30px #000;overflow:hidden;text-align:start;font-size:13px}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:6px}.dots i{width:11px;height:11px;border-radius:50%;background:#2c313b}
+.bar .nm{font-weight:600}.bar .pill{color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px}
+.bar .exp{margin-inline-start:auto;background:var(--teal);color:#0f1115;font-weight:600;border-radius:7px;padding:5px 12px}
+.ws{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:12px;padding:12px}
+.tp{border:1px solid var(--line);border-radius:10px;background:var(--panel);display:flex;flex-direction:column}
+.tb{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.chip{border-radius:999px;padding:3px 10px;font-size:12px;border:1px solid var(--line);color:var(--mute)}
+.chip.f{color:#ffb4b4;border-color:#5b2a2a;background:#2a1717}.chip.r{color:#ffd88a;border-color:#5a4520;background:#1e1810}.chip.p{color:var(--teal);border-color:#1f4f49;background:#11211f}
+.txt{padding:14px 16px;line-height:2;font-size:15px}
+.txt s{color:#ff8f8f;text-decoration-thickness:2px;background:#2a1717;border-radius:4px;padding:0 3px}
+.txt .rp{color:#ffd88a;text-decoration:line-through;background:#1e1810;border-radius:4px;padding:0 3px}
+.txt .now{background:var(--teal);color:#0f1115;border-radius:4px;padding:0 3px}
+.txt .gap{display:inline-block;font-size:11px;color:var(--teal);border:1px dashed #1f4f49;border-radius:999px;padding:0 8px;line-height:18px;vertical-align:2px}
+.txt .ur{display:block;direction:rtl;text-align:right;margin-top:6px;font-size:16px;color:#d6dae0}
+.wave{border-top:1px solid var(--line);padding:10px 12px 12px;margin-top:auto}
+.wave svg{display:block;width:100%;height:70px}
+.side{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:14px;display:flex;flex-direction:column;gap:14px}
+.side .h{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.off{font-size:10px;color:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:1px 7px;font-weight:500}
+.sl{display:flex;flex-direction:column;gap:6px}.sl .r{display:flex;justify-content:space-between;color:var(--mute)}
+.track{height:6px;border-radius:9px;background:#262b35;position:relative}.track i{position:absolute;inset:0 30% 0 0;background:var(--teal);border-radius:9px}.track b{position:absolute;left:70%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(61,214,195,.2)}
+.ck{display:flex;gap:8px;align-items:center}.ck i{width:15px;height:15px;border-radius:4px;background:var(--teal);display:inline-block}
+.ab{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;text-align:center}.ab span{padding:6px 0;background:var(--card)}.ab .on{background:var(--teal);color:#0f1115;font-weight:600}
+.ld{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--card);color:var(--mute)}
+
+section{padding:80px 0}
+.sh{max-width:720px;margin:0 0 40px}
+.sh h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+.sh p{color:var(--mute);font-size:18px;margin:0}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.bf{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.bf .ic{width:46px;height:46px;border-radius:12px;background:#11211f;border:1px solid #1f4f49;display:flex;align-items:center;justify-content:center}
+.bf .ic svg{width:24px;height:24px;stroke:var(--teal);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bf h3{font-size:21px}.bf p{margin:0;color:var(--mute)}
+.bf ul{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.bf li::before{content:"✓";color:var(--teal);margin-inline-end:8px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sm{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--panel)}
+.sm h3{font-size:16px;margin-bottom:6px}.sm p{margin:0;color:var(--mute);font-size:14px}
+.who{display:flex;flex-wrap:wrap;gap:10px}
+.who span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px}
+
+.prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.pc.hi{border:2px solid var(--gold)}
+.pc .bd{position:absolute;top:-12px;left:22px;font-size:11px;font-weight:700;color:#0f1115;background:var(--gold);padding:3px 10px;border-radius:999px}
+.pc .n{font-weight:600;font-size:17px}.pc .w{color:var(--mute);font-size:13px}
+.pc .pr b{font-size:36px}.pc .pr span{color:var(--mute);margin-inline-start:6px}
+.pc ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.pc li::before{content:"✓";color:var(--teal);margin-inline-end:8px;font-weight:700}
+.pc li.no{color:#7d8696}.pc li.no::before{content:"✕";color:#7d8696}
+.pnote{color:var(--mute);font-size:14px;margin-top:18px}
+
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+details{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:18px 20px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0 0;color:var(--mute)}
+
+.end{text-align:center;border:1px solid var(--line);border-radius:24px;background:radial-gradient(80% 120% at 50% 0%,rgba(61,214,195,.14),transparent 70%),var(--panel);padding:56px 24px}
+.end h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}.end p{color:var(--mute);margin:0 0 26px}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:14px;margin-top:40px}
+footer .in{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer a{color:var(--mute)}
+
+@media(max-width:980px){.big{grid-template-columns:1fr}.grid,.prices{grid-template-columns:repeat(2,minmax(0,1fr))}.ws{grid-template-columns:1fr}.side{display:none}}
+@media(max-width:640px){nav .l{display:none}.grid,.prices,.faq{grid-template-columns:1fr}section{padding:56px 0}.hero{padding-top:48px}.bar .pill{display:none}.txt{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="b" href="/">K.Noor Tools</a>
+  <div class="l"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+  <a class="sp" href="/#apps">All apps</a>
+</div></nav>
+
+<header class="hero"><div class="in">
+  <div class="logo">
+    <img src="/audiora/icon.svg" width="56" height="56" alt="" style="border-radius:13px;box-shadow:0 10px 30px -10px rgba(61,214,195,.45)">
+    Audiora
+  </div><br>
+  <span class="soon">Coming soon for Windows and Mac</span>
+  <h1>Edit audio like a <em>document</em>.</h1>
+  <p class="lead">Delete a word in the text and it is gone from the recording. Remove background noise with AI that runs on your computer. Clean a whole folder of recordings in one go.</p>
+  <div class="cta">
+    <a class="btn teal" href="https://wa.me/966510361730?text=Hello%2C%20please%20tell%20me%20when%20Audiora%20launches">Tell me when it launches</a>
+    <a class="btn line" href="#features">See what it does</a>
+  </div>
+  <p class="note">English, Urdu, Hindi, Arabic and many more languages · Your audio never leaves your computer</p>
+
+  <div class="shot" role="img" aria-label="Audiora editor: a transcript where the filler word umm and a repeated word are crossed out, a waveform below it, and an AI clean up panel on the right with noise removal at 70 percent.">
+    <div class="bar" aria-hidden="true">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="nm">Episode_14_raw.wav</span><span class="pill">32:10 of 34:02 · 48 kHz · stereo</span>
+      <span class="exp">Export</span>
+    </div>
+    <div class="ws" aria-hidden="true">
+      <div class="tp">
+        <div class="tb"><span class="chip f">Remove 41 fillers</span><span class="chip r">Remove 9 repeats</span><span class="chip p">Shorten 23 pauses</span></div>
+        <div class="txt">
+          <s>Umm</s> hello and welcome back to the show. Today we talk about <span class="rp">how</span> how a small business can <span class="now">grow</span> online. <span class="gap">2.4s</span> The first thing you need is <s>aaa</s> good audio. If your recording is not clear, people will simply not listen.
+          <span class="ur">آج ہم بات کریں گے کہ <s>اممم</s> اچھی آواز کیوں ضروری ہے۔</span>
+        </div>
+        <div class="wave"><svg id="wave" viewBox="0 0 600 70" preserveAspectRatio="none"></svg></div>
+      </div>
+      <div class="side">
+        <div class="h">AI clean up <span class="off">Runs offline</span></div>
+        <div class="sl"><div class="r"><span>Background noise</span><span>70%</span></div><div class="track"><i></i><b></b></div></div>
+        <div class="ck"><i></i> Studio voice</div>
+        <div><div style="color:var(--mute);margin-bottom:6px">Listen to</div><div class="ab"><span>Original</span><span class="on">Cleaned</span></div></div>
+        <div><div style="color:var(--mute);margin-bottom:6px">Export loudness</div><div class="ld">Podcast · −16 LUFS</div></div>
+      </div>
+    </div>
+  </div>
+</div></header>
+
+<section id="features"><div class="in">
+  <div class="sh"><h2>Three things, done really well</h2><p>Made for people who edit a lot of speech: podcasts, lessons, interviews, talks and voice-overs.</p></div>
+  <div class="big">
+    <div class="bf">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7M17 15l4 4M21 15l-4 4"/></svg></div>
+      <h3>Edit by text</h3>
+      <p>Audiora writes out every word with its exact time. Select words and press Delete: the audio is cut to match.</p>
+      <ul><li>Finds “umm”, “aaa” and repeated words</li><li>Shortens long pauses in one click</li><li>Urdu, Hindi, Arabic, English and more</li></ul>
+    </div>
+    <div class="bf">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
+      <h3>AI clean up, offline</h3>
+      <p>Take out fans, AC, traffic and hiss, and make a voice sound fuller and clearer. It all runs on your computer.</p>
+      <ul><li>Noise removal you can dial in</li><li>Studio voice for a clear, even sound</li><li>Before and after with one key</li></ul>
+    </div>
+    <div class="bf">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v4H4zM4 11h16v4H4zM4 17h10v2H4z"/></svg></div>
+      <h3>Batch and watch folder</h3>
+      <p>Pick a recipe and drop in fifty files. Audiora cleans, trims and saves each one while you do something else.</p>
+      <ul><li>Ready recipes, or make your own</li><li>A watch folder that cleans new files</li><li>Originals are never changed</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="in">
+  <div class="grid">
+    <div class="sm"><h3>Loudness, done</h3><p>One click to −16 LUFS for podcasts, −14 for YouTube and Spotify, or −23 for broadcast.</p></div>
+    <div class="sm"><h3>Private by design</h3><p>No uploads and no account needed. Your recordings stay on your computer.</p></div>
+    <div class="sm"><h3>Nothing is lost</h3><p>Every edit can be undone, and your original file is never touched.</p></div>
+    <div class="sm"><h3>Opens what you have</h3><p>WAV, MP3, M4A, FLAC, OGG and even video files. Saves as MP3, WAV, M4A or FLAC.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="in">
+  <div class="sh"><h2>Made for</h2></div>
+  <div class="who"><span>Podcasters</span><span>YouTubers</span><span>Teachers and online courses</span><span>Lectures and khutbahs</span><span>Interviews</span><span>Audiobooks</span><span>Voice-over artists</span><span>Journalists</span></div>
+</div></section>
+
+<section id="pricing"><div class="in">
+  <div class="sh"><h2>Start free. Upgrade when the work grows.</h2><p>The editor is free forever. Pro removes the limits.</p></div>
+  <div class="prices">
+    <div class="pc"><div><div class="n">Free</div><div class="w">Try it and do light editing</div></div><div class="pr"><b>$0</b><span>forever</span></div>
+      <ul><li>Cut, trim, fade, volume</li><li>Noise removal</li><li>Edit by text: 30 min a month</li><li>Studio voice: 3 files a month</li><li>Batch: 5 files at a time</li><li class="no">Saved recipes</li></ul></div>
+    <div class="pc"><div><div class="n">Pro Monthly</div><div class="w">For regular creators</div></div><div class="pr"><b>$9</b><span>/ month</span></div>
+      <ul><li>Unlimited edit by text</li><li>Unlimited studio voice</li><li>Unlimited batch + saved recipes</li><li>Subtitles (coming)</li><li>Voice / music split (coming)</li></ul></div>
+    <div class="pc hi"><span class="bd">SAVE 36%</span><div><div class="n">Pro Yearly</div><div class="w">Best value for editors</div></div><div class="pr"><b>$69</b><span>/ year</span></div>
+      <ul><li>Unlimited edit by text</li><li>Unlimited studio voice</li><li>Unlimited batch + saved recipes</li><li>Subtitles (coming)</li><li>Voice / music split (coming)</li><li>Costs less than 8 months of Monthly</li></ul></div>
+    <div class="pc"><div><div class="n">Lifetime</div><div class="w">Pay once, keep it</div></div><div class="pr"><b>$149</b><span>one time</span></div>
+      <ul><li>Everything in Pro</li><li>1 year of new AI models</li><li>Use on 2 computers</li></ul></div>
+  </div>
+  <p class="pnote">Every new user gets a 7-day Pro trial with no card needed. Prices are in US dollars and may change before launch.</p>
+</div></section>
+
+<section id="faq"><div class="in">
+  <div class="sh"><h2>Questions</h2></div>
+  <div class="faq">
+    <details><summary>Is my audio uploaded anywhere?</summary><p>No. Transcription, noise removal and every edit run on your own computer. Audiora only goes online to download a speech model once and to check a Pro licence once a week.</p></details>
+    <details><summary>Which languages can it write out?</summary><p>English, Urdu, Hindi, Arabic and many other languages, including recordings that mix them. It can also find the language by itself.</p></details>
+    <details><summary>Does it work without internet?</summary><p>Yes. After the one-time speech model download, everything works offline. Pro keeps working for 30 days without a connection.</p></details>
+    <details><summary>Which computers will it run on?</summary><p>Windows 10 and 11 first, then macOS. A recent computer with 8 GB of memory is enough; it is faster with more.</p></details>
+    <details><summary>Will it change my original files?</summary><p>Never. Audiora keeps a list of your edits and writes a new file when you export.</p></details>
+    <details><summary>When can I get it?</summary><p>We are finishing it now. Send us a message on WhatsApp and we will tell you as soon as it is ready.</p></details>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="in">
+  <div class="end">
+    <h2>Be the first to try Audiora</h2>
+    <p>Send a message and we will tell you the day it launches. We reply in English, Urdu, Hindi or Arabic.</p>
+    <a class="btn teal" href="https://wa.me/966510361730?text=Hello%2C%20please%20tell%20me%20when%20Audiora%20launches">Message us on WhatsApp</a>
+  </div>
+</div></section>
+
+<footer><div class="in"><span><b>Audiora</b> by K.Noor Tools · Riyadh</span><span><a href="/#apps">All apps</a> · <a href="/#contact">Contact</a></span></div></footer>
+
+<script>
+// Waveform for the picture of the editor: a speech-like shape, with the cut parts dimmed.
+(function () {
+  var svg = document.getElementById("wave");
+  if (!svg) return;
+  var n = 150, w = 600 / n, out = "", seed = 7;
+  function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+  for (var i = 0; i < n; i++) {
+    var word = Math.abs(Math.sin(i / 4.3)) * 0.7 + 0.3;
+    var pause = (i > 60 && i < 70) ? 0.08 : 1;
+    var h = Math.max(2, (0.25 + rnd() * 0.75) * word * pause * 66);
+    var cut = (i < 8) || (i > 94 && i < 101);
+    out += '<rect x="' + (i * w + 0.6).toFixed(1) + '" y="' + ((70 - h) / 2).toFixed(1) + '" width="' + (w - 1.2).toFixed(1) +
+      '" height="' + h.toFixed(1) + '" rx="1" fill="' + (cut ? "#3a2222" : "#3DD6C3") + '" opacity="' + (cut ? 1 : 0.85) + '"/>';
+  }
+  out += '<rect x="' + (38 * w) + '" y="0" width="2" height="70" fill="#E8EAED"/>';
+  svg.innerHTML = out;
+})();
+</script>
+</body>
+</html>
