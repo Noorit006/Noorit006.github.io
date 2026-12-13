@@ -42,17 +42,17 @@
         <span class="num">${i + 1}</span>
         <div><div class="name"></div>
           <div class="ctl">
-            <label class="sw"><input type="checkbox" ${off ? '' : 'checked'}> Show</label>
+            ${off ? '<span class="hid">Hidden from site</span>' : ''}
             <span>Label <select>${tagKeys.map(t => `<option value="${t}"${state.tags[id] === t ? ' selected' : ''}>${TAG_NAMES[t] || t}</option>`).join('')}</select></span>
           </div></div>
-        <div class="mv"><button type="button" aria-label="Move up" ${i === 0 ? 'disabled' : ''}>▲</button><button type="button" aria-label="Move down" ${i === state.order.length - 1 ? 'disabled' : ''}>▼</button></div>`;
+        <div class="mv"><button type="button" class="hide ${off ? 'on' : ''}">${off ? 'Show again' : 'Hide'}</button><button type="button" aria-label="Move up" ${i === 0 ? 'disabled' : ''}>▲</button><button type="button" aria-label="Move down" ${i === state.order.length - 1 ? 'disabled' : ''}>▼</button></div>`;
       li.querySelector('.name').textContent = a.name;
-      li.querySelector('input').onchange = e => {
-        state.hidden = e.target.checked ? state.hidden.filter(x => x !== id) : [...state.hidden, id];
+      li.querySelector('.hide').onclick = () => {
+        state.hidden = off ? state.hidden.filter(x => x !== id) : [...state.hidden, id];
         render();
       };
       li.querySelector('select').onchange = e => { state.tags[id] = e.target.value; render(); };
-      const [up, down] = li.querySelectorAll('.mv button');
+      const [up, down] = li.querySelectorAll('.mv button[aria-label]');
       up.onclick = () => move(i, -1);
       down.onclick = () => move(i, 1);
       list.appendChild(li);
@@ -66,7 +66,7 @@
     const j = i + d;
     [state.order[i], state.order[j]] = [state.order[j], state.order[i]];
     render();
-    list.children[j].querySelectorAll('.mv button')[d < 0 ? 0 : 1].focus();
+    list.children[j].querySelectorAll('.mv button[aria-label]')[d < 0 ? 0 : 1].focus();
   }
 
   save.onclick = async () => {

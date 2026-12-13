@@ -18,7 +18,8 @@
   p.help{color:var(--mute);margin:0 0 16px}
   ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
   li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
-  li.off{opacity:.55;background:#fafafa}
+  li.off{background:#fafafa}
+  li.off .name,li.off .num{opacity:.5}
   li .num{width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700;color:var(--leaf)}
   li .name{font-weight:700}
   li .ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px;font-size:14px;color:var(--mute)}
@@ -26,6 +27,11 @@
   button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)}
   .mv button{width:40px;height:34px;font-size:18px;line-height:1}
   .mv button:disabled{opacity:.3;cursor:default}
+  .mv{flex-direction:row!important;align-items:center}
+  .mv .hide{width:auto;white-space:nowrap;padding:0 14px;font-size:15px;font-weight:700;color:var(--red);border-color:#f0c9c6;margin-right:6px}
+  .mv .hide.on{color:#fff;background:var(--leaf);border-color:var(--leaf)}
+  li .hid{background:#fde8e7;color:var(--red);font-weight:700;padding:2px 8px;border-radius:8px}
+  @media (max-width:520px){li{grid-template-columns:auto 1fr}li .mv{grid-column:1/-1;justify-content:flex-end}}
   select{font:inherit;font-size:14px;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:#fff}
   label.sw{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
   label.sw input{width:18px;height:18px;accent-color:var(--leaf)}
@@ -44,7 +50,7 @@
 <body>
 <header><div class="in"><div><h1>K.Noor Tools · Dashboard</h1><small id="who"></small></div><a href="/" target="_blank" style="color:var(--sun)">Open site ↗</a></div></header>
 <main>
-  <p class="help">Arrange the apps on the home page. Use ▲ ▼ to move an app, untick <b>Show</b> to hide it, pick a label, then press <b>Save</b>. The site updates within a few seconds.</p>
+  <p class="help">Arrange the apps on the home page. Use ▲ ▼ to move an app, press <b>Hide</b> to remove it from the site (press <b>Show again</b> to bring it back), pick a label, then press <b>Save</b>. The site updates within a few seconds.</p>
   <ol id="list"><li style="display:block">Loading…</li></ol>
 </main>
 <div class="bar"><div class="in"><span class="msg" id="msg"></span><span><button class="btn" id="reset" type="button">Undo changes</button> <button class="btn go" id="save" type="button" disabled>Save</button></span></div></div>
