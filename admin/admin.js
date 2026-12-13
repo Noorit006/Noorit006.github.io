@@ -13,9 +13,9 @@
   const toggle = (arr, x) => arr.includes(x) ? arr.filter(y => y !== x) : [...arr, x];
 
   const NOTES = {
-    apps: 'Use ▲ ▼ to move an app, press <b>Hide</b> to take it off the site (press <b>Show again</b> to bring it back), pick a label, then press <b>Save</b>.',
-    parts: 'Hide any part of the home page. When you hide a section, the menu links and buttons that jump to it are hidden too. Press <b>Save</b> when done.',
-    pages: 'Hide a whole page. Anyone who opens a hidden page is sent to the home page, and links to it on the site are hidden. Careful: app stores and payment companies may need your privacy, terms and refund pages to stay visible.',
+    apps: 'Turn an app off to take it off the home page, move it with the arrows, and pick its label. Press Save changes when you are done.',
+    parts: 'Turn off any part of the home page. When a section is off, the menu links and buttons that jump to it are hidden too.',
+    pages: 'Turn off a whole page: visitors who open it go to the home page instead. Keep privacy, terms and refund pages on if an app store or payment company needs them.',
   };
 
   async function load() {
@@ -52,45 +52,65 @@
     render();
   }
 
-  function hideBtn(off) {
-    return `<button type="button" class="hide ${off ? 'on' : ''}">${off ? 'Show again' : 'Hide'}</button>`;
+  const TITLES = { apps: 'Apps', parts: 'Sections & buttons', pages: 'Pages' };
+  const COLS = {
+    apps: ['#', 'App', 'Status', 'Label', 'On site'],
+    parts: ['#', 'Part of the home page', 'Status', '', 'On site'],
+    pages: ['#', 'Page', 'Status', '', 'On site'],
+  };
+  const UP = '<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>';
+  const DOWN = '<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
+
+  function sw(off, name) {
+    return `<button type="button" class="sw" role="switch" aria-checked="${!off}" aria-label="Show ${esc(name)} on the site"></button>`;
   }
 
   function counts() {
-    $('c-apps').textContent = state.hidden.length ? `(${state.hidden.length} hidden)` : '';
-    $('c-parts').textContent = state.off.length ? `(${state.off.length} hidden)` : '';
-    $('c-pages').textContent = state.pages_off.length ? `(${state.pages_off.length} hidden)` : '';
+    const n = (a, b) => b ? `${a - b}<em> / ${a}</em>` : String(a);
+    $('s-apps').innerHTML = n(state.order.length, state.hidden.length);
+    $('s-parts').textContent = state.off.length;
+    $('s-pages').innerHTML = n(pages.length, state.pages_off.length);
+    $('c-apps').textContent = state.hidden.length ? String(state.hidden.length) : '';
+    $('c-parts').textContent = state.off.length ? String(state.off.length) : '';
+    $('c-pages').textContent = state.pages_off.length ? String(state.pages_off.length) : '';
   }
 
   function render() {
-    document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
+    document.querySelectorAll('.nav[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
+    $('title').textContent = TITLES[tab];
     note.innerHTML = NOTES[tab];
+    $('cols').innerHTML = COLS[tab].map((c, i) => `<span${i === 4 ? ' style="text-align:right"' : ''}>${c}</span>`).join('');
     list.innerHTML = '';
     if (tab === 'apps') renderApps();
     else if (tab === 'parts') renderSimple(parts.map(p => ({ id: p.key, name: p.name })), 'off');
-    else renderSimple(pages.map(p => ({ id: p.path, name: p.name, sub: p.path })), 'pages_off', true);
+    else renderSimple(pages.map(p => ({ id: p.path, name: p.name.replace(/ · K\.Noor Tools$/, ''), sub: p.path })), 'pages_off', true);
     counts();
     save.disabled = !changed();
-    if (changed()) say('Unsaved changes');
-    else if (!msg.classList.contains('ok')) say('');
+    if (changed()) say('You have unsaved changes', 'warn');
+    else if (!msg.classList.contains('ok')) say('All changes saved');
+  }
+
+  function row(i, off, name, sub, tagcell, act) {
+    const li = document.createElement('li');
+    if (off) li.className = 'off';
+    li.innerHTML = `
+      <span class="num">${i + 1}</span>
+      <div><div class="name">${esc(name)}</div>${sub ? `<div class="sub">${sub}</div>` : ''}</div>
+      <span class="status">${off ? 'Hidden' : 'Visible'}</span>
+      <div class="tagcell">${tagcell}</div>
+      <div class="act">${act}</div>`;
+    return li;
   }
 
   function renderApps() {
     state.order.forEach((id, i) => {
       const a = apps[id], off = state.hidden.includes(id);
-      const li = document.createElement('li');
-      if (off) li.className = 'off';
-      li.innerHTML = `
-        <span class="num">${i + 1}</span>
-        <div><div class="name">${esc(a.name)}</div>
-          <div class="ctl">
-            ${off ? '<span class="hid">Hidden from site</span>' : ''}
-            <span>Label <select>${tagKeys.map(t => `<option value="${t}"${state.tags[id] === t ? ' selected' : ''}>${TAG_NAMES[t] || t}</option>`).join('')}</select></span>
-          </div></div>
-        <div class="mv">${hideBtn(off)}<button type="button" aria-label="Move up" ${i === 0 ? 'disabled' : ''}>▲</button><button type="button" aria-label="Move down" ${i === state.order.length - 1 ? 'disabled' : ''}>▼</button></div>`;
-      li.querySelector('.hide').onclick = () => { state.hidden = toggle(state.hidden, id); render(); };
+      const select = `<select aria-label="Label for ${esc(a.name)}">${tagKeys.map(t => `<option value="${t}"${state.tags[id] === t ? ' selected' : ''}>${TAG_NAMES[t] || t}</option>`).join('')}</select>`;
+      const act = `<button type="button" class="mvb" aria-label="Move up" ${i === 0 ? 'disabled' : ''}>${UP}</button><button type="button" class="mvb" aria-label="Move down" ${i === state.order.length - 1 ? 'disabled' : ''}>${DOWN}</button>${sw(off, a.name)}`;
+      const li = row(i, off, a.name, `Position ${i + 1} on the home page`, select, act);
+      li.querySelector('.sw').onclick = () => { state.hidden = toggle(state.hidden, id); render(); };
       li.querySelector('select').onchange = e => { state.tags[id] = e.target.value; render(); };
-      const [up, down] = li.querySelectorAll('.mv button[aria-label]');
+      const [up, down] = li.querySelectorAll('.mvb');
       up.onclick = () => move(i, -1);
       down.onclick = () => move(i, 1);
       list.appendChild(li);
@@ -98,17 +118,12 @@
   }
 
   function renderSimple(items, key, showPath) {
-    if (!items.length) { list.innerHTML = '<li class="msgrow">Nothing here yet.</li>'; return; }
+    if (!items.length) { list.innerHTML = '<li class="msgrow">Nothing to show here.</li>'; return; }
     items.forEach((it, i) => {
       const off = state[key].includes(it.id);
-      const li = document.createElement('li');
-      if (off) li.className = 'off';
-      li.innerHTML = `
-        <span class="num">${i + 1}</span>
-        <div><div class="name">${esc(it.name)}</div>
-          <div class="ctl">${off ? '<span class="hid">Hidden from site</span>' : ''}${showPath ? `<a href="${esc(it.sub)}" target="_blank" rel="noopener">${esc(it.sub)} ↗</a>` : ''}</div></div>
-        <div class="mv">${hideBtn(off)}</div>`;
-      li.querySelector('.hide').onclick = () => { state[key] = toggle(state[key], it.id); render(); };
+      const sub = showPath ? `<a href="${esc(it.sub)}" target="_blank" rel="noopener">${esc(it.sub)} ↗</a>` : '';
+      const li = row(i, off, it.name, sub, '', sw(off, it.name));
+      li.querySelector('.sw').onclick = () => { state[key] = toggle(state[key], it.id); render(); };
       list.appendChild(li);
     });
   }
@@ -117,10 +132,10 @@
     const j = i + d;
     [state.order[i], state.order[j]] = [state.order[j], state.order[i]];
     render();
-    list.children[j].querySelectorAll('.mv button[aria-label]')[d < 0 ? 0 : 1].focus();
+    list.children[j].querySelectorAll('.mvb')[d < 0 ? 0 : 1].focus();
   }
 
-  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { tab = b.dataset.tab; if (state) render(); });
+  document.querySelectorAll('.nav[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; if (state) render(); });
 
   save.onclick = async () => {
     save.disabled = true; say('Saving…');
@@ -133,7 +148,7 @@
       if (r.status === 401) { say('Your sign-in has expired. Reload the page and sign in again.', 'err'); save.disabled = false; return; }
       if (!r.ok) throw new Error(r.status);
       saved = clone(state);
-      say('Saved. The site shows it within a few seconds.', 'ok');
+      say('Saved. Your site shows it within a few seconds.', 'ok');
       render();
     } catch (e) {
       say('Could not save (' + e.message + '). Try again.', 'err');
