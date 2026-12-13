@@ -20,7 +20,7 @@
   },
   // Cloudflare Access (Zero Trust) values for the /admin login. Not secret.
   // Until both are filled in, the admin API refuses every request.
-  "vars": { "ACCESS_TEAM": "", "ACCESS_AUD": "" },
+  "vars": { "ACCESS_TEAM": "orange-voice-fcb8", "ACCESS_AUD": "d41a919b327731961a75f11af0ac3ae9356924df8610830672beab6e736500ce" },
   // Same D1 database as the converter counter; this site uses only the table site_config.
   "d1_databases": [
     { "binding": "DB", "database_name": "knoor-stats", "database_id": "15cc8d1f-f0e7-4a76-ab96-9d414c05b427" }
