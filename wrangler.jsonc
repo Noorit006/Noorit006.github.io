@@ -9,7 +9,10 @@
   "preview_urls": false,
   "routes": [
     { "pattern": "knoortools.com", "custom_domain": true },
-    { "pattern": "www.knoortools.com", "custom_domain": true }
+    { "pattern": "www.knoortools.com", "custom_domain": true },
+    // shahvoice.com only redirects to knoortools.com/shahvoice/ (see worker/index.js).
+    { "pattern": "shahvoice.com", "custom_domain": true },
+    { "pattern": "www.shahvoice.com", "custom_domain": true }
   ],
   "assets": {
     "directory": "./",

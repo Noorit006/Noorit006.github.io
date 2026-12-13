@@ -28,6 +28,14 @@ let cache = { at: 0, cfg: null };
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    // shahvoice.com (and www) only points here: every page goes to knoortools.com/shahvoice/...
+    const host = url.hostname.toLowerCase();
+    if (host === 'shahvoice.com' || host === 'www.shahvoice.com') {
+      const path = url.pathname.replace(/\/index(\.html)?$/, '/').replace(/\.html$/, '');
+      const known = ['/', '/terms', '/privacy', '/refund'];
+      const to = 'https://knoortools.com/shahvoice' + (known.includes(path) ? path : '/') + url.search;
+      return new Response(null, { status: 301, headers: { location: to, 'cache-control': 'public, max-age=3600' } });
+    }
     if (url.pathname.startsWith('/api/admin/')) return admin(req, env, url);
     if (req.method !== 'GET' && req.method !== 'HEAD') return env.ASSETS.fetch(req);
     if (url.pathname.startsWith('/admin')) return env.ASSETS.fetch(req);
