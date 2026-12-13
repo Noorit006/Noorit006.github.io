@@ -4,3 +4,5 @@
 README.md
 wrangler.jsonc
 .wrangler
+worker
+schema.sql

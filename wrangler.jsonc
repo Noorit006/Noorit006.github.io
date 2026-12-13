@@ -1,6 +1,10 @@
-// Cloudflare Workers static-site settings for knoortools.com (no build step).
+// Cloudflare Workers settings for knoortools.com (no build step).
+// Static files are served as-is. A small Worker (worker/index.js) runs only for:
+//   "/"              -> arranges the app cards as set in the admin dashboard (/admin)
+//   "/api/admin/*"   -> the dashboard's save/load API (owner only, via Cloudflare Access)
 {
   "name": "knoortools-site",
+  "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
   "workers_dev": false,
   "preview_urls": false,
@@ -10,6 +14,15 @@
   ],
   "assets": {
     "directory": "./",
-    "html_handling": "auto-trailing-slash"
-  }
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/", "/api/admin/*"]
+  },
+  // Cloudflare Access (Zero Trust) values for the /admin login. Not secret.
+  // Until both are filled in, the admin API refuses every request.
+  "vars": { "ACCESS_TEAM": "", "ACCESS_AUD": "" },
+  // Same D1 database as the converter counter; this site uses only the table site_config.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "knoor-stats", "database_id": "15cc8d1f-f0e7-4a76-ab96-9d414c05b427" }
+  ]
 }
