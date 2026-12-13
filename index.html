@@ -141,19 +141,19 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <svg class="rays" viewBox="-100 -100 200 200" aria-hidden="true"><g id="rays" fill="#17493b"></g></svg>
   <nav>
     <a class="logo" href="#" aria-label="K.Noor Tools home"><svg viewBox="0 0 120 120" aria-hidden="true"><path fill="#c8f53c" fill-rule="evenodd" d="M60 8C64 40 80 56 112 60C80 64 64 80 60 112C56 80 40 64 8 60C40 56 56 40 60 8Z M60 34C62 50 70 58 86 60C70 62 62 70 60 86C58 70 50 62 34 60C50 58 58 50 60 34Z"/></svg>K.Noor Tools</a>
-    <div class="l"><a href="#apps" data-t="n1">Apps</a><a href="https://converter.knoortools.com/" data-t="n5">Converter</a><a href="/splitnest/">SplitNest</a><a href="/shahvoice/">ShahVoice</a><a href="#salon" data-t="n2">K.Noor Salon</a><a href="#pricing" data-t="n3">Pricing</a><a href="#faq" data-t="n4">FAQ</a></div>
-    <button class="lang" id="lang">العربية</button>
+    <div class="l"><a href="#apps" data-t="n1" data-adm="nav-apps" data-adm-name="Menu link: Apps">Apps</a><a href="https://converter.knoortools.com/" data-t="n5" data-adm="nav-converter" data-adm-name="Menu link: Converter">Converter</a><a href="/splitnest/" data-adm="nav-splitnest" data-adm-name="Menu link: SplitNest">SplitNest</a><a href="/shahvoice/" data-adm="nav-shahvoice" data-adm-name="Menu link: ShahVoice">ShahVoice</a><a href="#salon" data-t="n2" data-adm="nav-salon" data-adm-name="Menu link: K.Noor Salon">K.Noor Salon</a><a href="#pricing" data-t="n3" data-adm="nav-pricing" data-adm-name="Menu link: Pricing">Pricing</a><a href="#faq" data-t="n4" data-adm="nav-faq" data-adm-name="Menu link: FAQ">FAQ</a></div>
+    <button class="lang" id="lang" data-adm="lang" data-adm-name="Arabic language button">العربية</button>
   </nav>
   <div class="hc">
     <div class="sunball" aria-hidden="true"></div>
     <h1 data-t="h1">Bringing light to small business software</h1>
     <p data-t="lead">Simple tools for salons, shops and small teams. They work without internet, you pay once, and your data stays on your own device.</p>
-    <div class="row"><a class="btn sun" href="https://converter.knoortools.com/" data-t="c0">Convert a video free &rarr;</a><a class="btn ghost" href="#apps" data-t="c1">See our apps</a><a class="btn ghost" href="#contact" data-t="c2">Talk to us</a></div>
-    <div class="facts"><div><b>0</b><span data-t="f1">monthly fees</span></div><div><b>3</b><span data-t="f2">languages</span></div><div><b>100%</b><span data-t="f3">works offline</span></div></div>
+    <div class="row"><a class="btn sun" href="https://converter.knoortools.com/" data-t="c0" data-adm="btn-convert" data-adm-name="Top button: Convert a video free">Convert a video free &rarr;</a><a class="btn ghost" href="#apps" data-t="c1" data-adm="btn-apps" data-adm-name="Top button: See our apps">See our apps</a><a class="btn ghost" href="#contact" data-t="c2" data-adm="btn-contact" data-adm-name="Top button: Talk to us">Talk to us</a></div>
+    <div class="facts" data-adm="facts" data-adm-name="Top numbers (0 monthly fees, 3 languages...)"><div><b>0</b><span data-t="f1">monthly fees</span></div><div><b>3</b><span data-t="f2">languages</span></div><div><b>100%</b><span data-t="f3">works offline</span></div></div>
   </div>
 </header>
 
-<section class="cards" id="apps" aria-label="Apps">
+<section class="cards" id="apps" aria-label="Apps" data-adm="sec-apps" data-adm-name="Section: Apps (all app cards)">
   <!--app:converter-->
   <div class="card">
     <div class="top"><div class="ic" style="background:#efe9ff"><svg viewBox="0 0 24 24" stroke="#4b2bb3"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg></div><div><h3>K.Noor Converter</h3><span class="tag" data-t="free">Free</span></div></div>
@@ -211,7 +211,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <!--/apps-->
 </section>
 
-<section class="band" id="salon"><div class="in">
+<section class="band" id="salon" data-adm="sec-salon" data-adm-name="Section: Everything a barbershop needs (Salon)"><div class="in">
   <div class="sec-h"><h2 data-t="sh">Everything a barbershop needs</h2><p data-t="sp2">Set it up once with your barbers, services, prices and hours. Then just open it every morning.</p></div>
   <div class="feats">
     <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3 data-t="a1">No double bookings</h3><p data-t="b1">Service, barber, free slot. One time, one customer.</p></div>
@@ -223,7 +223,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </div></section>
 
-<section class="band night" id="pricing"><div class="in">
+<section class="band night" id="pricing" data-adm="sec-pricing" data-adm-name="Section: Pricing"><div class="in">
   <div class="sec-h"><h2 data-t="ph">Pay once. Own it.</h2><p data-t="pp">K.Noor Salon prices in Saudi riyals. No monthly subscription.</p></div>
   <div class="prices">
     <div class="price"><h3 data-t="p1">Starter</h3><div class="amt">299 <small>SAR</small></div><ul><li data-t="p1a">1 device</li><li data-t="p1b">Up to 4 barbers</li><li data-t="p1c">Setup over WhatsApp</li><li data-t="p1d">3 months of updates</li></ul><a class="btn ghost" href="#contact" data-t="go">Get started</a></div>
@@ -232,7 +232,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </div></section>
 
-<section class="band" id="faq"><div class="in faq">
+<section class="band" id="faq" data-adm="sec-faq" data-adm-name="Section: Questions (FAQ)"><div class="in faq">
   <div class="sec-h" style="margin:0"><h2 data-t="fh">Questions</h2><p data-t="fp">Still unsure? Message us on WhatsApp.</p></div>
   <div>
     <details open><summary data-t="q1">Does it really work without internet?</summary><p data-t="r1">Yes. K.Noor Salon runs on your device and saves data there. Internet is only for downloading and updates.</p></details>
@@ -242,7 +242,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </div></section>
 
-<section class="band" id="contact" style="padding-top:0"><div class="in">
+<section class="band" id="contact" style="padding-top:0" data-adm="sec-contact" data-adm-name="Section: Contact / WhatsApp"><div class="in">
   <div class="cta">
     <svg class="rays" viewBox="-100 -100 200 200" aria-hidden="true"><use href="#rays"/></svg>
     <div><h2 data-t="ch">Want K.Noor Salon in your shop?</h2><p data-t="cp">Send a message. We reply in Arabic, English or Urdu.</p>
@@ -250,7 +250,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </div></section>
 
-<footer><div class="in"><span><b>K.Noor Tools</b> · Riyadh · © <span id="yr">2026</span></span><span data-t="legal">K.Noor Downloader is not affiliated with YouTube, Google, Meta, Facebook or Instagram.</span></div></footer>
+<footer><div class="in"><span><b>K.Noor Tools</b> · Riyadh · © <span id="yr">2026</span></span><span data-t="legal" data-adm="legal" data-adm-name="Footer: not affiliated with YouTube... line">K.Noor Downloader is not affiliated with YouTube, Google, Meta, Facebook or Instagram.</span></div></footer>
 
 <script>
 {

@@ -1,14 +1,18 @@
-// knoortools.com Worker.
-// - "/"              : serves index.html with the app cards arranged as set in the admin dashboard
-// - "/api/admin/*"   : read/save that arrangement; only for the owner, behind Cloudflare Access
-// Everything else is served straight from the static files (assets).
+// knoortools.com Worker: every request passes through here (run_worker_first: true).
+// - "/api/admin/*" : the owner dashboard's API (/admin), only after Cloudflare Access login
+// - HTML pages     : changed as set in the dashboard (apps order/labels, hidden parts, hidden pages)
+// - anything else  : served straight from the static files
 //
-// Cards in index.html are marked like this, and must stay that way:
-//   <!--app:converter-->  <div class="card">...</div>   (one marker per app, ids a-z 0-9 -)
-//   <!--/apps-->                                        (after the last card)
+// What the dashboard can control is marked in the HTML:
+//   App cards in index.html:  <!--app:converter-->  <div class="card">...</div>  ...  <!--/apps-->
+//   Any part of any page:     data-adm="sec-faq" data-adm-name="Section: Questions (FAQ)"
+//                             (key: a-z 0-9 -, name: what the owner sees in the dashboard)
+//   Pages:                    every URL in sitemap.xml except "/" can be hidden
 //
 // Settings live in D1 (table site_config, key 'apps') as JSON:
-//   { "order": ["salon", "converter", ...], "hidden": ["downloader"], "tags": { "shahvoice": "new" } }
+//   { "order": [...], "hidden": [...], "tags": {"shahvoice": "new"},   <- app cards
+//     "off": ["sec-faq", "nav-faq"],                                   <- hidden parts
+//     "pages_off": ["/splitnest/privacy"] }                            <- hidden pages
 
 const TAGS = {
   free: { cls: 'tag', text: 'Free' },
@@ -18,30 +22,64 @@ const TAGS = {
 };
 const ID_RE = /^[a-z0-9-]{1,40}$/;
 const CACHE_MS = 15000;
+const HIDE = ';display:none!important';
 let cache = { at: 0, cfg: null };
 
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (url.pathname.startsWith('/api/admin/')) return admin(req, env, url);
-    if (url.pathname === '/' && (req.method === 'GET' || req.method === 'HEAD')) return home(req, env);
-    return env.ASSETS.fetch(req);
+    if (req.method !== 'GET' && req.method !== 'HEAD') return env.ASSETS.fetch(req);
+    if (url.pathname.startsWith('/admin')) return env.ASSETS.fetch(req);
+
+    let cfg = null;
+    try { cfg = await getConfig(env); } catch { /* table missing or DB down: serve the site as written */ }
+    if (!cfg) return env.ASSETS.fetch(req);
+
+    const pagesOff = new Set(cfg.pages_off || []);
+    if (pagesOff.has(normPath(url.pathname))) {
+      return new Response(null, { status: 302, headers: { location: '/', 'cache-control': 'no-store' } });
+    }
+
+    const res = await env.ASSETS.fetch(req);
+    if (!res.ok || !(res.headers.get('content-type') || '').includes('text/html')) return res;
+    return rewrite(res, cfg, url.pathname === '/', req.method === 'HEAD');
   },
 };
 
-// ---------- home page ----------
-async function home(req, env) {
-  const res = await env.ASSETS.fetch(req);
-  if (!res.ok || !(res.headers.get('content-type') || '').includes('text/html')) return res;
-  let cfg = null;
-  try { cfg = await getConfig(env); } catch { /* table missing or DB down: show the page as written */ }
-  if (!cfg) return res;
-  const html = arrange(await res.text(), cfg);
+// "/splitnest", "/splitnest/", "/splitnest/index.html" -> "/splitnest/"; "/x.html" -> "/x"
+function normPath(p) {
+  p = p.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+  return p;
+}
+function pageVariants(p) {
+  const out = new Set([p]);
+  if (p.endsWith('/') && p !== '/') { out.add(p.slice(0, -1)); out.add(p + 'index.html'); }
+  else if (p !== '/') out.add(p + '.html');
+  return out;
+}
+
+async function rewrite(res, cfg, isHome, isHead) {
+  let html = await res.text();
+  if (isHome) html = arrange(html, cfg);
+
+  const off = new Set(cfg.off || []);
+  // ids of hidden sections: links pointing at them (#faq) are hidden too
+  const offAnchors = new Set();
+  for (const m of html.matchAll(/<[a-z]+\b[^>]*\bid="([^"]+)"[^>]*\bdata-adm="([a-z0-9-]+)"/g)) if (off.has(m[2])) offAnchors.add('#' + m[1]);
+  const offLinks = new Set();
+  for (const p of cfg.pages_off || []) for (const v of pageVariants(p)) { offLinks.add(v); offLinks.add('https://knoortools.com' + v); }
+
   const headers = new Headers(res.headers);
   headers.delete('content-length');
   headers.delete('etag');
   headers.set('cache-control', 'public, max-age=0, must-revalidate');
-  return new Response(req.method === 'HEAD' ? null : html, { status: res.status, headers });
+  const hide = { element(e) { e.setAttribute('style', (e.getAttribute('style') || '') + HIDE); } };
+  const out = new HTMLRewriter()
+    .on('[data-adm]', { element(e) { if (off.has(e.getAttribute('data-adm'))) hide.element(e); } })
+    .on('a[href]', { element(e) { const h = e.getAttribute('href'); if (offAnchors.has(h) || offLinks.has(h)) hide.element(e); } })
+    .transform(new Response(html, { status: res.status, headers }));
+  return isHead ? new Response(null, { status: out.status, headers: out.headers }) : out;
 }
 
 async function getConfig(env) {
@@ -79,7 +117,6 @@ function arrange(html, cfg) {
   const hidden = new Set(cfg.hidden || []);
   const tags = cfg.tags || {};
   const out = order.filter(id => !hidden.has(id)).map(id => setTag(parts.cards.get(id), tags[id]));
-  // keep the indentation of the first marker for the remaining ones
   return parts.before + out.join('') + parts.after;
 }
 
@@ -91,6 +128,32 @@ function listApps(html) {
     name: (chunk.match(/<h3>([^<]+)<\/h3>/) || [, id])[1],
     tag: (chunk.match(/<span class="tag[^"]*" data-t="([a-z]+)">/) || [, ''])[1],
   }));
+}
+
+function decode(s) {
+  return s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+}
+
+// Everything the dashboard can show: app cards, marked parts (home page) and pages (sitemap).
+async function catalog(env, url) {
+  const get = p => env.ASSETS.fetch(new Request(new URL(p, url), { method: 'GET' })).then(r => r.ok ? r.text() : '');
+  const homeHtml = await get('/');
+  const apps = listApps(homeHtml);
+  const parts = [];
+  const seen = new Set();
+  for (const m of homeHtml.matchAll(/data-adm="([a-z0-9-]+)"[^>]*?data-adm-name="([^"]+)"/g)) {
+    if (!seen.has(m[1])) { seen.add(m[1]); parts.push({ key: m[1], name: decode(m[2]) }); }
+  }
+  const sitemap = await get('/sitemap.xml');
+  const pages = [];
+  for (const m of sitemap.matchAll(/<loc>https?:\/\/[^/<]+(\/[^<]*)<\/loc>/g)) {
+    const path = m[1];
+    if (path === '/' || path.startsWith('/admin')) continue;
+    const page = await env.ASSETS.fetch(new Request(new URL(path, url), { method: 'GET', redirect: 'follow' }));
+    const title = page.ok ? (((await page.text()).match(/<title>([^<]*)<\/title>/) || [, ''])[1]) : '';
+    pages.push({ path, name: decode(title) || path });
+  }
+  return { apps, parts, pages };
 }
 
 // ---------- admin API ----------
@@ -106,11 +169,10 @@ async function admin(req, env, url) {
   if (!user) return json({ error: 'Not signed in' }, 401);
 
   if (url.pathname === '/api/admin/apps' && req.method === 'GET') {
-    const page = await env.ASSETS.fetch(new Request(new URL('/', url), { method: 'GET' }));
-    const apps = listApps(await page.text());
+    const cat = await catalog(env, url);
     let cfg = null;
     try { cfg = await getConfigFresh(env); } catch { cfg = null; }
-    return json({ apps, config: cfg || { order: apps.map(a => a.id), hidden: [], tags: {} }, tags: Object.keys(TAGS), user });
+    return json({ ...cat, config: cfg || {}, tags: Object.keys(TAGS), user });
   }
 
   if (url.pathname === '/api/admin/apps' && req.method === 'PUT') {
@@ -118,18 +180,21 @@ async function admin(req, env, url) {
     if (!(req.headers.get('content-type') || '').includes('application/json')) return json({ error: 'JSON only' }, 415);
     let body;
     try { body = await req.json(); } catch { return json({ error: 'Bad JSON' }, 400); }
-    const page = await env.ASSETS.fetch(new Request(new URL('/', url), { method: 'GET' }));
-    const known = new Set(listApps(await page.text()).map(a => a.id));
+    const cat = await catalog(env, url);
+    const known = new Set(cat.apps.map(a => a.id));
+    const knownParts = new Set(cat.parts.map(p => p.key));
+    const knownPages = new Set(cat.pages.map(p => p.path));
+    const list = (v, ok) => [...new Set((Array.isArray(v) ? v : []).filter(x => typeof x === 'string' && ok(x)))];
     const clean = {
-      order: (Array.isArray(body.order) ? body.order : []).filter(id => typeof id === 'string' && ID_RE.test(id) && known.has(id)),
-      hidden: (Array.isArray(body.hidden) ? body.hidden : []).filter(id => typeof id === 'string' && known.has(id)),
+      order: list(body.order, id => ID_RE.test(id) && known.has(id)),
+      hidden: list(body.hidden, id => known.has(id)),
       tags: {},
+      off: list(body.off, k => knownParts.has(k)),
+      pages_off: list(body.pages_off, p => knownPages.has(p)),
     };
     for (const [id, tag] of Object.entries(body.tags || {})) {
       if (known.has(id) && TAGS[tag]) clean.tags[id] = tag;
     }
-    clean.order = [...new Set(clean.order)];
-    clean.hidden = [...new Set(clean.hidden)];
     await env.DB.prepare(
       "INSERT INTO site_config (key, value, updated_at) VALUES ('apps', ?1, ?2) " +
       "ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at"

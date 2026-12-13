@@ -1,7 +1,6 @@
 // Cloudflare Workers settings for knoortools.com (no build step).
-// Static files are served as-is. A small Worker (worker/index.js) runs only for:
-//   "/"              -> arranges the app cards as set in the admin dashboard (/admin)
-//   "/api/admin/*"   -> the dashboard's save/load API (owner only, via Cloudflare Access)
+// A small Worker (worker/index.js) sees every request: it applies the owner dashboard (/admin)
+// settings to the pages (app order, hidden parts and pages) and serves the dashboard's API.
 {
   "name": "knoortools-site",
   "main": "worker/index.js",
@@ -16,7 +15,7 @@
     "directory": "./",
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "run_worker_first": ["/", "/api/admin/*"]
+    "run_worker_first": true
   },
   // Cloudflare Access (Zero Trust) values for the /admin login. Not secret.
   // Until both are filled in, the admin API refuses every request.
