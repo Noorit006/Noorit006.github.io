@@ -9,226 +9,146 @@
 <meta name="google-adsense-account" content="ca-pub-3460159052728066">
 <meta property="og:title" content="K.Noor Tools">
 <meta property="og:url" content="https://knoortools.com/">
-<meta name="theme-color" content="#0e0e12">
+<meta name="theme-color" content="#12305c">
 <link rel="icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion, warm and premium brand site
-   IDEA "Noor" means light: a rising sun with slow turning rays lights up the page
-   PICTURE full-width night-green hero, sun and rays behind the title, product cards rising out of it
-   COLOUR night green #0b2e25 fields, white, sun #ffc533 accent, leaf #0a7a5a support
-   TYPE Readex Pro 700 + 400 (Latin and Arabic in one family)
-   LAYOUT laptop: centred title over rays, two product cards overlapping the hero edge; phone: same order, stacked */
-:root{color-scheme:light;--night:#0b2e25;--night2:#0f3a2f;--ray:#17493b;--sun:#ffc533;--leaf:#0a7a5a;--ink:#10201b;--mute:#56665f;--line:#e2e9e6;--soft:#f4f8f6;--mint:#b7d9cc}
+/* Product suite: navy stage with the real apps on it, all app cards in one white bar.
+   COLOUR navy #12305c to #0b1f3f, white, link blue #1558d6. TYPE Manrope, IBM Plex Sans Arabic for Arabic. */
+:root{color-scheme:light;--navy:#0b1f3f;--navy1:#12305c;--blue:#1558d6;--ink:#0f1a2b;--mute:#53627a;--line:#dfe5ee;--soft:#f5f8fc;--pale:#c6d4ea}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "Readex Pro",system-ui,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
-h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.1;font-weight:700}
-[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{letter-spacing:0;line-height:1.3}
-a{color:inherit}
-.in{max-width:1180px;margin:0 auto}
-.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:500;text-decoration:none;white-space:nowrap;border:1px solid transparent;transition:transform .15s,background .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn.sun{background:var(--sun);color:#3a2a00}.btn.sun:hover{background:#ffd35e}
-.btn.ghost{border-color:rgba(255,255,255,.35);color:#fff}.btn.ghost:hover{background:rgba(255,255,255,.08)}
-.btn.leaf{background:var(--leaf);color:#fff}.btn.leaf:hover{background:#08684d}
-.btn.line{border-color:var(--line);color:var(--ink)}.btn.line:hover{border-color:var(--leaf)}
-/* hero */
-.hero{background:var(--night);color:#fff;position:relative;overflow:hidden;padding-bottom:150px}
-nav{position:relative;z-index:2;display:flex;align-items:center;gap:28px;padding:18px max(5vw,16px);max-width:1270px;margin:0 auto}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none;white-space:nowrap}
-.logo svg{width:34px;height:34px;flex:none}
-nav .l{display:flex;gap:24px;margin-inline-start:auto;font-size:15px;color:var(--mint)}
-nav .l a{text-decoration:none}nav .l a:hover{color:#fff}
-.lang{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
-.rays{position:absolute;left:50%;top:330px;width:1500px;height:1500px;margin:-750px 0 0 -750px;animation:spin 90s linear infinite;pointer-events:none}
-.glow{position:absolute;left:50%;top:330px;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:var(--night2)}
-.sunball{width:84px;height:84px;border-radius:50%;background:var(--sun);margin:0 auto 26px;position:relative;animation:rise 6s ease-in-out infinite}
-.sunball::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid rgba(255,197,51,.35);animation:ring 3s ease-out infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes rise{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.5);opacity:0}}
-.hc{position:relative;z-index:1;text-align:center;padding:48px max(5vw,16px) 0;max-width:860px;margin:0 auto}
-.hc h1{font-size:clamp(38px,6vw,72px)}
-.hc p{font-size:clamp(17px,1.6vw,20px);color:var(--mint);max-width:36em;margin:20px auto 32px}
-.hc .row{justify-content:center}
-.row{display:flex;gap:12px;flex-wrap:wrap}
-.facts{display:flex;justify-content:center;gap:clamp(20px,5vw,56px);margin-top:44px;flex-wrap:wrap}
-.facts div{font-size:14px;color:var(--mint)}
-.facts b{display:block;font-size:26px;color:#fff;font-weight:700}
-/* product cards */
-.cards{position:relative;z-index:3;max-width:1180px;margin:-110px auto 0;padding:0 max(5vw,16px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-@media(max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.fmts{display:flex;align-items:center;gap:8px;margin-bottom:12px}.fmts b{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-weight:600}.fmts b.to{background:#efe9ff;border-color:#d8ccff;color:#4b2bb3}
-.pb.v{background:#e6e0fb}.pb.v i{background:#6c4ad8}
-.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 30px 60px -36px rgba(11,46,37,.45);display:flex;flex-direction:column}
-.card .top{display:flex;align-items:center;gap:14px;margin-bottom:16px}
-.ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center}
-.ic svg{width:26px;height:26px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.card h3{font-size:24px}
-.tag{font-size:13px;font-weight:500;padding:3px 11px;border-radius:999px;background:#e7f5ef;color:var(--leaf)}
-.tag.s{background:#fff3d1;color:#7a5200}
-.card p{color:var(--mute);margin:0 0 18px}
-.demo{background:var(--soft);border-radius:14px;padding:16px;margin-bottom:22px;font-size:13px}
-.url{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--mute);margin-bottom:12px;white-space:nowrap;overflow:hidden}
-.url span{display:inline-block;overflow:hidden;vertical-align:bottom;animation:typ 6s steps(30) infinite}
-@keyframes typ{0%{width:0}40%,100%{width:15.5em}}
-.pb{height:9px;border-radius:5px;background:#dcefe7;overflow:hidden}
-.pb i{display:block;height:100%;background:var(--leaf);border-radius:5px;animation:grow 6s ease-in-out infinite}
-@keyframes grow{0%,35%{width:0}90%,100%{width:100%}}
-.ps{display:flex;justify-content:space-between;color:var(--mute);margin-top:8px}
-.slots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-.slots span{text-align:center;padding:8px 0;border-radius:8px;background:#fff;border:1px solid var(--line);white-space:nowrap}
-.slots .x{color:#b4bfbb;text-decoration:line-through}
-.slots .on{animation:pick 6s infinite}
-@keyframes pick{0%,40%{background:#fff;color:var(--ink);border-color:var(--line)}50%,100%{background:var(--leaf);color:#fff;border-color:var(--leaf)}}
-.who{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-.who span{padding:4px 12px;border-radius:999px;background:#fff;border:1px solid var(--line)}
-.who .on{background:var(--night);color:#fff;border-color:var(--night)}
-.card .row{margin-top:auto}
-@media(max-width:360px){.card .row .btn{white-space:normal;text-align:center}}
-.dlnote{margin:10px 0 0;font-size:13px;color:var(--mute)}.dlnote a{color:var(--leaf)}
-/* sections */
-.sec-h{max-width:640px;margin-bottom:44px}
-.sec-h h2{font-size:clamp(30px,3.8vw,46px)}
-.sec-h p{color:var(--mute);font-size:18px;margin:14px 0 0}
-.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.feat{border:1px solid var(--line);border-radius:18px;padding:26px;transition:border-color .2s,transform .2s}
-.feat:hover{border-color:var(--leaf);transform:translateY(-3px)}
-.feat .ic{width:44px;height:44px;border-radius:12px;background:#e7f5ef;margin-bottom:16px}
-.feat .ic svg{width:22px;height:22px;stroke:var(--leaf)}
-.feat h3{font-size:19px;margin-bottom:6px}
-.feat p{margin:0;color:var(--mute);font-size:15px}
-.night{background:var(--night);color:#fff}
-.night .sec-h p{color:var(--mint)}
-.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.price{background:var(--night2);border:1px solid #1f5244;border-radius:20px;padding:28px}
-.price.best{background:#fff;color:var(--ink);border-color:#fff;position:relative}
-.badge{position:absolute;top:-13px;inset-inline-start:24px;background:var(--sun);color:#3a2a00;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
-.price h3{font-size:20px}
-.amt{font-size:48px;font-weight:700;margin:14px 0 2px;white-space:nowrap}
-.amt small{font-size:16px;font-weight:400;opacity:.7}
-.price ul{list-style:none;padding:0;margin:18px 0 26px}
-.price li{padding:9px 0;border-top:1px solid rgba(255,255,255,.12);font-size:15px}
-.price.best li{border-color:var(--line)}
-.price .btn.ghost{width:100%;justify-content:center}
-.price.best .btn{width:100%;justify-content:center}
-.faq{display:grid;grid-template-columns:1fr 1.6fr;gap:56px}
-details{border-top:1px solid var(--line);padding:18px 0}details:last-child{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-weight:500;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::after{content:"+";color:var(--leaf);font-size:22px;line-height:1}
-details[open] summary::after{content:"–"}
-details p{color:var(--mute);margin:10px 0 0}
-.cta{position:relative;overflow:hidden;background:var(--night);color:#fff;border-radius:28px;padding:clamp(40px,6vw,72px) clamp(24px,5vw,64px);text-align:center}
-.cta .rays{top:100%;width:1000px;height:1000px;margin:-500px 0 0 -500px;animation-duration:120s}
-.cta>div{position:relative}
-.cta h2{font-size:clamp(28px,3.6vw,44px)}
-.cta p{color:var(--mint);margin:12px 0 26px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Manrope,"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.025em;line-height:1.15;font-weight:700}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{letter-spacing:0;line-height:1.35}
+a{color:inherit}img{display:block;max-width:100%}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #6ea0ff;outline-offset:3px}
+.in{width:100%;max-width:1280px;margin:0 auto;padding-inline:max(16px,3vw)}
+.band{padding-block:clamp(48px,6vw,88px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 24px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid transparent;transition:background .15s,border-color .15s}
+.btn.blue{background:var(--blue);color:#fff}.btn.blue:hover{background:#0f46ae}
+.btn.ghost{border-color:#ffffff59;color:#fff}.btn.ghost:hover{background:#ffffff14}
 .wa{background:#25d366;color:#05301a}.wa:hover{background:#2ee072}
-footer{padding:30px max(5vw,16px);color:var(--mute);font-size:14px}
-footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media(max-width:900px){.feats,.prices{grid-template-columns:repeat(2,minmax(0,1fr))}.faq{grid-template-columns:1fr;gap:20px}}
-@media(max-width:760px){nav .l{display:none}.lang{margin-inline-start:auto}.cards,.feats,.prices{grid-template-columns:1fr}.slots{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding-bottom:130px}.price.best{margin-top:8px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.url span{width:auto}.pb i{width:64%}}
-.guides{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.guide{display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid rgba(0,0,0,.08);border-radius:16px;background:#fff;color:inherit;text-decoration:none}.guide:hover{border-color:currentColor}.guide span{font-size:14px;opacity:.75}@media(max-width:900px){.guides{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.guides{grid-template-columns:1fr}}.flinks a{color:inherit}
+/* top */
+.stage{background:linear-gradient(var(--navy1),var(--navy));color:#fff;overflow:hidden}
+nav{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none;white-space:nowrap}.logo svg{width:28px;height:28px;flex:none}
+nav .l{display:flex;gap:28px;margin-inline-start:auto;font-size:15px}nav .l a{text-decoration:none;padding-block:8px}nav .l a:hover{text-decoration:underline;text-underline-offset:6px}
+.lang{font:inherit;font-size:14px;background:none;border:1px solid #ffffff4d;color:#fff;border-radius:99px;padding:8px 16px;min-height:40px;cursor:pointer}.lang:hover{background:#ffffff14}
+.head{display:flex;justify-content:space-between;align-items:end;gap:32px;padding-block:26px 34px}
+h1{font-size:clamp(32px,3.7vw,50px);line-height:1.08;letter-spacing:-.035em;max-width:11.5em;text-wrap:balance}
+.head p{max-width:380px;color:var(--pale)}
+.dev{position:relative;height:400px;direction:ltr}
+.dev>*{position:absolute;overflow:hidden;box-shadow:0 24px 50px -18px #0009}
+.dev img{width:100%;height:auto}
+.conv{width:47%;left:0;top:56px;border-radius:12px;background:#0b0b0f}
+.win{width:58%;left:21%;top:0;border-radius:10px;background:#fff}
+.phone{width:188px;height:390px;border:7px solid #14141a;border-bottom:0;border-radius:30px 30px 0 0;background:#14141a}.phone img{border-radius:22px 22px 0 0}
+.p1{right:13.5%;top:52px}.p2{right:0;top:92px}
+/* app cards */
+#apps{position:relative;margin-top:-76px}
+.cards{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 50px -24px #0b1f3f66;overflow:hidden;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{position:relative;display:flex;flex-direction:column;padding:22px 20px;text-decoration:none;box-shadow:-1px -1px 0 #e6ebf2;transition:background .15s}.card:hover{background:var(--soft)}
+.card:focus-visible{outline-offset:-4px}
+.ic{width:44px;height:44px;border-radius:11px;margin-bottom:14px}
+.card h3{font-size:17px;letter-spacing:-.01em}
+.card p{font-size:14.5px;line-height:1.45;color:var(--mute);margin:4px 0 14px}
+.tag{position:absolute;top:22px;inset-inline-end:18px;font-size:13px;font-weight:500;color:var(--mute)}
+.go{margin-top:auto;font-size:14.5px;font-weight:600;color:var(--blue)}.card:hover .go{text-decoration:underline;text-underline-offset:4px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;padding-block:60px 0}.facts h2{font-size:19px;margin-bottom:6px}.facts p{color:var(--mute)}
+/* sections */
+.sec-h{max-width:660px;margin-bottom:38px}.sec-h h2,.cta h2{font-size:clamp(28px,3vw,40px)}.sec-h p{color:var(--mute);font-size:17px;margin-top:12px}
+#salon{background:var(--soft)}#pricing{margin-top:clamp(48px,6vw,80px)}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 40px}
+.feat svg{display:block;width:28px;height:28px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+.feat h3{font-size:18px;margin-bottom:5px}.feat p{color:var(--mute);font-size:15.5px}
+.night{background:var(--navy);color:#fff}.night .sec-h p{color:var(--pale)}
+.prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.price{border:1px solid #2c4470;border-radius:16px;padding:26px 22px;position:relative;display:flex;flex-direction:column}
+.price.best{background:#fff;color:var(--ink);border-color:#fff}
+.badge{position:absolute;top:27px;inset-inline-end:22px;color:#9cc0ff;font-size:14px;font-weight:600}
+.best .badge{color:var(--blue)}.price h3{font-size:19px}.price .w{font-size:14.5px;color:var(--pale);margin-top:4px}.best .w{color:var(--mute)}.pnote{color:var(--pale);font-size:14.5px;margin-top:24px}.amt{font-size:46px;font-weight:700;letter-spacing:-.03em;margin-top:12px;white-space:nowrap}.amt small{font-size:16px;font-weight:500;letter-spacing:0;opacity:.75}
+.price ul{list-style:none;padding:0;margin:18px 0 26px}.price li{padding:10px 0;border-top:1px solid #ffffff24;font-size:15px}.price.best li{border-color:var(--line)}
+.price .btn{margin-top:auto}
+.guides{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px}
+.guide{display:flex;flex-direction:column;gap:5px;padding:20px 0;border-top:1px solid var(--line);text-decoration:none}.guide span{font-size:14.5px;color:var(--mute)}.guide:hover b{color:var(--blue)}
+.faq{display:grid;grid-template-columns:1fr 1.7fr;gap:56px}#faq{padding-top:0}
+details{border-top:1px solid var(--line);padding:18px 0}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--blue);font-size:22px;line-height:1}details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin-top:10px}
+.cta{background:linear-gradient(var(--navy1),var(--navy));color:#fff;border-radius:18px;padding:clamp(28px,4.5vw,56px);display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}.cta p{color:var(--pale);margin-top:8px}
+footer{border-top:1px solid var(--line);padding-block:26px;color:var(--mute);font-size:14.5px}footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:1040px){.phone{width:150px}.dev{height:320px}.guides,.prices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.faq{grid-template-columns:1fr;gap:0}}
+@media(max-width:760px){nav .l{display:none}.lang{margin-inline-start:auto}.head{display:block;padding-block:8px 24px}.head p{margin-top:10px}
+.dev{height:210px}.conv,.p1{display:none}.win{width:92%;left:0}.phone{width:104px;border-width:4px;border-bottom:0;border-radius:18px 18px 0 0;top:20px}.phone img{border-radius:14px 14px 0 0}#apps{margin-top:-44px}
+.cards{grid-template-columns:1fr}.card{display:grid;grid-template-columns:44px minmax(0,1fr) auto;column-gap:14px;align-items:center;padding:14px 16px}.ic{grid-row:1/3;margin:0}.card h3{grid-column:2}.card p{grid-column:2;margin:0}.tag{position:static;grid-column:3;grid-row:1;text-align:end}.go{grid-column:3;grid-row:2;margin:0;text-align:end}
+.facts,.feats,.prices{grid-template-columns:1fr;gap:24px}.facts{padding-top:40px}}
+@media(max-width:520px){.guides{grid-template-columns:1fr}.cta .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="glow"></div>
-  <svg class="rays" viewBox="-100 -100 200 200" aria-hidden="true"><g id="rays" fill="#17493b"></g></svg>
+<header class="stage"><div class="in">
   <nav>
-    <a class="logo" href="#" aria-label="K.Noor Tools home"><svg viewBox="0 0 120 120" aria-hidden="true"><path fill="#c8f53c" fill-rule="evenodd" d="M60 8C64 40 80 56 112 60C80 64 64 80 60 112C56 80 40 64 8 60C40 56 56 40 60 8Z M60 34C62 50 70 58 86 60C70 62 62 70 60 86C58 70 50 62 34 60C50 58 58 50 60 34Z"/></svg>K.Noor Tools</a>
-    <div class="l"><a href="#apps" data-t="n1" data-adm="nav-apps" data-adm-name="Menu link: Apps">Apps</a><a href="https://converter.knoortools.com/" data-t="n5" data-adm="nav-converter" data-adm-name="Menu link: Converter">Converter</a><a href="/splitnest/" data-adm="nav-splitnest" data-adm-name="Menu link: SplitNest">SplitNest</a><a href="/noorscan/" data-adm="nav-noorscan" data-adm-name="Menu link: NoorScan">NoorScan</a><a href="/shahvoice/" data-adm="nav-shahvoice" data-adm-name="Menu link: ShahVoice">ShahVoice</a><a href="#salon" data-t="n2" data-adm="nav-salon" data-adm-name="Menu link: K.Noor Salon">K.Noor Salon</a><a href="#pricing" data-t="n3" data-adm="nav-pricing" data-adm-name="Menu link: Pricing">Pricing</a><a href="#faq" data-t="n4" data-adm="nav-faq" data-adm-name="Menu link: FAQ">FAQ</a></div>
+    <a class="logo" href="#" aria-label="K.Noor Tools home"><svg viewBox="0 0 120 120" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M60 8C64 40 80 56 112 60C80 64 64 80 60 112C56 80 40 64 8 60C40 56 56 40 60 8Z M60 34C62 50 70 58 86 60C70 62 62 70 60 86C58 70 50 62 34 60C50 58 58 50 60 34Z"/></svg>K.Noor Tools</a>
+    <div class="l"><a href="#apps" data-t="n1" data-adm="nav-apps" data-adm-name="Menu link: Apps">Apps</a><a href="#pricing" data-t="n3" data-adm="nav-pricing" data-adm-name="Menu link: Pricing">Pricing</a><a href="#guides" data-t="n6" data-adm="nav-guides" data-adm-name="Menu link: Guides">Guides</a><a href="#faq" data-t="n4" data-adm="nav-faq" data-adm-name="Menu link: FAQ">FAQ</a><a href="#contact" data-t="n7" data-adm="nav-contact" data-adm-name="Menu link: Contact">Contact</a></div>
     <button class="lang" id="lang" data-adm="lang" data-adm-name="Arabic language button">العربية</button>
   </nav>
-  <div class="hc">
-    <div class="sunball" aria-hidden="true"></div>
-    <h1 data-t="h1">Bringing light to small business software</h1>
-    <p data-t="lead">Simple tools for salons, shops and small teams. They work without internet, you pay once, and your data stays on your own device.</p>
-    <div class="row"><a class="btn sun" href="https://converter.knoortools.com/" data-t="c0" data-adm="btn-convert" data-adm-name="Top button: Convert a video free">Convert a video free &rarr;</a><a class="btn ghost" href="#apps" data-t="c1" data-adm="btn-apps" data-adm-name="Top button: See our apps">See our apps</a><a class="btn ghost" href="#contact" data-t="c2" data-adm="btn-contact" data-adm-name="Top button: Talk to us">Talk to us</a></div>
-    <div class="facts" data-adm="facts" data-adm-name="Top numbers (0 monthly fees, 3 languages...)"><div><b>0</b><span data-t="f1">monthly fees</span></div><div><b>3</b><span data-t="f2">languages</span></div><div><b>100%</b><span data-t="f3">works offline</span></div></div>
+  <div class="head"><h1 data-t="h1">Software that keeps everyday work simple</h1><p data-t="lead">Focused apps for video, audio, documents, bills and bookings.</p></div>
+  <div class="dev" aria-hidden="true" data-adm="app-pictures" data-adm-name="Top pictures of the apps">
+    <div class="conv"><img src="/assets/home/converter.webp" alt="" width="894" height="562"></div>
+    <div class="win"><img src="/assets/home/shahvoice.webp" alt="" width="1122" height="670"></div>
+    <div class="phone p1"><img src="/assets/home/noorscan.webp" alt="" width="432" height="744"></div>
+    <div class="phone p2"><img src="/assets/home/splitnest.webp" alt="" width="432" height="744"></div>
   </div>
-</header>
+</div></header>
 
-<section class="cards" id="apps" aria-label="Apps" data-adm="sec-apps" data-adm-name="Section: Apps (all app cards)">
+<section class="in" id="apps" aria-label="Apps" data-adm="sec-apps" data-adm-name="Section: Apps (all app cards)"><div class="cards">
   <!--app:converter-->
-  <div class="card">
-    <div class="top"><div class="ic" style="background:#efe9ff"><svg viewBox="0 0 24 24" stroke="#4b2bb3"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg></div><div><h3>K.Noor Converter</h3><span class="tag" data-t="free">Free</span></div></div>
-    <p data-t="cvp">Convert any video to MP4, MP3, GIF and more, on your phone or computer. Your files never leave your device.</p>
-    <div class="demo" aria-hidden="true">
-      <div class="fmts"><b>MKV</b><span>&rarr;</span><b class="to">MP4</b></div>
-      <div class="pb v"><i></i></div>
-      <div class="ps"><span data-t="cvd">No upload</span><span>100% free</span></div>
-    </div>
-    <div class="row"><a class="btn leaf" href="https://converter.knoortools.com/" data-t="cvo">Open converter</a><a class="btn line" href="https://github.com/Noorit006/knoor-converter" data-t="src">Source code</a></div>
-  </div>
+  <a class="card" href="https://converter.knoortools.com/"><img class="ic" src="/assets/home/icon-converter.svg" alt="" width="44" height="44"><h3>K.Noor Converter</h3><p data-t="cvp">Turn any video into MP4, MP3 or GIF.</p><span class="tag" data-t="free">Free</span><span class="go" data-t="cvo">Open</span></a>
   <!--app:splitnest-->
-  <div class="card">
-    <div class="top"><div class="ic" style="background:#e6f0ff"><svg viewBox="0 0 24 24" stroke="#1f5fbf"><path d="M3 11l9-7 9 7M5 10v10h14V10M9 20v-5h6v5"/></svg></div><div><h3>SplitNest</h3><span class="tag" data-t="free">Free</span></div></div>
-    <p data-t="snp">Share the house, split the bills. Rent, groceries and utilities in one place, and you always know who owes whom.</p>
-    <div class="demo" aria-hidden="true">
-      <div class="fmts"><b>Ahmed</b><span>&rarr;</span><b class="to">Sam £40</b></div>
-      <div class="ps"><span data-t="snd">Everyone sees the same balance</span></div>
-    </div>
-    <div class="row"><a class="btn leaf" href="/splitnest/SplitNest-Android.apk" download data-t="sna">Download for Android</a><a class="btn line" href="/splitnest/" data-t="snm">Learn more</a></div>
-    <p class="dlnote"><span data-t="snn">Android 8+ · 11 MB · iPhone coming later.</span></p>
-  </div>
+  <a class="card" href="/splitnest/"><img class="ic" src="/assets/home/icon-splitnest.webp" alt="" width="44" height="44"><h3>SplitNest</h3><p data-t="snp">Share the house, split the bills.</p><span class="tag" data-t="free">Free</span><span class="go" data-t="sna">Get the app</span></a>
   <!--app:noorscan-->
-  <div class="card">
-    <div class="top"><img class="ic" src="/noorscan/icon.svg" alt="" width="52" height="52"><div><h3>NoorScan</h3><span class="tag s" data-t="soon">Coming soon</span></div></div>
-    <p data-t="nsp">Scan documents with your phone into clean PDFs. Reads text in 22 languages, reminds you before your Iqama or passport expires, and keeps private papers locked.</p>
-    <div class="demo" aria-hidden="true">
-      <div class="fmts"><b data-t="nsf">Photo</b><span>&rarr;</span><b class="to">PDF</b></div>
-      <div class="ps"><span data-t="nsd">Android and iPhone</span><span data-t="nsw">No watermark</span></div>
-    </div>
-    <div class="row"><a class="btn leaf" href="/noorscan/" data-t="nsm">See NoorScan</a></div>
-  </div>
+  <a class="card" href="/noorscan/"><img class="ic" src="/noorscan/icon.svg" alt="" width="44" height="44"><h3>NoorScan</h3><p data-t="nsp">Scan papers into clean PDFs.</p><span class="tag s" data-t="soon">Coming soon</span><span class="go" data-t="snm">Learn more</span></a>
   <!--app:shahvoice-->
-  <div class="card">
-    <div class="top"><img class="ic" src="/shahvoice/icon.svg" alt="" width="52" height="52"><div><h3>ShahVoice</h3><span class="tag" data-t="new">New</span></div></div>
-    <p data-t="aup">Edit audio like a document. Delete a word in the text and it is gone from the recording, and AI removes background noise on your computer.</p>
-    <div class="demo" aria-hidden="true">
-      <div class="fmts"><b><s>umm</s> so</b><span>&rarr;</span><b class="to">so</b></div>
-      <div class="ps"><span data-t="aud">Windows and Mac</span><span data-t="auo">Works offline</span></div>
-    </div>
-    <div class="row"><a class="btn leaf" href="/shahvoice/" data-t="aum">See ShahVoice</a></div>
-  </div>
+  <a class="card" href="/shahvoice/"><img class="ic" src="/shahvoice/icon.svg" alt="" width="44" height="44"><h3>ShahVoice</h3><p data-t="aup">Edit audio like a document.</p><span class="tag" data-t="new">New</span><span class="go" data-t="snm">Learn more</span></a>
   <!--app:salon-->
-  <div class="card">
-    <div class="top"><div class="ic" style="background:#fff3d1"><svg viewBox="0 0 24 24" stroke="#9a6a00"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 16 20 4M16 16 4 4"/></svg></div><div><h3>K.Noor Salon</h3><span class="tag s" data-t="biz">For business</span></div></div>
-    <p data-t="slp">Bookings and walk-in queue for barbershops. Customers pick a barber and a time, the counter sees it live.</p>
-    <div class="demo" aria-hidden="true">
-      <div class="who"><span class="on">Bilal</span><span>Yusuf</span><span>Imran</span><span>Emre</span></div>
-      <div class="slots"><span class="x">4:00</span><span>4:20</span><span class="on">4:40</span><span>5:00</span><span class="x">5:20</span><span>5:40</span></div>
-    </div>
-    <div class="row"><a class="btn leaf" href="#pricing" data-t="sp">See prices</a><a class="btn line" href="#contact" data-t="dm">Ask for a demo</a></div>
-  </div>
+  <a class="card" href="#salon"><img class="ic" src="/assets/home/icon-salon.svg" alt="" width="44" height="44"><h3>K.Noor Salon</h3><p data-t="slp">Bookings and queue for barbers.</p><span class="tag s" data-t="biz">For business</span><span class="go" data-t="snm">Learn more</span></a>
   <!--/apps-->
-</section>
+</div></section>
+
+<section class="in" data-adm="facts" data-adm-name="Three points under the apps (free, private, talk to us)"><div class="facts">
+  <div><h2 data-t="f1">Free to start</h2><p data-t="f1p">The converter and SplitNest cost nothing.</p></div>
+  <div><h2 data-t="f2">Your files stay with you</h2><p data-t="f2p">Videos, scans and recordings are worked on your own device.</p></div>
+  <div><h2 data-t="f3">Talk to a person</h2><p data-t="f3p">Message us on WhatsApp in Arabic, English or Urdu.</p></div>
+</div></section>
+
+<section class="band night" id="pricing" data-adm="sec-pricing" data-adm-name="Section: Pricing (ShahVoice)"><div class="in">
+  <div class="sec-h"><h2 data-t="ph">ShahVoice pricing</h2><p data-t="pp">Start free. Every new user gets a 7-day Pro trial, no card needed.</p></div>
+  <div class="prices">
+    <div class="price"><h3 data-t="p1">Free</h3><p class="w" data-t="w1">Try it and do light editing</p><div class="amt"><bdi>$0</bdi> <small data-t="u1">forever</small></div><ul><li data-t="p1a">Cut, trim, fade, volume</li><li data-t="p1b">Music tracks, copy and paste, recording</li><li data-t="p1c">Noise removal</li><li data-t="p1d">Edit by text: 30 min a month</li><li data-t="p1e">Studio voice: 3 files a month</li><li data-t="p1f">Batch: 5 files at a time</li></ul><a class="btn ghost" href="https://github.com/Noorit006/shahvoice-releases/releases/latest/download/ShahVoice-Windows-Setup.exe" data-t="bf">Download free</a></div>
+    <div class="price"><h3 data-t="p2">Pro Monthly</h3><p class="w" data-t="w2">For regular creators</p><div class="amt"><bdi>$9</bdi> <small data-t="u2">/ month</small></div><ul><li data-t="v1">Unlimited edit by text</li><li data-t="v2">Studio effects and macros</li><li data-t="v3">Unlimited studio voice</li><li data-t="v4">Unlimited batch + saved recipes</li><li data-t="v5">Subtitles (SRT, VTT)</li><li data-t="v6">Voice / music split</li></ul><a class="btn ghost" href="https://checkout.dodopayments.com/buy/pdt_0NuEF2SdOhxUpRzG4TzS8?quantity=1" data-t="bm">Buy Monthly</a></div>
+    <div class="price best"><span class="badge" data-t="save">Save 36%</span><h3 data-t="p3">Pro Yearly</h3><p class="w" data-t="w3">Best value for editors</p><div class="amt"><bdi>$69</bdi> <small data-t="u3">/ year</small></div><ul><li data-t="v1">Unlimited edit by text</li><li data-t="v2">Studio effects and macros</li><li data-t="v3">Unlimited studio voice</li><li data-t="v4">Unlimited batch + saved recipes</li><li data-t="v5">Subtitles (SRT, VTT)</li><li data-t="v6">Voice / music split</li></ul><a class="btn blue" href="https://checkout.dodopayments.com/buy/pdt_0NuEF6BSGVg78Bwl14bvM?quantity=1" data-t="by">Buy Yearly</a></div>
+    <div class="price"><span class="badge" data-t="lo">Launch offer</span><h3 data-t="p4">Lifetime</h3><p class="w" data-t="w4">Pay once</p><div class="amt"><bdi>$149</bdi> <small data-t="u4">one time</small></div><ul><li data-t="p4a">Everything in Pro</li><li data-t="p4b">Keeps working forever</li><li data-t="p4c">1 year of new features and AI models</li><li data-t="p4d">Use on 2 computers</li><li data-t="p4e">Only while the launch offer lasts</li></ul><a class="btn ghost" href="https://checkout.dodopayments.com/buy/pdt_0NuEFADpgizY14EDrsbgM?quantity=1" data-t="bl">Buy Lifetime</a></div>
+  </div>
+  <p class="pnote"><span data-t="pn">Windows 10 and 11. Prices are in US dollars; tax may be added at checkout for your country.</span> <a href="/shahvoice/refund" data-t="pr">14-day refund</a> · <a href="/shahvoice/#pricing" data-t="pm">All plan details</a></p>
+</div></section>
 
 <section class="band" id="salon" data-adm="sec-salon" data-adm-name="Section: Everything a barbershop needs (Salon)"><div class="in">
   <div class="sec-h"><h2 data-t="sh">Everything a barbershop needs</h2><p data-t="sp2">Set it up once with your barbers, services, prices and hours. Then just open it every morning.</p></div>
   <div class="feats">
-    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3 data-t="a1">No double bookings</h3><p data-t="b1">Service, barber, free slot. One time, one customer.</p></div>
-    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3 data-t="a2">Counter screen</h3><p data-t="b2">Every chair, every walk-in and who's next, on one tablet.</p></div>
-    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></div><h3 data-t="a3">Prayer times</h3><p data-t="b3">Slots close by themselves during the breaks you set.</p></div>
-    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M17 11a3 3 0 0 0 0-6M21 20c0-2-1-4-3-4.5"/></svg></div><h3 data-t="a4">Your team, your prices</h3><p data-t="b4">Barbers, days off, services and prices in SAR.</p></div>
-    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3 data-t="a5">Daily report</h3><p data-t="b5">Bookings and earnings for the day and for each barber.</p></div>
-    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></div><h3 data-t="a6">One-click backup</h3><p data-t="b6">Your data stays with you. Nothing sits on our servers.</p></div>
-  </div>
-</div></section>
-
-<section class="band night" id="pricing" data-adm="sec-pricing" data-adm-name="Section: Pricing"><div class="in">
-  <div class="sec-h"><h2 data-t="ph">Pay once. Own it.</h2><p data-t="pp">K.Noor Salon prices in Saudi riyals. No monthly subscription.</p></div>
-  <div class="prices">
-    <div class="price"><h3 data-t="p1">Starter</h3><div class="amt">299 <small>SAR</small></div><ul><li data-t="p1a">1 device</li><li data-t="p1b">Up to 4 barbers</li><li data-t="p1c">Setup over WhatsApp</li><li data-t="p1d">3 months of updates</li></ul><a class="btn ghost" href="#contact" data-t="go">Get started</a></div>
-    <div class="price best"><span class="badge" data-t="pop">Most popular</span><h3 data-t="p2">Salon</h3><div class="amt">499 <small>SAR</small></div><ul><li data-t="p2a">Counter + customer screen</li><li data-t="p2b">Unlimited barbers</li><li data-t="p2c">Your logo and colours</li><li data-t="p2d">1 year of updates and help</li></ul><a class="btn sun" href="#contact" data-t="go">Get started</a></div>
-    <div class="price"><h3 data-t="p3">Support plan</h3><div class="amt">149 <small data-t="yr">SAR / year</small></div><ul><li data-t="p3a">All new versions</li><li data-t="p3b">Priority WhatsApp help</li><li data-t="p3c">Move to a new device</li><li data-t="p3d">Optional, cancel any time</li></ul><a class="btn ghost" href="#contact" data-t="ask">Ask us</a></div>
+    <div class="feat"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><h3 data-t="a1">No double bookings</h3><p data-t="b1">Service, barber, free slot. One time, one customer.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><h3 data-t="a2">Counter screen</h3><p data-t="b2">Every chair, every walk-in and who's next, on one tablet.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg><h3 data-t="a3">Prayer times</h3><p data-t="b3">Slots close by themselves during the breaks you set.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M17 11a3 3 0 0 0 0-6M21 20c0-2-1-4-3-4.5"/></svg><h3 data-t="a4">Your team, your prices</h3><p data-t="b4">Barbers, days off, services and prices in SAR.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3 data-t="a5">Daily report</h3><p data-t="b5">Bookings and earnings for the day and for each barber.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><h3 data-t="a6">One-click backup</h3><p data-t="b6">Your data stays with you. Nothing sits on our servers.</p></div>
   </div>
 </div></section>
 
@@ -247,9 +167,8 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section class="band" id="contact" style="padding-top:0" data-adm="sec-contact" data-adm-name="Section: Contact / WhatsApp"><div class="in">
   <div class="cta">
-    <svg class="rays" viewBox="-100 -100 200 200" aria-hidden="true"><use href="#rays"/></svg>
-    <div><h2 data-t="ch">Want K.Noor Salon in your shop?</h2><p data-t="cp">Send a message. We reply in Arabic, English or Urdu.</p>
-    <a class="btn wa" href="https://wa.me/966510361730?text=Hello%20K.Noor%20Tools" data-t="wa">Chat on WhatsApp</a></div>
+    <div><h2 data-t="ch">Want K.Noor Salon in your shop?</h2><p data-t="cp">Send a message. We reply in Arabic, English or Urdu.</p></div>
+    <a class="btn wa" href="https://wa.me/966510361730?text=Hello%20K.Noor%20Tools" data-t="wa">Chat on WhatsApp</a>
   </div>
 </div></section>
 
@@ -257,15 +176,17 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <script>
 {
-  const g = document.getElementById("rays"); let s = "";
-  for (let i = 0; i < 24; i++) { const a = i * 15; s += `<path d="M-3 -34 L3 -34 L9 -100 L-9 -100 Z" transform="rotate(${a})"/>`; }
-  g.innerHTML = s;
   const AR = {
-    n1:"التطبيقات", n2:"K.Noor Salon", n3:"الأسعار", n4:"الأسئلة",
-    h1:"نُضيء برامج الأعمال الصغيرة", lead:"أدوات بسيطة للصالونات والمحلات والفرق الصغيرة. تعمل بدون إنترنت، تدفع مرة واحدة، وبياناتك تبقى على جهازك.",
-    c0:"حوّل فيديو مجانًا ←", c1:"شاهد تطبيقاتنا", c2:"تواصل معنا", f1:"بدون رسوم شهرية", f2:"لغات", f3:"يعمل بدون إنترنت",
-    free:"مجاني", cvp:"حوّل أي فيديو إلى MP4 أو MP3 أو GIF وغيرها، على هاتفك أو حاسوبك. ملفاتك لا تغادر جهازك أبداً.", cvd:"بدون رفع", cvo:"افتح المحوّل", snp:"شارك السكن وقسّم الفواتير. الإيجار والبقالة والخدمات في مكان واحد، وتعرف دائمًا من يدين لمن.", snd:"الجميع يرى نفس الرصيد", sna:"تنزيل لأندرويد", snm:"اعرف المزيد", nsp:"امسح مستنداتك بهاتفك إلى ملفات PDF نظيفة. يقرأ النص بـ 22 لغة، ويذكّرك قبل انتهاء الإقامة أو الجواز، ويحفظ أوراقك الخاصة مقفلة.", nsf:"صورة", nsd:"أندرويد وآيفون", nsw:"بدون علامة مائية", nsm:"تعرّف على NoorScan", snn:"أندرويد 8+ · ‏11 ميجابايت · الآيفون لاحقًا.", soon:"قريبًا", new:"جديد",gh:"مشكلة في فيديو؟ أصلحها مجانًا",gp:"أدلة خطوة بخطوة لأكثر مشاكل الفيديو شيوعًا. كلها تستخدم محوّلنا المجاني الذي يعمل في متصفحك دون رفع ملفاتك.",f_about:"من نحن",f_contact:"اتصل بنا",f_privacy:"الخصوصية",f_terms:"الشروط", aup:"عدّل الصوت كأنه مستند. احذف كلمة من النص فتختفي من التسجيل، ويزيل الذكاء الاصطناعي الضوضاء على جهازك.", aud:"ويندوز وماك", auo:"يعمل بدون إنترنت", aum:"تعرّف على ShahVoice", n5:"المحوّل", src:"الكود المصدري",
-    biz:"للأعمال", slp:"حجوزات وطابور للحلاقين. العميل يختار الحلاق والوقت، والكاونتر يرى كل شيء مباشرة.", sp:"شاهد الأسعار", dm:"اطلب عرضًا",
+    f3p:"راسلنا على واتساب بالعربية أو الإنجليزية أو الأردو.",
+    f2p:"تُعالَج الفيديوهات والمستندات والتسجيلات على جهازك أنت.",
+    f1p:"المحوّل وSplitNest مجانيان بالكامل.",
+    n7:"اتصل بنا",
+    n6:"الأدلة",
+    n1:"التطبيقات", n3:"الأسعار", n4:"الأسئلة",
+    h1:"برامج تُبسّط عملك اليومي", lead:"تطبيقات متخصصة للفيديو والصوت والمستندات والفواتير والحجوزات.",
+    f1:"ابدأ مجانًا", f2:"ملفاتك تبقى معك", f3:"تحدّث مع شخص حقيقي",
+    free:"مجاني", cvp:"حوّل أي فيديو إلى MP4 أو MP3 أو GIF.", cvo:"افتح", snp:"شارك السكن وقسّم الفواتير.", sna:"حمّل التطبيق", snm:"اعرف المزيد", nsp:"حوّل أوراقك إلى ملفات PDF واضحة.", soon:"قريبًا", new:"جديد",gh:"مشكلة في فيديو؟ أصلحها مجانًا",gp:"أدلة خطوة بخطوة لأكثر مشاكل الفيديو شيوعًا. كلها تستخدم محوّلنا المجاني الذي يعمل في متصفحك دون رفع ملفاتك.",f_about:"من نحن",f_contact:"اتصل بنا",f_privacy:"الخصوصية",f_terms:"الشروط", aup:"عدّل الصوت كأنه مستند.", 
+    biz:"للأعمال", slp:"حجوزات وطابور للحلاقين.", 
     sh:"كل ما يحتاجه محل الحلاقة", sp2:"جهّزه مرة واحدة بالحلاقين والخدمات والأسعار وساعات العمل، ثم افتحه كل صباح.",
     a1:"بدون تعارض في الحجوزات", b1:"خدمة، حلاق، ووقت متاح. وقت واحد لعميل واحد.",
     a2:"شاشة الكاونتر", b2:"كل كرسي وكل زبون حاضر ومن التالي، على تابلت واحد.",
@@ -273,15 +194,12 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     a4:"فريقك وأسعارك", b4:"الحلاقون وأيام الإجازة والخدمات والأسعار بالريال.",
     a5:"تقرير يومي", b5:"الحجوزات والدخل لليوم ولكل حلاق.",
     a6:"نسخ احتياطي بضغطة", b6:"بياناتك معك. لا شيء على خوادمنا.",
-    ph:"ادفع مرة واحدة وامتلكه", pp:"أسعار K.Noor Salon بالريال السعودي. بدون اشتراك شهري.",
-    p1:"البداية", p1a:"جهاز واحد", p1b:"حتى 4 حلاقين", p1c:"التجهيز عبر واتساب", p1d:"تحديثات لمدة 3 أشهر", go:"ابدأ الآن",
-    pop:"الأكثر طلبًا", p2:"الصالون", p2a:"كاونتر + شاشة العملاء", p2b:"عدد غير محدود من الحلاقين", p2c:"شعارك وألوانك", p2d:"سنة تحديثات ودعم",
-    p3:"خطة الدعم", yr:"ريال / سنة", p3a:"كل الإصدارات الجديدة", p3b:"مساعدة واتساب بأولوية", p3c:"النقل لجهاز جديد", p3d:"اختياري، إلغاء في أي وقت", ask:"اسألنا",
     fh:"الأسئلة الشائعة", fp:"لست متأكدًا؟ راسلنا على واتساب.",
     q1:"هل يعمل فعلًا بدون إنترنت؟", r1:"نعم. K.Noor Salon يعمل على جهازك ويحفظ البيانات عليه. الإنترنت فقط للتنزيل والتحديثات.",
     q2:"ماذا أحتاج لتشغيله؟", r2:"أي كمبيوتر أو لابتوب أو تابلت ويندوز بمتصفح حديث. تابلت أندرويد يعمل أيضًا.",
     q3:"هل أستطيع تجربته أولًا؟", r3:"نعم. راسلنا وسنعرض لك نسخة تجريبية باسم صالونك.",
     ch:"تريد K.Noor Salon في محلك؟", cp:"أرسل رسالة. نرد بالعربية أو الإنجليزية أو الأردو.", wa:"تواصل عبر واتساب",
+    ph:"أسعار ShahVoice", pp:"ابدأ مجانًا. كل مستخدم جديد يحصل على تجربة Pro لمدة 7 أيام بدون بطاقة.", p1:"مجاني", w1:"للتجربة والتعديل الخفيف", u1:"للأبد", p1a:"قص وتقليم وتلاشي وضبط الصوت", p1b:"مسارات موسيقى ونسخ ولصق وتسجيل", p1c:"إزالة الضوضاء", p1d:"التعديل بالنص: 30 دقيقة شهريًا", p1e:"صوت الاستوديو: 3 ملفات شهريًا", p1f:"المعالجة الجماعية: 5 ملفات في المرة", bf:"تنزيل مجاني", p2:"Pro شهري", w2:"لصنّاع المحتوى المنتظمين", u2:"/ شهر", v1:"تعديل بالنص بلا حدود", v2:"مؤثرات الاستوديو والماكرو", v3:"صوت الاستوديو بلا حدود", v4:"معالجة جماعية بلا حدود مع وصفات محفوظة", v5:"ترجمات نصية (SRT وVTT)", v6:"فصل الصوت عن الموسيقى", bm:"اشترِ الشهري", save:"وفّر 36%", p3:"Pro سنوي", w3:"أفضل قيمة للمحررين", u3:"/ سنة", by:"اشترِ السنوي", lo:"عرض الإطلاق", p4:"مدى الحياة", w4:"ادفع مرة واحدة", u4:"دفعة واحدة", p4a:"كل ما في Pro", p4b:"يستمر في العمل للأبد", p4c:"سنة من الميزات ونماذج الذكاء الاصطناعي الجديدة", p4d:"للاستخدام على جهازين", p4e:"متاح فقط خلال عرض الإطلاق", bl:"اشترِ مدى الحياة", pn:"ويندوز 10 و11. الأسعار بالدولار الأمريكي، وقد تُضاف الضريبة عند الدفع حسب بلدك.", pr:"استرداد خلال 14 يومًا", pm:"كل تفاصيل الخطط",
   };
   const els = [...document.querySelectorAll("[data-t]")];
   const EN = {}; els.forEach(e => { EN[e.dataset.t] ??= e.textContent; });
