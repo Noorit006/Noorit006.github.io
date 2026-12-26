@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to remove background noise without ruining the voice · K.Noor Tools</title>
+<meta name="description" content="Learn which background noises can be cleaned, why voices turn metallic, and the right order for noise removal, EQ and volume when you edit audio.">
+<link rel="canonical" href="https://knoortools.com/guides/remove-background-noise-from-recording">
+<meta name="google-adsense-account" content="ca-pub-3460159052728066">
+<meta property="og:title" content="How to remove background noise without ruining the voice">
+<meta property="og:description" content="Learn which background noises can be cleaned, why voices turn metallic, and the right order for noise removal, EQ and volume when you edit audio.">
+<meta property="og:url" content="https://knoortools.com/guides/remove-background-noise-from-recording">
+<meta name="theme-color" content="#12305c">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" type="image/svg+xml" href="/icon.svg?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to remove background noise without ruining the voice", "description": "Learn which background noises can be cleaned, why voices turn metallic, and the right order for noise removal, EQ and volume when you edit audio.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "K.Noor Tools", "url": "https://knoortools.com/"}, "publisher": {"@type": "Organization", "name": "K.Noor Tools", "url": "https://knoortools.com/"}, "mainEntityOfPage": "https://knoortools.com/guides/remove-background-noise-from-recording"}</script>
+<style>
+:root{--night:#12305c;--leaf:#1558d6;--ink:#0f1a2b;--mute:#53627a;--line:#dfe5ee}
+*{box-sizing:border-box}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.7;overflow-wrap:break-word}
+a{color:var(--leaf)}
+.in{max-width:780px;margin:0 auto;padding:0 max(5vw,16px)}
+nav{background:var(--night)}nav .in{display:flex;align-items:center;gap:20px;height:64px}
+nav a{color:#fff;text-decoration:none}nav .b{font-weight:700;font-size:18px;margin-inline-end:auto}nav .sp{opacity:.85;font-size:15px}
+main{padding:40px 0 56px}
+h1{font-size:clamp(28px,5vw,36px);line-height:1.2;margin:0 0 10px;text-wrap:balance}
+h2{font-size:21px;line-height:1.3;margin:34px 0 8px}
+p{margin:0 0 14px}
+.date{color:var(--mute);margin:0 0 24px;font-size:15px}
+ul,ol{padding-inline-start:22px;margin:0 0 14px}li{margin:0 0 6px}
+.tw{overflow-x:auto;margin:0 0 16px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
+th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f3f6fb;font-weight:700}
+code{background:#f3f6fb;padding:1px 6px;border-radius:5px;font-size:.92em}
+.box{background:#f3f6fb;padding:14px 18px;border-radius:10px;font-weight:700}
+.more{border-top:1px solid var(--line);margin-top:40px;padding-top:6px}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid var(--line);margin:0}
+.list a{display:block;padding:14px 0;text-decoration:none}.list b{display:block;font-size:17px;line-height:1.4}.list span{color:var(--mute);font-size:15px}
+.list a:hover b{text-decoration:underline}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:14px}
+footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+<nav><div class="in"><a class="b" href="/">K.Noor Tools</a><a class="sp" href="/guides/">Guides</a><a class="sp" href="/#apps">Our apps</a></div></nav>
+<main><div class="in">
+<article><h1>How to remove background noise without ruining the voice</h1>
+<p class="date">By K.Noor Tools · 26 December 2026</p>
+<p>Noise removal looks like magic in adverts. In practice, the result depends on what kind of noise you have. Knowing the kind tells you in advance if it is worth trying or if you should record again.</p>
+<h2>Three kinds of noise</h2>
+<div class="tw"><table><tr><th>Kind</th><th>Examples</th><th>Can it be removed?</th></tr>
+<tr><td>Steady</td><td>Fan, air conditioner, hiss, electric hum</td><td>Yes, usually well</td></tr>
+<tr><td>Sudden</td><td>Door, cough, phone buzz, click</td><td>Between words yes; under words, partly</td></tr>
+<tr><td>Changing</td><td>Traffic, music, other people talking, echo</td><td>Only partly, and with a cost</td></tr></table></div>
+<p>Steady noise is easy because the software can learn it. It listens to a moment when nobody speaks, notes how strong each pitch is, and takes that amount away everywhere. Other voices are hard, because they are made of the same kind of sound as yours.</p>
+<h2>Why voices go metallic</h2>
+<p>If you take away too much, the software begins to remove parts of the voice as well. Soft sounds like S, F and H suffer first. The voice then sounds watery or robotic, as on a bad phone line.</p>
+<p>Listeners forgive a little steady hiss. After a few seconds they no longer hear it. They don't forgive a robot. So aim for <b>less</b> noise, not for none.</p>
+<h2>Work in this order</h2>
+<ol><li><b>Keep the original.</b> Make a copy and work on that.</li>
+<li><b>Cut first.</b> Remove mistakes and long silences. There is no reason to clean parts you will throw away.</li>
+<li><b>Cut the low rumble.</b> A high-pass filter at about 80 Hz removes traffic rumble and knocks on the table. Most voices have little there. For a very deep voice, use 60 Hz.</li>
+<li><b>Remove the noise gently.</b> If your tool needs a sample, give it one or two seconds of pure room sound, without breath. Begin at a low strength and raise it until the noise stops bothering you. Then go back a little.</li>
+<li><b>Even out the volume last.</b> Making it louder lifts whatever noise is left. If you do this before cleaning, you make the job harder.</li></ol>
+<h2>Listen to what was taken away</h2>
+<p>Some editors can play only the part they removed. This is the best test there is. If you hear just hiss, the setting is right. If you can make out words in it, you are taking away the voice, so lower the strength.</p>
+<p>If your tool doesn't have this, compare one sentence before and after, on headphones and then on a phone speaker. Many people will listen on a phone.</p>
+<h2>Twice gently is better than once hard</h2>
+<p>For a loud fan, two light passes often sound more natural than one strong pass. Listen after each one. If the second pass makes the voice duller, undo it.</p>
+<h2>Short noises between words</h2>
+<p>For a cough or a click in a pause, don't use noise removal at all. Lower the volume of just that spot. Don't cut it to complete silence, because a sudden hole in the room sound is as noticeable as the cough. Copy a piece of quiet room sound over it instead.</p>
+<h2>When to record again</h2>
+<ul><li>Someone else is talking over the important words.</li><li>The voice crackles because it was too loud.</li><li>There is strong echo and the text is short.</li></ul>
+<p>Re-recording three minutes is quicker than an hour of repair, and it will sound better. Our guide to <a href="/guides/record-clear-voice-at-home">recording a clear voice at home</a> shows how to avoid most of this.</p>
+<h2>Tools</h2>
+<p>Audacity is free and works on Windows, Mac and Linux. Its Noise Reduction effect uses the sample method described above. Our own <a href="/shahvoice/">ShahVoice</a> for Windows includes noise removal in its free version.</p></article>
+<div class="more"><h2>More guides</h2><ul class="list"><li><a href="/guides/record-clear-voice-at-home"><b>How to record a clear voice at home without a studio</b><span>The room and the distance matter more than the microphone.</span></a></li><li><a href="/guides/send-large-video-on-whatsapp"><b>How to send a large video on WhatsApp</b><span>The size limits, the quality trade-off, and three ways to send it.</span></a></li><li><a href="/guides/video-formats-explained"><b>MP4, MKV, MOV or AVI: what the letters really mean</b><span>Why two MP4 files can behave differently, and which format to choose.</span></a></li></ul></div>
+</div></main>
+<footer><div class="in"><span><b>K.Noor Tools</b> · Riyadh</span><span><a href="/guides/">Guides</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span></div></footer>
+</body>
+</html>

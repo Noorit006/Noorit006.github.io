@@ -6,3 +6,4 @@ wrangler.jsonc
 .wrangler
 worker
 schema.sql
+guides-src

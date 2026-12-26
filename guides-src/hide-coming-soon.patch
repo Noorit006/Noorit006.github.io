@@ -1,0 +1,51 @@
+diff --git a/about.html b/about.html
+index bfa4c6e..566bfc2 100644
+--- a/about.html
++++ b/about.html
+@@ -41,7 +41,6 @@ footer a{color:var(--mute)}
+   <li><b><a href="https://converter.knoortools.com/">K.Noor Converter</a></b>: a free video and audio converter that runs inside your browser. Your files are never uploaded. It has step-by-step guides for common problems, such as a <a href="https://converter.knoortools.com/whatsapp-video-not-supported/">video WhatsApp won't send</a> or a <a href="https://converter.knoortools.com/video-not-playing-on-tv/">video your TV won't play</a>.</li>
+   <li><b><a href="/shahvoice/">ShahVoice</a></b>: a Windows audio editor where you edit speech like a document: delete words from the text and the audio follows.</li>
+   <li><b><a href="/splitnest/">SplitNest</a></b>: an app for housemates to share household bills and settle up fairly.</li>
+-  <li><b><a href="/noorscan/">NoorScan</a></b>: a phone document scanner that reads Arabic, Urdu, Hindi and more, and keeps scans on your phone.</li>
+   <li><b><a href="/#salon">K.Noor Salon</a></b>: booking, billing and staff software for barbershops and salons, paid once with no monthly fee.</li>
+ </ul>
+ 
+diff --git a/index.html b/index.html
+index 2bebde0..2abf110 100644
+--- a/index.html
++++ b/index.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>K.Noor Tools</title>
+-<meta name="description" content="K.Noor Tools makes simple apps: the free K.Noor Converter and SplitNest, the NoorScan document scanner, NoorPrint for printing from the phone, and ShahVoice audio editor for Windows, and the K.Noor Salon booking app for barbershops.">
++<meta name="description" content="K.Noor Tools makes simple apps: the free K.Noor Converter and SplitNest, the ShahVoice audio editor for Windows, and the K.Noor Salon booking app for barbershops.">
+ <link rel="canonical" href="https://knoortools.com/">
+ <meta name="google-adsense-account" content="ca-pub-3460159052728066">
+ <meta property="og:title" content="K.Noor Tools">
+@@ -147,14 +147,6 @@ footer{border-top:1px solid var(--line);padding-block:26px;color:var(--mute);fon
+       <div class="about"><img src="/assets/home/icon-converter.svg" alt="" width="64" height="64"><h2>K.Noor Converter</h2><p data-t="cvp">Turn any video into MP4, MP3 or GIF.</p><a class="btn" href="https://converter.knoortools.com/" data-t="cvo">Open</a></div>
+       <div class="show"><div class="win"><img src="/assets/home/converter.webp" alt="" width="894" height="562"></div></div>
+     </div>
+-    <div class="slide" role="group" aria-roledescription="slide" aria-label="NoorScan">
+-      <div class="about"><img src="/noorscan/icon.svg" alt="" width="64" height="64"><h2>NoorScan</h2><p data-t="nsp">Scan papers into clean PDFs.</p><a class="btn" href="/noorscan/" data-t="snm">Learn more</a></div>
+-      <div class="show"><div class="phone"><img src="/assets/home/noorscan.webp" alt="" width="432" height="744"></div></div>
+-    </div>
+-    <div class="slide" role="group" aria-roledescription="slide" aria-label="NoorPrint">
+-      <div class="about"><img src="/noorprint/icon.svg" alt="" width="64" height="64"><h2>NoorPrint</h2><p data-t="npp">Print from your phone to any network printer.</p><a class="btn" href="/noorprint/" data-t="snm">Learn more</a></div>
+-      <div class="show"><div class="phone"><img src="/noorprint/shots/home.webp" alt="" width="432" height="768"></div><div class="phone"><img src="/noorprint/shots/print.webp" alt="" width="432" height="768"></div></div>
+-    </div>
+     <div class="slide" role="group" aria-roledescription="slide" aria-label="SplitNest">
+       <div class="about"><img src="/assets/home/icon-splitnest.webp" alt="" width="64" height="64"><h2>SplitNest</h2><p data-t="snp">Share the house, split the bills.</p><a class="btn" href="/splitnest/" data-t="sna">Get the app</a></div>
+       <div class="show"><div class="phone"><img src="/assets/home/splitnest.webp" alt="" width="432" height="744"></div></div>
+@@ -168,10 +160,6 @@ footer{border-top:1px solid var(--line);padding-block:26px;color:var(--mute);fon
+   <a class="card" href="https://converter.knoortools.com/"><img class="ic" src="/assets/home/icon-converter.svg" alt="" width="44" height="44"><h3>K.Noor Converter</h3><p data-t="cvp">Turn any video into MP4, MP3 or GIF.</p><span class="tag" data-t="free">Free</span><span class="go" data-t="cvo">Open</span></a>
+   <!--app:shahvoice-->
+   <a class="card" href="/shahvoice/"><img class="ic" src="/shahvoice/icon.svg" alt="" width="44" height="44"><h3>ShahVoice</h3><p data-t="aup">Edit audio like a document.</p><span class="tag" data-t="new">New</span><span class="go" data-t="snm">Learn more</span></a>
+-  <!--app:noorscan-->
+-  <a class="card" href="/noorscan/"><img class="ic" src="/noorscan/icon.svg" alt="" width="44" height="44"><h3>NoorScan</h3><p data-t="nsp">Scan papers into clean PDFs.</p><span class="tag s" data-t="soon">Coming soon</span><span class="go" data-t="snm">Learn more</span></a>
+-  <!--app:noorprint-->
+-  <a class="card" href="/noorprint/"><img class="ic" src="/noorprint/icon.svg" alt="" width="44" height="44"><h3>NoorPrint</h3><p data-t="npp">Print from your phone to any network printer.</p><span class="tag s" data-t="soon">Coming soon</span><span class="go" data-t="snm">Learn more</span></a>
+   <!--app:splitnest-->
+   <a class="card" href="/splitnest/"><img class="ic" src="/assets/home/icon-splitnest.webp" alt="" width="44" height="44"><h3>SplitNest</h3><p data-t="snp">Share the house, split the bills.</p><span class="tag" data-t="free">Free</span><span class="go" data-t="sna">Get the app</span></a>
+   <!--app:salon-->
