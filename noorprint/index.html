@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoorPrint – print from your phone to any network printer · K.Noor Tools</title>
+<meta name="description" content="NoorPrint prints PDF, Word, Excel, photos, ID cards and web pages from an Android phone straight to the printer on your network, and scans from it too. Coming soon.">
+<link rel="canonical" href="https://knoortools.com/noorprint/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NoorPrint: print from your phone to any network printer">
+<meta property="og:description" content="Files, photos, ID cards and web pages to the printer on your network. Scan back to the phone. Coming soon for Android.">
+<meta property="og:url" content="https://knoortools.com/noorprint/">
+<meta property="og:image" content="https://knoortools.com/noorprint/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14213d">
+<link rel="icon" type="image/svg+xml" href="/noorprint/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* The app's own colours: navy #14213d, orange #ff8a1f, paper #f4f6fa */
+:root{color-scheme:light;--navy:#14213d;--orange:#ff8a1f;--burnt:#a84f00;--paper:#f3f5fa;--ink:#14213d;--mute:#55617a;--line:#dde3ed;--pale:#c5cfe2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Manrope,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}h1,h2,h3{line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+img{display:block;max-width:100%;height:auto}a{color:inherit}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.in{max-width:1160px;margin:0 auto;padding-inline:max(18px,3vw)}
+.band{padding-block:clamp(56px,8vw,104px)}
+.top{background:var(--navy);color:#fff;overflow:hidden}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:70px}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.b{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}.b img{border-radius:9px;box-shadow:0 0 0 1px #ffffff2e}
+nav>a:last-child{color:var(--pale);font-size:15px;padding-block:10px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding-top:clamp(20px,4vw,48px)}
+.soon{display:inline-block;background:var(--orange);color:#2a1300;font-weight:700;font-size:14.5px;border-radius:99px;padding:6px 15px;margin-bottom:22px}
+h1{font-size:clamp(36px,5vw,60px);letter-spacing:-.035em}
+.hero p{color:var(--pale);font-size:18.5px;margin:20px 0 30px;max-width:31em}
+.txt{padding-bottom:clamp(20px,6vw,80px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 26px;border-radius:12px;font-weight:700;text-decoration:none;background:var(--orange);color:#2a1300;transition:background .15s}.btn:hover{background:#ffa14a}
+.duo{display:flex;justify-content:center;gap:22px;align-items:flex-start;height:500px}
+.ph{flex:none;width:262px;border:8px solid #070c19;border-radius:36px;overflow:hidden;background:#070c19;box-shadow:0 30px 60px -24px #00081fcc}
+.ph img{width:100%;border-radius:28px}
+.duo .ph:first-child{margin-top:74px}
+h2{font-size:clamp(28px,3.6vw,42px)}
+.lead{color:var(--mute);font-size:18px;margin-top:14px;max-width:36em}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 44px;margin-top:40px}
+.kinds div{border-top:1px solid var(--line);padding:22px 0 26px}
+.kinds h3{font-size:19px;margin-bottom:6px}.kinds p{color:var(--mute);font-size:16px}
+.rows{background:var(--paper)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,7vw,96px);align-items:center}
+.row+.row{margin-top:clamp(56px,8vw,110px)}
+.row .pic{display:flex;justify-content:center}.row.flip .pic{order:2}
+.row .ph{width:290px;border-color:var(--navy);background:var(--navy);box-shadow:0 30px 60px -30px #14213d99}
+.row p{color:var(--mute);margin-top:14px;max-width:32em}
+.row ul{list-style:none;padding:0;margin-top:20px}.row li{padding:11px 0 11px 30px;border-top:1px solid var(--line);position:relative}
+.row li::before{content:"";position:absolute;left:3px;top:19px;width:13px;height:7px;border:solid var(--burnt);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.stat{width:min(100%,430px);border-radius:18px;box-shadow:0 26px 50px -26px #14213d73;background:#fff}
+.steps{list-style:none;padding:0;margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;counter-reset:s}
+.steps li{counter-increment:s}.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--navy);color:var(--orange);font-weight:700;font-size:20px;margin-bottom:16px}
+.steps h3{font-size:19px;margin-bottom:6px}.steps p{color:var(--mute);font-size:16px}
+.faq{display:grid;grid-template-columns:1fr 1.7fr;gap:56px;padding-top:0}
+details{border-top:1px solid var(--line);padding:18px 0}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:17.5px;list-style:none;display:flex;justify-content:space-between;gap:16px}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--burnt);font-size:22px;line-height:1.1}details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin-top:10px}
+.end{background:var(--navy);color:#fff}.end .in{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}.end p{color:var(--pale);margin-top:10px}
+footer{padding-block:26px;color:var(--mute);font-size:15px}footer .in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}footer a{display:inline-block;padding-block:6px}
+@media(max-width:920px){.hero{grid-template-columns:1fr;gap:8px}.txt{padding-bottom:28px}.duo{height:400px}.kinds{grid-template-columns:1fr 1fr}.faq{grid-template-columns:1fr;gap:28px}}
+@media(max-width:700px){.row{grid-template-columns:1fr}.row.flip .pic{order:0}.row .ph{width:250px}.steps{grid-template-columns:1fr;gap:28px}.duo{gap:12px;height:290px}.duo .ph{width:calc(50% - 6px);max-width:200px;border-width:5px;border-radius:24px}.duo .ph img{border-radius:19px}.duo .ph:first-child{margin-top:32px}.btn{width:100%}}
+@media(max-width:520px){.kinds{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <nav><a class="b" href="/noorprint/"><img src="/noorprint/icon.svg" width="34" height="34" alt="">NoorPrint</a><a href="/">K.Noor Tools</a></nav>
+  <div class="hero">
+    <div class="txt">
+      <span class="soon">Coming soon for Android</span>
+      <h1>Print from your phone to any printer on your network</h1>
+      <p>Pick a file, tap Print, and the paper comes out. No computer, no cable, and no separate app for every printer brand.</p>
+      <a class="btn" href="https://wa.me/966510361730?text=Hello%2C%20please%20tell%20me%20when%20NoorPrint%20launches">Tell me when it launches</a>
+    </div>
+    <div class="duo">
+      <div class="ph"><img src="/noorprint/shots/home.webp" width="540" height="960" alt="NoorPrint home screen with buttons for files, photos, ID card, passport photos, scan and web pages"></div>
+      <div class="ph"><img src="/noorprint/shots/print.webp" width="540" height="960" alt="Print screen showing the pages of a report, each with a tick to print it or leave it out"></div>
+    </div>
+  </div>
+</div></header>
+
+<main>
+<section class="band"><div class="in">
+  <h2>If it is on your phone, you can print it</h2>
+  <p class="lead">Open it in NoorPrint, or share it from WhatsApp, Gmail or your file manager.</p>
+  <div class="kinds">
+    <div><h3>Office files and PDF</h3><p>PDF, Word, Excel, PowerPoint, OpenDocument and plain text.</p></div>
+    <div><h3>Photos</h3><p>One or many, fitted to the paper you choose.</p></div>
+    <div><h3>ID cards</h3><p>Photograph the front and back. Both print on one page at the card's true size.</p></div>
+    <div><h3>Passport photos</h3><p>Seven common sizes, placed on one sheet with cutting lines ready.</p></div>
+    <div><h3>Web pages</h3><p>Paste or share a link and print the page itself.</p></div>
+    <div><h3>Your own text</h3><p>Write a note or paste a message, choose the letter size, print.</p></div>
+  </div>
+</div></section>
+
+<section class="band rows"><div class="in">
+  <div class="row">
+    <div class="pic"><div class="ph"><img loading="lazy" src="/noorprint/shots/setup.webp" width="540" height="960" alt="Page setup with four report pages placed on one A4 sheet"></div></div>
+    <div><h2>See the sheet before you use the paper</h2>
+      <p>The preview shows exactly how the pages will sit on the sheet, so there are fewer wasted prints.</p>
+      <ul><li>Print only the pages you need</li><li>Two or four pages on one sheet</li><li>Both sides of the paper</li><li>13 paper sizes, from A3 to 4 × 6 inch</li></ul></div>
+  </div>
+  <div class="row flip">
+    <div class="pic"><div class="ph"><img loading="lazy" src="/noorprint/shots/scan.webp" width="540" height="960" alt="Scan screen with three scanned pages collected into one PDF and a button to add another"></div></div>
+    <div><h2>Scan from the printer to your phone</h2>
+      <p>Put the paper on the glass or in the feeder and the pages arrive in the app. Keep adding pages, they all go into one PDF.</p>
+      <ul><li>Glass, feeder and two-sided scanning</li><li>Colour or black and white</li><li>Save, share or print the result</li></ul></div>
+  </div>
+  <div class="row">
+    <div class="pic"><img class="stat" loading="lazy" src="/noorprint/shots/status.webp" width="659" height="371" alt="Printer status: ready, with the level of each toner"></div>
+    <div><h2>Know what the printer is doing</h2>
+      <p>Check the toner before a big job. If paper runs out or jams, NoorPrint tells you in plain words.</p>
+      <ul><li>Toner or ink levels, when the printer reports them</li><li>A message when your print is done</li><li>Print an earlier file again with one tap</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Ready in three steps</h2>
+  <ol class="steps">
+    <li><h3>Add your printer</h3><p>NoorPrint finds printers on your Wi-Fi. You can also type the printer's IP address.</p></li>
+    <li><h3>Choose what to print</h3><p>A file, a photo, a card, a link or some text.</p></li>
+    <li><h3>Tap Print</h3><p>It goes straight from your phone to the printer.</p></li>
+  </ol>
+</div></section>
+
+<section class="band faq in">
+  <h2>Questions</h2>
+  <div>
+    <details open><summary>Which printers work?</summary><p>Printers connected to your network by Wi-Fi or cable, whatever the brand, when they accept one of the usual ways of printing (IPP, RAW port 9100 or LPD). Most office and home network printers do. Printers connected only by USB or Bluetooth are not supported.</p></details>
+    <details><summary>Does scanning work with every printer?</summary><p>It works with all-in-one printers that offer AirPrint or eSCL scanning. On some office printers this has to be switched on in the printer's settings.</p></details>
+    <details><summary>Are my files uploaded anywhere?</summary><p>No. Your files go from the phone to your printer over your own network. There is no account to create.</p></details>
+    <details><summary>Can I print from other apps?</summary><p>Yes. NoorPrint can appear in Android's own print menu, so apps such as Chrome and Gmail can print through it.</p></details>
+    <details><summary>When will it be available?</summary><p>We are testing it now. Send us a WhatsApp message and we will tell you when it is out.</p></details>
+  </div>
+</section>
+
+<section class="band end"><div class="in">
+  <div><h2>NoorPrint is coming soon</h2><p>One message from us when it is ready to install.</p></div>
+  <a class="btn" href="https://wa.me/966510361730?text=Hello%2C%20please%20tell%20me%20when%20NoorPrint%20launches">Tell me when it launches</a>
+</div></section>
+</main>
+<footer><div class="in"><span><b>NoorPrint</b> by K.Noor Tools</span><span><a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span></div></footer>
+</body>
+</html>
