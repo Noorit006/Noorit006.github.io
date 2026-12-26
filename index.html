@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>K.Noor Tools</title>
-<meta name="description" content="K.Noor Tools makes simple apps: the free K.Noor Converter and SplitNest, the ShahVoice audio editor for Windows, and the K.Noor Salon booking app for barbershops.">
+<meta name="description" content="K.Noor Tools makes simple apps: the free K.Noor Converter and SplitNest, the NoorScan document scanner, NoorPrint for printing from the phone, and ShahVoice audio editor for Windows, and the K.Noor Salon booking app for barbershops.">
 <link rel="canonical" href="https://knoortools.com/">
 <meta name="google-adsense-account" content="ca-pub-3460159052728066">
 <meta property="og:title" content="K.Noor Tools">
@@ -51,7 +51,7 @@ nav .l{display:flex;gap:28px;margin-inline-start:auto;font-size:15px}nav .l a{te
 .head{display:flex;justify-content:space-between;align-items:end;gap:32px;padding-block:26px 34px}
 h1{font-size:clamp(32px,3.7vw,50px);line-height:1.08;letter-spacing:-.035em;max-width:11.5em;text-wrap:balance}
 .head p{max-width:380px;color:var(--pale)}
-/* slides: one app at a time, a new one every 5 seconds (script at the end) */
+/* slides: one app at a time, a new one every 3 seconds (script at the end) */
 .dev{position:relative;height:430px;direction:ltr;overflow:hidden;margin-inline:calc(-1*max(16px,3vw));padding-inline:max(16px,3vw)}
 .slide{position:absolute;inset:0;padding-inline:inherit;display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:56px;transform:translateX(100%);visibility:hidden;transition:transform .7s cubic-bezier(.3,.7,.2,1),visibility 0s .7s}
 .slide.on{transform:none;visibility:visible;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
@@ -69,7 +69,7 @@ h1{font-size:clamp(32px,3.7vw,50px);line-height:1.08;letter-spacing:-.035em;max-
 .ctl button{background:none;border:0;padding:12px 4px;cursor:pointer;color:#fff}
 .ctl .dot::before{content:"";display:block;width:10px;height:6px;border-radius:9px;background:#ffffff59;transition:width .3s}.ctl .dot:hover::before{background:#ffffff9c}
 .ctl .dot[aria-current]{position:relative}.ctl .dot[aria-current]::before{width:44px}
-.ctl .dot[aria-current] i{position:absolute;left:4px;top:12px;height:6px;width:44px;border-radius:9px;background:#fff;transform-origin:left;animation:fill 5s linear forwards;clip-path:inset(0 0 0 0 round 9px)}
+.ctl .dot[aria-current] i{position:absolute;left:4px;top:12px;height:6px;width:44px;border-radius:9px;background:#fff;transform-origin:left;animation:fill 3s linear forwards;clip-path:inset(0 0 0 0 round 9px)}
 @keyframes fill{from{clip-path:inset(0 100% 0 0 round 9px)}to{clip-path:inset(0 0 0 0 round 9px)}}
 .dev.wait .dot i{animation-play-state:paused}
 .ctl .pp{padding:8px 10px;margin-left:4px}.ctl svg{display:block;width:16px;height:16px;fill:currentColor}
@@ -132,11 +132,11 @@ footer{border-top:1px solid var(--line);padding-block:26px;color:var(--mute);fon
 /* the first screen fits the window: --z is the page size (script at the top), --h the window height at that size,
    --vis the room for the app picture, so that the app cards below it are on screen too */
 body{--z1:var(--z,1);zoom:var(--z1);--h:calc(100vh/var(--z1))}
-@media(min-width:761px){.stage{--vis:max(290px,min(480px,var(--h) - 430px,40vw/var(--z1)))}
+@media(min-width:761px){.stage{--vis:max(290px,min(480px,var(--h) - 446px,40vw/var(--z1)))}
 nav{height:clamp(52px,calc(var(--h)*.09),68px)}.head{padding-block:clamp(8px,calc(var(--h)*.026),26px) clamp(14px,calc(var(--h)*.034),34px)}h1{font-size:min(clamp(32px,calc(3.7vw/var(--z1)),50px),max(30px,calc(var(--h)*.068)))}
 .dev{height:calc(var(--vis) + 76px)}.about{padding-top:clamp(4px,calc((var(--vis) - 290px)/2),34px)}.about h2{margin-top:14px}.about .btn{margin-top:10px}.ctl{bottom:84px}
-.win{width:min(100%,calc((var(--vis) - 26px)*1.58))}.phone{width:calc((var(--vis) - 42px)/1.722 + 16px)}.phone img{border-radius:28px}}
-@media(max-width:760px){.phone{width:142px}.phone img{border-radius:20px}}
+.win{width:min(100%,calc((var(--vis) - 26px)*1.58))}.phone{width:calc((var(--vis) - 42px)/1.722 + 16px)}.phone img{border-radius:28px}.phone+.phone{margin-top:0}}
+@media(max-width:760px){.phone{width:138px}.phone img{border-radius:20px}.phone+.phone{margin-top:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -159,6 +159,14 @@ nav{height:clamp(52px,calc(var(--h)*.09),68px)}.head{padding-block:clamp(8px,cal
       <div class="about"><img src="/assets/home/icon-converter.svg" alt="" width="64" height="64"><h2>K.Noor Converter</h2><p data-t="cvp">Turn any video into MP4, MP3 or GIF.</p><a class="btn" href="https://converter.knoortools.com/" data-t="cvo">Open</a></div>
       <div class="show"><div class="win"><img src="/assets/home/converter.webp" alt="" width="894" height="562"></div></div>
     </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="NoorScan">
+      <div class="about"><img src="/noorscan/icon.svg" alt="" width="64" height="64"><h2>NoorScan</h2><p data-t="nsp">Scan papers into clean PDFs.</p><a class="btn" href="/noorscan/" data-t="snm">Learn more</a></div>
+      <div class="show"><div class="phone"><img src="/assets/home/noorscan.webp" alt="" width="432" height="744"></div></div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="NoorPrint">
+      <div class="about"><img src="/noorprint/icon.svg" alt="" width="64" height="64"><h2>NoorPrint</h2><p data-t="npp">Print from your phone to any network printer.</p><a class="btn" href="/noorprint/" data-t="snm">Learn more</a></div>
+      <div class="show"><div class="phone"><img src="/noorprint/shots/home.webp" alt="" width="432" height="768"></div><div class="phone"><img src="/noorprint/shots/print.webp" alt="" width="432" height="768"></div></div>
+    </div>
     <div class="slide" role="group" aria-roledescription="slide" aria-label="SplitNest">
       <div class="about"><img src="/assets/home/icon-splitnest.webp" alt="" width="64" height="64"><h2>SplitNest</h2><p data-t="snp">Share the house, split the bills.</p><a class="btn" href="/splitnest/" data-t="sna">Get the app</a></div>
       <div class="show"><div class="phone"><img src="/assets/home/splitnest.webp" alt="" width="432" height="744"></div></div>
@@ -172,6 +180,10 @@ nav{height:clamp(52px,calc(var(--h)*.09),68px)}.head{padding-block:clamp(8px,cal
   <a class="card" href="https://converter.knoortools.com/"><img class="ic" src="/assets/home/icon-converter.svg" alt="" width="44" height="44"><h3>K.Noor Converter</h3><p data-t="cvp">Turn any video into MP4, MP3 or GIF.</p><span class="tag" data-t="free">Free</span><span class="go" data-t="cvo">Open</span></a>
   <!--app:shahvoice-->
   <a class="card" href="/shahvoice/"><img class="ic" src="/shahvoice/icon.svg" alt="" width="44" height="44"><h3>ShahVoice</h3><p data-t="aup">Edit audio like a document.</p><span class="tag" data-t="new">New</span><span class="go" data-t="snm">Learn more</span></a>
+  <!--app:noorscan-->
+  <a class="card" href="/noorscan/"><img class="ic" src="/noorscan/icon.svg" alt="" width="44" height="44"><h3>NoorScan</h3><p data-t="nsp">Scan papers into clean PDFs.</p><span class="tag s" data-t="soon">Coming soon</span><span class="go" data-t="snm">Learn more</span></a>
+  <!--app:noorprint-->
+  <a class="card" href="/noorprint/"><img class="ic" src="/noorprint/icon.svg" alt="" width="44" height="44"><h3>NoorPrint</h3><p data-t="npp">Print from your phone to any network printer.</p><span class="tag s" data-t="soon">Coming soon</span><span class="go" data-t="snm">Learn more</span></a>
   <!--app:splitnest-->
   <a class="card" href="/splitnest/"><img class="ic" src="/assets/home/icon-splitnest.webp" alt="" width="44" height="44"><h3>SplitNest</h3><p data-t="snp">Share the house, split the bills.</p><span class="tag" data-t="free">Free</span><span class="go" data-t="sna">Get the app</span></a>
   <!--app:salon-->
@@ -307,7 +319,7 @@ nav{height:clamp(52px,calc(var(--h)*.09),68px)}.head{padding-block:clamp(8px,cal
     show("yearly");
   }
 }
-{ // slides: the white bar in the active dot fills in 5s, then the next app comes in.
+{ // slides: the white bar in the active dot fills in 3s, then the next app comes in.
   // Waits while the mouse or keyboard focus is on a slide; no moving by itself with "reduce motion".
   const box = document.querySelector(".dev"), slides = [...box.querySelectorAll(".slide")], ctl = box.querySelector(".ctl"), pp = ctl.querySelector(".pp");
   let at = 0;
