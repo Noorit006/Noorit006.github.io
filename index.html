@@ -15,6 +15,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* computer windows lower than 800px (small laptops, Windows zoom at 125% or 150%): the whole page gets smaller, so it looks the same as on a big screen */
+(() => { const fit = () => document.documentElement.style.setProperty("--z", innerWidth >= 1000 ? Math.min(1, Math.max(.72, innerHeight / 800)).toFixed(3) : 1); fit(); addEventListener("resize", fit); })();
+</script>
 <style>
 /* Product suite: navy stage with the real apps on it, all app cards in one white bar.
    COLOUR navy #12305c to #0b1f3f, white, link blue #1558d6. TYPE Manrope, IBM Plex Sans Arabic for Arabic. */
@@ -71,10 +75,10 @@ h1{font-size:clamp(32px,3.7vw,50px);line-height:1.08;letter-spacing:-.035em;max-
 .ctl .pp{padding:8px 10px;margin-left:4px}.ctl svg{display:block;width:16px;height:16px;fill:currentColor}
 .ctl .pp .play,.dev.stop .pp .pause{display:none}.dev.stop .pp .play{display:block}
 /* floating WhatsApp button */
-.wafab{position:fixed;z-index:20;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 10px 26px -6px #0b1f3f80;animation:wafloat 3s ease-in-out infinite;transition:background .15s}
+.wafab{position:fixed;z-index:20;right:max(20px,calc((100vw/var(--z1) - 1280px)/2 - 60px));bottom:20px;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 10px 26px -6px #0b1f3f80;animation:wafloat 3s ease-in-out infinite;transition:background .15s}
 .wafab:hover{background:#1ebe5a}.wafab:hover,.wafab:focus-visible{animation-play-state:paused}.wafab svg{width:34px;height:34px;fill:currentColor}
 @keyframes wafloat{50%{transform:translateY(-16px)}}
-@media(min-width:1440px){.wafab{right:calc((100vw - 1280px)/2 - 60px);bottom:23vh}}
+@media(min-width:1440px){.wafab{bottom:23vh}}
 @media(max-width:760px){.wafab{right:16px;bottom:16px;width:54px;height:54px}.wafab svg{width:30px;height:30px}}
 /* app cards */
 #apps{position:relative;margin-top:-76px}
@@ -125,9 +129,11 @@ footer{border-top:1px solid var(--line);padding-block:26px;color:var(--mute);fon
 @media(max-width:900px){.two ul{grid-template-columns:1fr}}
 @media(max-width:760px){footer{padding-bottom:92px}.prices.two{grid-template-columns:1fr}.two [data-plan]{order:-1}.two .price{padding:26px 22px}.plans{display:flex}.plans button{flex:1;padding-inline:8px}}
 @media(max-width:520px){.guides{grid-template-columns:1fr}.cta .btn{width:100%}}
-/* the first screen fits the window: --vis is the room for the app picture, from the window's height and width */
-@media(min-width:761px){.stage{--vis:max(290px,min(480px,100vh - 255px,40vw))}
-nav{height:clamp(52px,9vh,68px)}.head{padding-block:clamp(8px,2.6vh,26px) clamp(14px,3.4vh,34px)}h1{font-size:min(clamp(32px,3.7vw,50px),max(30px,6.8vh))}
+/* the first screen fits the window: --z is the page size (script at the top), --h the window height at that size,
+   --vis the room for the app picture, so that the app cards below it are on screen too */
+body{--z1:var(--z,1);zoom:var(--z1);--h:calc(100vh/var(--z1))}
+@media(min-width:761px){.stage{--vis:max(290px,min(480px,var(--h) - 430px,40vw/var(--z1)))}
+nav{height:clamp(52px,calc(var(--h)*.09),68px)}.head{padding-block:clamp(8px,calc(var(--h)*.026),26px) clamp(14px,calc(var(--h)*.034),34px)}h1{font-size:min(clamp(32px,calc(3.7vw/var(--z1)),50px),max(30px,calc(var(--h)*.068)))}
 .dev{height:calc(var(--vis) + 76px)}.about{padding-top:clamp(4px,calc((var(--vis) - 290px)/2),34px)}.about h2{margin-top:14px}.about .btn{margin-top:10px}.ctl{bottom:84px}
 .win{width:min(100%,calc((var(--vis) - 26px)*1.58))}.phone{width:calc((var(--vis) - 42px)/1.722 + 16px)}.phone img{border-radius:28px}}
 @media(max-width:760px){.phone{width:142px}.phone img{border-radius:20px}}
@@ -279,7 +285,7 @@ nav{height:clamp(52px,9vh,68px)}.head{padding-block:clamp(8px,2.6vh,26px) clamp(
     const pool = Array.from({ length: 14 }, () => box.appendChild(document.createElement("i"))), max = box.classList.contains("lt") ? .09 : .2;
     let n = 0;
     setInterval(() => {
-      const r = box.getBoundingClientRect(), from = Math.max(0, -r.top), to = Math.min(r.height, innerHeight - r.top);
+      const z = +getComputedStyle(document.body).zoom || 1, b = box.getBoundingClientRect(), r = { width: b.width / z, height: b.height / z, top: b.top / z }, from = Math.max(0, -r.top), to = Math.min(r.height, innerHeight / z - r.top);
       if (document.hidden || to <= from) return;
       const d = pool[n++ % pool.length], half = Math.random() < .5 ? S / 2 : 0;
       d.style.left = Math.floor(Math.random() * (r.width / S + 1)) * S - half + "px";
