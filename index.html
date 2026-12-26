@@ -47,13 +47,29 @@ nav .l{display:flex;gap:28px;margin-inline-start:auto;font-size:15px}nav .l a{te
 .head{display:flex;justify-content:space-between;align-items:end;gap:32px;padding-block:26px 34px}
 h1{font-size:clamp(32px,3.7vw,50px);line-height:1.08;letter-spacing:-.035em;max-width:11.5em;text-wrap:balance}
 .head p{max-width:380px;color:var(--pale)}
-.dev{position:relative;height:400px;direction:ltr}
-.dev>*{position:absolute;overflow:hidden;box-shadow:0 24px 50px -18px #0009}
-.dev img{width:100%;height:auto}
-.conv{width:47%;left:0;top:56px;border-radius:12px;background:#0b0b0f}
-.win{width:58%;left:21%;top:0;border-radius:10px;background:#fff}
-.phone{width:188px;height:390px;border:7px solid #14141a;border-bottom:0;border-radius:30px 30px 0 0;background:#14141a}.phone img{border-radius:22px 22px 0 0}
-.p1{right:13.5%;top:52px}.p2{right:0;top:92px}
+/* slides: one app at a time, a new one every 5 seconds (script at the end) */
+.dev{position:relative;height:430px;direction:ltr;overflow:hidden;margin-inline:calc(-1*max(16px,3vw));padding-inline:max(16px,3vw)}
+.slide{position:absolute;inset:0;padding-inline:inherit;display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:56px;transform:translateX(100%);visibility:hidden;transition:transform .7s cubic-bezier(.3,.7,.2,1),visibility 0s .7s}
+.slide.on{transform:none;visibility:visible;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.slide.past{transform:translateX(-100%)}
+.about{padding-top:34px}[dir=rtl] .about{direction:rtl}.about img{border-radius:15px;box-shadow:0 0 0 1px #ffffff24}
+.about h2{font-size:32px;margin:18px 0 8px}.about p{color:var(--pale);font-size:17px;min-height:3.1em}
+.about .btn{margin-top:18px;background:#fff;color:var(--navy);padding:11px 22px}.about .btn:hover{background:#dfe8f7}
+.show{position:relative;display:flex;justify-content:center;gap:34px;align-items:flex-start;padding-top:8px}
+.show img{width:100%;height:auto}
+.win{width:min(100%,790px);flex:none;border-radius:12px;overflow:hidden;background:#0b0b0f;box-shadow:0 24px 50px -18px #0009}
+.phone{width:236px;flex:none;border:8px solid #14141a;border-radius:36px;overflow:hidden;background:#14141a;box-shadow:0 24px 50px -18px #0009}.phone img{border-radius:28px 28px 0 0}
+.phone+.phone{margin-top:44px}
+.ctl{position:absolute;z-index:2;left:max(16px,3vw);bottom:104px;display:flex;align-items:center;gap:2px}
+.ctl[hidden]{display:none}
+.ctl button{background:none;border:0;padding:12px 4px;cursor:pointer;color:#fff}
+.ctl .dot::before{content:"";display:block;width:10px;height:6px;border-radius:9px;background:#ffffff59;transition:width .3s}.ctl .dot:hover::before{background:#ffffff9c}
+.ctl .dot[aria-current]{position:relative}.ctl .dot[aria-current]::before{width:44px}
+.ctl .dot[aria-current] i{position:absolute;left:4px;top:12px;height:6px;width:44px;border-radius:9px;background:#fff;transform-origin:left;animation:fill 5s linear forwards;clip-path:inset(0 0 0 0 round 9px)}
+@keyframes fill{from{clip-path:inset(0 100% 0 0 round 9px)}to{clip-path:inset(0 0 0 0 round 9px)}}
+.dev.wait .dot i{animation-play-state:paused}
+.ctl .pp{padding:8px 10px;margin-left:4px}.ctl svg{display:block;width:16px;height:16px;fill:currentColor}
+.ctl .pp .play,.dev.stop .pp .pause{display:none}.dev.stop .pp .play{display:block}
 /* floating WhatsApp button */
 .wafab{position:fixed;z-index:20;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 10px 26px -6px #0b1f3f80;animation:wafloat 3s ease-in-out infinite;transition:background .15s}
 .wafab:hover{background:#1ebe5a}.wafab:hover,.wafab:focus-visible{animation-play-state:paused}.wafab svg{width:34px;height:34px;fill:currentColor}
@@ -98,10 +114,12 @@ summary::after{content:"+";color:var(--blue);font-size:22px;line-height:1}detail
 details p{color:var(--mute);margin-top:10px}
 .cta{background:linear-gradient(var(--navy1),var(--navy));color:#fff;border-radius:18px;padding:clamp(28px,4.5vw,56px);display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}.cta p{color:var(--pale);margin-top:8px}
 footer{border-top:1px solid var(--line);padding-block:26px;color:var(--mute);font-size:14.5px}footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media(max-width:1040px){.phone{width:150px}.dev{height:320px}.guides,.prices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1040px){.dev{height:400px}.slide{grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:32px}.phone{width:200px}.about h2{font-size:27px}.guides,.prices{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.faq{grid-template-columns:1fr;gap:0}}
 @media(max-width:760px){nav .l{display:none}.lang{margin-inline-start:auto}.head{display:block;padding-block:8px 24px}.head p{margin-top:10px}
-.dev{height:210px}.conv,.p1{display:none}.win{width:92%;left:0}.phone{width:104px;border-width:4px;border-bottom:0;border-radius:18px 18px 0 0;top:20px}.phone img{border-radius:14px 14px 0 0}#apps{margin-top:-44px}
+.dev{height:440px}.slide{display:block;padding-top:44px}.about{position:relative;padding:0 0 0 68px;min-height:96px}[dir=rtl] .about{padding:0 68px 0 0}.about img{position:absolute;left:0;top:2px;width:52px;height:52px}[dir=rtl] .about img{left:auto;right:0}.about h2{font-size:22px;margin:0 0 2px}.about p{font-size:15.5px;min-height:0;line-height:1.4}.about .btn{margin:4px 0 0;padding:6px 0;background:none!important;color:#fff;text-decoration:underline;text-underline-offset:4px;border:0;font-size:15px}
+.show{gap:12px;padding-top:6px}.win{width:100%;border-radius:9px}.phone{width:168px;border-width:5px;border-radius:25px}.phone img{border-radius:20px 20px 0 0}.phone+.phone{margin-top:20px}.ctl{bottom:auto;top:0}
+#apps{margin-top:-44px}
 .cards{grid-template-columns:1fr}.card{display:grid;grid-template-columns:44px minmax(0,1fr) auto;column-gap:14px;align-items:center;padding:14px 16px}.ic{grid-row:1/3;margin:0}.card h3{grid-column:2}.card p{grid-column:2;margin:0}.tag{position:static;grid-column:3;grid-row:1;text-align:end}.go{grid-column:3;grid-row:2;margin:0;text-align:end}
 .facts,.feats,.prices{grid-template-columns:1fr;gap:24px}.facts{padding-top:40px}}
 @media(max-width:900px){.two ul{grid-template-columns:1fr}}
@@ -120,11 +138,28 @@ footer{border-top:1px solid var(--line);padding-block:26px;color:var(--mute);fon
     <button class="lang" id="lang" data-adm="lang" data-adm-name="Arabic language button">العربية</button>
   </nav>
   <div class="head"><h1 data-t="h1">Software that keeps everyday work simple</h1><p data-t="lead">Focused apps for video, audio, documents, bills and bookings.</p></div>
-  <div class="dev" aria-hidden="true" data-adm="app-pictures" data-adm-name="Top pictures of the apps">
-    <div class="conv"><img src="/assets/home/converter.webp" alt="" width="894" height="562"></div>
-    <div class="win"><img src="/assets/home/shahvoice.webp" alt="" width="1122" height="670"></div>
-    <div class="phone p1"><img src="/assets/home/noorscan.webp" alt="" width="432" height="744"></div>
-    <div class="phone p2"><img src="/assets/home/splitnest.webp" alt="" width="432" height="744"></div>
+  <div class="dev" role="region" aria-roledescription="carousel" aria-label="Our apps" data-adm="app-pictures" data-adm-name="Top slides of the apps">
+    <div class="slide on" role="group" aria-roledescription="slide" aria-label="ShahVoice">
+      <div class="about"><img src="/shahvoice/icon.svg" alt="" width="64" height="64"><h2>ShahVoice</h2><p data-t="aup">Edit audio like a document.</p><a class="btn" href="/shahvoice/" data-t="snm">Learn more</a></div>
+      <div class="show"><div class="win"><img src="/assets/home/shahvoice.webp" alt="" width="1122" height="670"></div></div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="K.Noor Converter">
+      <div class="about"><img src="/assets/home/icon-converter.svg" alt="" width="64" height="64"><h2>K.Noor Converter</h2><p data-t="cvp">Turn any video into MP4, MP3 or GIF.</p><a class="btn" href="https://converter.knoortools.com/" data-t="cvo">Open</a></div>
+      <div class="show"><div class="win"><img src="/assets/home/converter.webp" alt="" width="894" height="562"></div></div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="NoorScan">
+      <div class="about"><img src="/noorscan/icon.svg" alt="" width="64" height="64"><h2>NoorScan</h2><p data-t="nsp">Scan papers into clean PDFs.</p><a class="btn" href="/noorscan/" data-t="snm">Learn more</a></div>
+      <div class="show"><div class="phone"><img src="/assets/home/noorscan.webp" alt="" width="432" height="744"></div></div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="NoorPrint">
+      <div class="about"><img src="/noorprint/icon.svg" alt="" width="64" height="64"><h2>NoorPrint</h2><p data-t="npp">Print from your phone to any network printer.</p><a class="btn" href="/noorprint/" data-t="snm">Learn more</a></div>
+      <div class="show"><div class="phone"><img src="/noorprint/shots/home.webp" alt="" width="432" height="768"></div><div class="phone"><img src="/noorprint/shots/print.webp" alt="" width="432" height="768"></div></div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="SplitNest">
+      <div class="about"><img src="/assets/home/icon-splitnest.webp" alt="" width="64" height="64"><h2>SplitNest</h2><p data-t="snp">Share the house, split the bills.</p><a class="btn" href="/splitnest/" data-t="sna">Get the app</a></div>
+      <div class="show"><div class="phone"><img src="/assets/home/splitnest.webp" alt="" width="432" height="744"></div></div>
+    </div>
+    <div class="ctl" hidden><button class="pp" type="button" aria-label="Stop or start the slides"><svg class="pause" viewBox="0 0 16 16"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg><svg class="play" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg></button></div>
   </div>
 </div></header>
 
@@ -267,6 +302,35 @@ footer{border-top:1px solid var(--line);padding-block:26px;color:var(--mute);fon
     bar.onclick = e => { const b = e.target.closest("button"); if (b) show(b.dataset.k); };
     show("yearly");
   }
+}
+{ // slides: the white bar in the active dot fills in 5s, then the next app comes in.
+  // Waits while the mouse or keyboard focus is on a slide; no moving by itself with "reduce motion".
+  const box = document.querySelector(".dev"), slides = [...box.querySelectorAll(".slide")], ctl = box.querySelector(".ctl"), pp = ctl.querySelector(".pp");
+  let at = 0;
+  const dots = slides.map((s, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "dot"; b.setAttribute("aria-label", s.getAttribute("aria-label"));
+    b.onclick = () => go(i); ctl.insertBefore(b, pp); return b;
+  });
+  const go = n => {
+    n = (n + slides.length) % slides.length;
+    const fwd = n === (at + 1) % slides.length || n > at && !(at === 0 && n === slides.length - 1);
+    if (n !== at) { // put the new one on the side it comes from, without showing the move
+      const s = slides[n]; s.style.transition = "none"; s.classList.toggle("past", !fwd); s.offsetWidth; s.style.transition = "";
+      slides[at].classList.toggle("past", fwd); slides[at].classList.remove("on"); s.classList.remove("past"); s.classList.add("on"); at = n;
+    }
+    slides.forEach((s, i) => { s.inert = i !== at; });
+    dots.forEach((d, i) => { d.replaceChildren(); d.toggleAttribute("aria-current", i === at); });
+    const bar = document.createElement("i"); bar.onanimationend = () => go(at + 1); dots[at].append(bar);
+  };
+  const wait = on => box.classList.toggle("wait", on || box.classList.contains("stop"));
+  box.onpointerenter = e => { if (e.pointerType === "mouse") wait(true); }; box.onpointerleave = () => wait(false);
+  box.onfocusin = e => { if (e.target.matches(":focus-visible")) wait(true); }; box.onfocusout = () => wait(false);
+  pp.onclick = () => { wait(box.classList.toggle("stop")); };
+  let x = null, y = 0; // finger swipe
+  box.addEventListener("touchstart", e => { x = e.touches[0].clientX; y = e.touches[0].clientY; }, { passive: true });
+  box.addEventListener("touchend", e => { if (x === null) return; const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y; x = null; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) go(at + (dx < 0 ? 1 : -1)); }, { passive: true });
+  ctl.hidden = false; go(0);
 }
 </script>
 </body>
