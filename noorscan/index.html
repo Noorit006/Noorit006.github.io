@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NoorScan – document scanner for your phone · K.Noor Tools</title>
-<meta name="description" content="NoorScan scans documents and ID cards, reads text in Arabic, Urdu, Hindi and more, and keeps everything on your phone. Coming soon for Android and iPhone.">
+<title>NoorScan – document scanner that reads Arabic, Urdu and Hindi · K.Noor Tools</title>
+<meta name="description" content="NoorScan turns paper and ID cards into clean PDFs on your phone, reads the text in Arabic, Urdu, Hindi and more, and adds no watermark. Coming soon for Android.">
 <link rel="canonical" href="https://knoortools.com/noorscan/">
+<meta property="og:type" content="website">
 <meta property="og:title" content="NoorScan by K.Noor Tools">
-<meta property="og:description" content="A document scanner that keeps your scans on your phone. Coming soon.">
+<meta property="og:description" content="Scan paper and ID cards, read the text in Arabic, Urdu and Hindi, and keep it all on your phone. Coming soon.">
 <meta property="og:url" content="https://knoortools.com/noorscan/">
 <meta property="og:image" content="https://knoortools.com/assets/share/noorscan.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -15,22 +16,156 @@
 <meta name="theme-color" content="#0e0e12">
 <link rel="icon" type="image/svg+xml" href="/noorscan/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/noorscan/legal.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* The app's own look: ink #0e0e12, lime #c8f53c, paper #f4f4ef */
+:root{color-scheme:light;--ink:#0e0e12;--lime:#c8f53c;--paper:#f4f4ef;--mute:#5c5c64;--line:#dedfd4;--pale:#c4c4cc;--leaf:#2f6b00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.65 "Readex Pro",system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{line-height:1.16;letter-spacing:-.02em;text-wrap:balance}
+img{display:block;max-width:100%;height:auto}a{color:var(--leaf)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+.top a:focus-visible,.dark a:focus-visible{outline-color:var(--lime)}
+.in{max-width:1160px;margin:0 auto;padding-inline:max(18px,3vw)}
+.band{padding-block:clamp(56px,8vw,100px)}
+.top,.dark{background:var(--ink);color:#fff}.top{overflow:hidden}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:70px}
+nav a{text-decoration:none;color:#fff}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.b{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}.b img{border-radius:9px}
+nav>a:last-child{color:var(--pale);font-size:15px;padding-block:10px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding-top:clamp(20px,4vw,44px)}
+.txt{padding-bottom:clamp(20px,6vw,80px)}
+.soon{color:var(--lime);font-weight:600;margin-bottom:16px}
+h1{font-size:clamp(35px,4.7vw,56px);font-weight:700;letter-spacing:-.03em}
+.hero p.say{color:var(--pale);font-size:18px;margin:20px 0 30px;max-width:30em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border-radius:16px;font-weight:600;text-decoration:none;background:var(--lime);color:var(--ink);transition:background .15s}.btn:hover{background:#d8ff5a}
+.duo{display:flex;justify-content:center;gap:22px;align-items:flex-start;height:490px}
+.ph{flex:none;width:264px;border:8px solid #2b2b33;border-radius:36px;overflow:hidden;background:#2b2b33}
+.ph img{width:100%;border-radius:28px}
+.duo .ph:last-child{margin-top:70px}
+h2{font-size:clamp(27px,3.4vw,40px)}
+.lead{color:var(--mute);font-size:17.5px;margin-top:14px;max-width:37em}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 44px;margin-top:38px}
+.kinds div{border-top:1px solid var(--line);padding:22px 0 26px}
+h3{font-size:18.5px;font-weight:600;margin-bottom:6px}.kinds p{color:var(--mute)}
+.read{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(32px,6vw,84px);align-items:center}
+.dark .lead{color:var(--pale)}
+.tongues{list-style:none;padding:0;margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 26px}
+.tongues li{border-top:1px solid #33333c;padding:13px 0 15px;font-size:14.5px;color:var(--pale)}
+.tongues b{display:block;color:var(--lime);font-weight:500;font-size:22px;line-height:1.6;white-space:nowrap}
+.pic{display:flex;justify-content:center}.pic .ph{width:290px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,7vw,96px);align-items:center}
+.row+.row{margin-top:clamp(56px,8vw,104px)}.row.flip .pic{order:2}
+.row .ph{border-color:var(--ink);background:var(--ink)}
+.row p{color:var(--mute);margin-top:14px;max-width:32em}
+.tick{list-style:none;padding:0;margin-top:20px}.tick li{padding:11px 0 11px 30px;border-top:1px solid var(--line);position:relative}
+.tick li::before{content:"";position:absolute;left:3px;top:19px;width:13px;height:7px;border:solid var(--leaf);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px}
+.plan{border-radius:24px;padding:28px clamp(20px,3vw,34px) 20px;background:#fff}.plan h3{font-size:24px}.plan>p{color:var(--mute)}
+.plan.pro{background:var(--lime)}.plan.pro>p{color:#30341d}.plan.pro .tick li{border-color:#a9d022}.plan.pro .tick li::before{border-color:var(--ink)}
+.faq{display:grid;grid-template-columns:1fr 1.7fr;gap:56px;padding-top:0}
+details{border-top:1px solid var(--line);padding:18px 0}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--leaf);font-size:22px;line-height:1.1}details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin-top:10px}
+.end .in{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}.end p{color:var(--pale);margin-top:10px}
+footer{padding-block:26px;color:var(--mute);font-size:15px}footer .in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}footer a{color:inherit;display:inline-block;padding-block:6px}
+@media(min-width:921px) and (max-width:1140px){.duo{height:410px;gap:16px}.duo .ph{width:210px}}
+@media(max-width:920px){.hero{grid-template-columns:1fr;gap:8px}.txt{padding-bottom:28px}.duo{height:400px}.kinds{grid-template-columns:1fr 1fr}.read{grid-template-columns:1fr}.faq{grid-template-columns:1fr;gap:28px}}
+@media(max-width:700px){.row,.plans{grid-template-columns:1fr}.row.flip .pic{order:0}.pic .ph{width:250px}.duo{gap:12px;height:290px}.duo .ph{width:calc(50% - 6px);max-width:200px;border-width:5px;border-radius:24px}.duo .ph img{border-radius:19px}.duo .ph:last-child{margin-top:32px}.btn{width:100%}.tongues{gap:0 16px}.tongues b{font-size:19px}}
+@media(max-width:520px){.kinds{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
-<nav><div class="in"><a class="b" href="/noorscan/"><img src="/noorscan/icon.svg" width="28" height="28" alt="">NoorScan</a><a class="sp" href="/">K.Noor Tools</a></div></nav>
-<main><div class="in">
-  <div class="hero"><img src="/noorscan/icon.svg" width="96" height="96" alt="NoorScan icon"><div><h1>NoorScan</h1><span class="tag">Coming soon · Android &amp; iPhone</span></div></div>
-  <p>A document scanner that keeps your papers private. Scan documents and ID cards, read the text in Arabic, Urdu, Hindi, Bengali, Chinese and more, and share clean PDFs. Your scans stay on your phone.</p>
-  <div class="grid">
-    <div class="box"><h3>Scan &amp; ID cards</h3><p>Sharp scans, both sides of an ID card on one A4 page, filters that keep photos natural.</p></div>
-    <div class="box"><h3>Read text offline</h3><p>Text reading and translation on the phone, also for Arabic and Urdu.</p></div>
-    <div class="box"><h3>Private by design</h3><p>No account, no ads. Encrypted Private Vault, app lock, hide ID numbers before sharing.</p></div>
-    <div class="box"><h3>Smart tools</h3><p>Smart Folders, automatic names, expiry reminders, Word / Excel / PowerPoint, Ask AI.</p></div>
+<header class="top"><div class="in">
+  <nav><a class="b" href="/noorscan/"><img src="/noorscan/icon.svg" width="34" height="34" alt="">NoorScan</a><a href="/">K.Noor Tools</a></nav>
+  <div class="hero">
+    <div class="txt">
+      <p class="soon">Coming soon for Android</p>
+      <h1>Scan it, read it, keep it on your phone</h1>
+      <p class="say">NoorScan turns paper and ID cards into clean PDFs and reads the text in them, also in Arabic, Urdu and Hindi. No watermark, no ads, no account.</p>
+      <a class="btn" href="https://wa.me/966510361730?text=Hello%2C%20please%20tell%20me%20when%20NoorScan%20launches">Tell me when it launches</a>
+    </div>
+    <div class="duo">
+      <div class="ph"><img src="/noorscan/shots/home.webp" width="540" height="880" alt="NoorScan home screen with buttons for scanning, ID cards, text and PDFs, and two recent scans"></div>
+      <div class="ph"><img src="/noorscan/shots/scan.webp" width="540" height="880" alt="A scanned rental agreement in NoorScan with Save and Share buttons"></div>
+    </div>
   </div>
-  <p><a class="btn" href="https://wa.me/966510361730?text=Hello%2C%20I%20have%20a%20question%20about%20NoorScan">Tell me when it launches</a></p>
-</div></main>
-<footer><div class="in"><span><b>NoorScan</b> by K.Noor Tools</span><span><a href="/noorscan/terms">Terms</a> · <a href="/noorscan/privacy">Privacy</a></span></div></footer>
+</div></header>
+
+<main>
+<section class="band"><div class="in">
+  <h2>More than a photo of the paper</h2>
+  <p class="lead">Point the camera at the page. NoorScan finds the edges, straightens the page and makes a PDF you can send.</p>
+  <div class="kinds">
+    <div><h3>ID cards</h3><p>Scan the front, then the back. Both sides land on one A4 page at the card's real size.</p></div>
+    <div><h3>ID photos</h3><p>Passport and visa photos in the right size, with a new background.</p></div>
+    <div><h3>Books and long papers</h3><p>Scan a book page by page, or join a long receipt into one page.</p></div>
+    <div><h3>PDF tools</h3><p>Merge, compress, reorder, sign, split and lock your PDFs.</p></div>
+    <div><h3>Office files</h3><p>Open Word, Excel and PowerPoint files, or turn a scan into one.</p></div>
+    <div><h3>QR and barcodes</h3><p>Read a code with the camera, without a second app.</p></div>
+  </div>
+</div></section>
+
+<section class="band dark"><div class="in read">
+  <div>
+    <h2>It reads more than English</h2>
+    <p class="lead">Choose the language and the words on the paper become text you can copy, share or listen to. The reading happens on your phone. Some languages need one small download the first time.</p>
+    <ul class="tongues">
+      <li><b lang="ar">العربية</b>Arabic</li><li><b lang="ur">اردو</b>Urdu</li><li><b lang="hi">हिन्दी</b>Hindi</li>
+      <li><b lang="fa">فارسی</b>Persian</li><li><b lang="bn">বাংলা</b>Bengali</li><li><b lang="ta">தமிழ்</b>Tamil</li>
+      <li><b lang="te">తెలుగు</b>Telugu</li><li><b lang="ml">മലയാളം</b>Malayalam</li><li><b lang="ru">Русский</b>Russian</li>
+      <li><b lang="zh">中文</b>Chinese</li><li><b lang="ja">日本語</b>Japanese</li><li><b>English</b>and other Latin letters</li>
+    </ul>
+  </div>
+  <div class="pic"><div class="ph"><img loading="lazy" src="/noorscan/shots/ocr.webp" width="540" height="880" alt="Arabic text that NoorScan read from a printed notice, with buttons to copy and translate it"></div></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <div class="row">
+    <div class="pic"><div class="ph"><img loading="lazy" src="/noorscan/shots/share.webp" width="540" height="880" alt="Share menu with PDF, Images and Hide private info, which covers ID, IBAN, card and phone numbers"></div></div>
+    <div><h2>Hide the numbers before you send</h2>
+      <p>A copy of your ID or a contract often goes to people you hardly know. NoorScan can cover the private numbers first, so they only see what they need.</p>
+      <ul class="tick"><li>Covers ID, IBAN, card and phone numbers</li><li>Private Vault keeps chosen papers encrypted</li><li>App lock with your fingerprint, face or PIN</li><li>A reminder before a passport, ID or visa expires</li></ul></div>
+  </div>
+  <div class="row flip">
+    <div class="pic"><div class="ph"><img loading="lazy" src="/noorscan/shots/filters.webp" width="540" height="848" alt="Filters for a scan: Original, Enhance, No shadow, Clear text, Black and white, Remove fingers"></div></div>
+    <div><h2>Fix a bad photo of a good paper</h2>
+      <p>Poor light and a hand in the corner are normal. Pick a filter and see the result before you keep it. The original scan is always saved.</p>
+      <ul class="tick"><li>No shadow evens out dark corners</li><li>Clear text makes faint print easier to read</li><li>Remove fingers cleans the edge of the page</li><li>Enhance keeps photos and ID cards natural</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+  <h2>Free, and what Pro adds</h2>
+  <p class="lead">Your PDFs have no watermark on either plan.</p>
+  <div class="plans">
+    <div class="plan"><h3>Free</h3><p>For everyday papers.</p>
+      <ul class="tick"><li>Scans of up to 20 pages, ID cards and ID photos</li><li>Text reading, 10 pages a day</li><li>Merge, compress and reorder PDFs</li><li>All filters, 3 expiry reminders and app lock</li></ul></div>
+    <div class="plan pro"><h3>Pro</h3><p>Monthly, yearly or once for life.</p>
+      <ul class="tick"><li>Text reading and reminders without a limit</li><li>Translation, and scans to Word, Excel and PowerPoint</li><li>Private Vault, hiding private numbers, PDF passwords</li><li>Book, long papers, signing, splitting and Scan to PC</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band faq in">
+  <h2>Questions</h2>
+  <div>
+    <details open><summary>Are my scans uploaded?</summary><p>No. Scanning, filters and text reading happen on your phone, and there is no account. The <a href="/noorscan/privacy">privacy policy</a> lists every case where the app goes online, such as downloading a language.</p></details>
+    <details><summary>Does it work without internet?</summary><p>Most of it does. You need internet once to download some reading and translation languages, and to buy Pro.</p></details>
+    <details><summary>Can it read handwriting?</summary><p>It is made for printed text. Handwriting and Urdu in the Nastaliq style are hard to read well, so check the result.</p></details>
+    <details><summary>What if I change my phone?</summary><p>Use Backup in the app. It makes one file with your scans, with a password if you want, and you choose where to keep it.</p></details>
+    <details><summary>When will it be available?</summary><p>We are testing it on Android now. An iPhone version is planned after that. Send us a WhatsApp message and we will tell you when it is out.</p></details>
+    <details><summary>What can I do until then?</summary><p>Our guide shows <a href="/guides/scan-documents-with-phone">how to scan documents with the phone you have</a>, and another explains <a href="/guides/make-pdf-smaller-for-upload">how to make a PDF smaller for an upload</a>.</p></details>
+  </div>
+</section>
+
+<section class="band dark end"><div class="in">
+  <div><h2>NoorScan is coming soon</h2><p>One message from us when it is ready to install.</p></div>
+  <a class="btn" href="https://wa.me/966510361730?text=Hello%2C%20please%20tell%20me%20when%20NoorScan%20launches">Tell me when it launches</a>
+</div></section>
+</main>
+<footer><div class="in"><span><b>NoorScan</b> by K.Noor Tools</span><span><a href="/contact">Contact</a> · <a href="/noorscan/privacy">Privacy</a> · <a href="/noorscan/terms">Terms</a></span></div></footer>
 </body>
 </html>
