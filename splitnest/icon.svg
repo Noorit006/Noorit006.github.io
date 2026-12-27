@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="1024" height="1024">
+  <!-- SplitNest app icon: a house split into two shares. Same shapes as the Android adaptive icon. -->
+  <rect width="108" height="108" fill="#0D9488"/>
+  <path fill="#FFFFFF" d="M52.4 31.2 L32.6 47.4 Q31 48.7 31 50.8 L31 75 Q31 78 34 78 L46 78 L46 66 Q46 62 50 62 L52.4 62 Z"/>
+  <path fill="#99F6E4" d="M55.6 31.2 L75.4 47.4 Q77 48.7 77 50.8 L77 75 Q77 78 74 78 L62 78 L62 66 Q62 62 58 62 L55.6 62 Z"/>
+</svg>

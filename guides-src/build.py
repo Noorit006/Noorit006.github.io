@@ -350,7 +350,7 @@ guide("split-bills-with-housemates", "How to split rent and bills fairly in a sh
 <li>How much notice to give before leaving, so the others don't suddenly pay for an empty room.</li></ul>
 <p>Put it in one message, ask everyone to reply "agreed", and pin it. It takes five minutes.</p>
 <h2>Paper, spreadsheet or app</h2>
-<p>A notebook on the fridge works for two people. A shared spreadsheet works if one person enjoys keeping it. With three or more people, an app saves work because everyone adds their own bills. We make a free one, <a href="/splitnest/">SplitNest</a>. It splits bills equally or by exact amounts, shows who owes whom, and counts a payment only when the person who received it confirms it.</p>
+<p>A notebook on the fridge works for two people. A shared spreadsheet works if one person enjoys keeping it. With three or more people, an app saves work because everyone adds their own bills. We make a free one, <a href="/splitnest/">SplitNest</a>. It splits each bill equally between the people who shared it, shows who owes whom, and counts a payment only when the person who received it confirms it.</p>
 """, "Home")
 
 CSS = """:root{--night:#12305c;--leaf:#1558d6;--ink:#0f1a2b;--mute:#53627a;--line:#dfe5ee}
