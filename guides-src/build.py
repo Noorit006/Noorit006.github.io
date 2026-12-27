@@ -1,7 +1,9 @@
 """Builds /guides/ for knoortools.com:  py guides-src/build.py
 Edit the text here, not in guides/*.html (those are overwritten). This folder is not served (.assetsignore).
-Each guide: slug, title, short card text, search description, date, body HTML."""
+Each guide: slug, title, short card text, search description, date, body HTML.
+Guides in other languages are in langs.py and go to guides/<language>/."""
 import html, json, pathlib, re
+from langs import UI, TR, DATE as TR_DATE
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "guides"
 SITE = "https://knoortools.com"
@@ -378,21 +380,38 @@ code{background:#f3f6fb;padding:1px 6px;border-radius:5px;font-size:.92em}
 .list a:hover b{text-decoration:underline}
 footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:14px}
 footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-footer a{color:var(--mute)}"""
+footer a{color:var(--mute)}
+.langs{color:var(--mute);font-size:15px;margin:24px 0 0}"""
 
 e = html.escape
 
-def shell(path, title, desc, main, ld, pic="guides"):
+EN = dict(name="English", font="", guides="Guides", apps="Our apps", about="About", contact="Contact", privacy="Privacy", terms="Terms", other="Other languages")
+
+def versions(slug):
+    """Every language this guide (or, with "", the list of guides) exists in: [(language, path)]."""
+    out = [("en", f"/guides/{slug}")]
+    return out + [(c, f"/guides/{c}/{slug}") for c in UI if not slug or any(t["lang"] == c and t["slug"] == slug for t in TR)]
+
+def lang_line(slug, lang):
+    links = [f'<a href="{p}" hreflang="{c}" lang="{c}">{e(UI[c]["name"] if c in UI else "English")}</a>' for c, p in versions(slug) if c != lang]
+    return f'\n<p class="langs">{e((UI.get(lang) or EN)["other"])}: {" · ".join(links)}</p>' if links else ""
+
+def shell(path, title, desc, main, ld, pic="guides", lang="en", slug=None):
     url = SITE + path
+    t = UI.get(lang) or EN
+    home = "/guides/" if lang == "en" else f"/guides/{lang}/"
+    vs = versions(slug) if slug is not None else []
+    alts = "".join(f'<link rel="alternate" hreflang="{c}" href="{SITE}{p}">\n' for c, p in vs + [("x-default", vs[0][1])]) if len(vs) > 1 else ""
+    css = CSS.replace("font-family:Manrope,", "font-family:Manrope," + t["font"])
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)} · K.Noor Tools</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
-<meta name="google-adsense-account" content="ca-pub-3460159052728066">
+{alts}<meta name="google-adsense-account" content="ca-pub-3460159052728066">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
@@ -403,47 +422,68 @@ def shell(path, title, desc, main, ld, pic="guides"):
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" type="image/svg+xml" href="/icon.svg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{json.dumps(ld)}</script>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=lang == "en")}</script>
 <style>
-{CSS}
+{css}
 </style>
 </head>
 <body>
-<nav><div class="in"><a class="b" href="/">K.Noor Tools</a><a class="sp" href="/guides/">Guides</a><a class="sp" href="/#apps">Our apps</a></div></nav>
+<nav><div class="in"><a class="b" href="/">K.Noor Tools</a><a class="sp" href="{home}">{t["guides"]}</a><a class="sp" href="/#apps">{t["apps"]}</a></div></nav>
 <main><div class="in">
 {main}
 </div></main>
-<footer><div class="in"><span><b>K.Noor Tools</b> · Riyadh</span><span><a href="/guides/">Guides</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span></div></footer>
+<footer><div class="in"><span><b>K.Noor Tools</b> · Riyadh</span><span><a href="{home}">{t["guides"]}</a> · <a href="/about">{t["about"]}</a> · <a href="/contact">{t["contact"]}</a> · <a href="/privacy">{t["privacy"]}</a> · <a href="/terms">{t["terms"]}</a></span></div></footer>
 </body>
 </html>
 """
 
-def items(gs):
+def items(gs, base="/guides/"):
     return '<ul class="list">' + "".join(
-        f'<li><a href="/guides/{g["slug"]}"><b>{e(g["title"])}</b><span>{e(g["card"])}</span></a></li>' for g in gs) + "</ul>"
+        f'<li><a href="{base}{g["slug"]}"><b>{e(g["title"])}</b><span>{e(g["card"])}</span></a></li>' for g in gs) + "</ul>"
 
 def write(name, text):
     (OUT / name).write_text(text, encoding="utf-8", newline="\n")
+
+def wrap_tables(body):
+    return re.sub(r"<table>.*?</table>", lambda m: f'<div class="tw">{m[0]}</div>', body, flags=re.S)
+
+def build_langs(org):
+    for c, t in UI.items():
+        base, gs = f"/guides/{c}/", [g for g in TR if g["lang"] == c]
+        (OUT / c).mkdir(exist_ok=True)
+        for g in gs:
+            path = base + g["slug"]
+            ld = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["desc"], "inLanguage": c,
+                  "datePublished": TR_DATE, "dateModified": TR_DATE, "author": org, "publisher": org, "mainEntityOfPage": SITE + path}
+            write(f'{c}/{g["slug"]}.html', shell(path, g["title"], g["desc"],
+                  f'<article><h1>{e(g["title"])}</h1>\n<p class="date">{e(t["by"])} · {t["date"]}</p>\n{wrap_tables(g["body"])}</article>\n'
+                  f'<div class="more"><h2>{e(t["more"])}</h2>{items([x for x in gs if x is not g], base)}</div>{lang_line(g["slug"], c)}',
+                  ld, f'{c}-{g["slug"]}', c, g["slug"]))
+        write(f"{c}/index.html", shell(base, t["index"], t["desc"],
+              f'<h1>{e(t["index"])}</h1>\n<p>{e(t["lead"])}</p>\n{items(gs, base)}\n'
+              f'<p><a href="{CONV}/{c}/">{e(t["tool"])}</a><br><a href="/guides/" hreflang="en">{e(t["english"])}</a></p>{lang_line("", c)}',
+              {"@context": "https://schema.org", "@type": "CollectionPage", "name": t["index"], "inLanguage": c, "url": SITE + base, "publisher": org}, "guides", c, ""))
 
 def build():
     OUT.mkdir(exist_ok=True)
     org = {"@type": "Organization", "name": "K.Noor Tools", "url": SITE + "/"}
     for g in G:
-        body = re.sub(r"<table>.*?</table>", lambda m: f'<div class="tw">{m[0]}</div>', g["body"], flags=re.S)
+        body = wrap_tables(g["body"])
         more = ([x for x in G if x["group"] == g["group"] and x is not g] + [x for x in G if x["group"] != g["group"]])[:3]
         path = f'/guides/{g["slug"]}'
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["desc"],
               "datePublished": DATE[0], "dateModified": DATE[0], "author": org, "publisher": org, "mainEntityOfPage": SITE + path}
         write(g["slug"] + ".html", shell(path, g["title"], g["desc"],
               f'<article><h1>{e(g["title"])}</h1>\n<p class="date">By K.Noor Tools · {DATE[1]}</p>\n{body}</article>\n'
-              f'<div class="more"><h2>More guides</h2>{items(more)}</div>', ld, g["slug"]))
+              f'<div class="more"><h2>More guides</h2>{items(more)}</div>{lang_line(g["slug"], "en")}', ld, g["slug"], slug=g["slug"]))
     groups = list(dict.fromkeys(g["group"] for g in G))
     main = ("<h1>Guides</h1>\n<p>Clear answers to everyday problems with video, documents, sound and shared bills. "
             "Something missing? <a href=\"/contact\">Tell us</a> what you are stuck on.</p>\n"
-            + "\n".join(f"<h2>{e(k)}</h2>{items([g for g in G if g['group'] == k])}" for k in groups))
+            + "\n".join(f"<h2>{e(k)}</h2>{items([g for g in G if g['group'] == k])}" for k in groups) + lang_line("", "en"))
     desc = "Practical guides from K.Noor Tools: video formats and sizes, scanning and printing from a phone, clean voice recordings and fair bill splitting."
     write("index.html", shell("/guides/", "Guides", desc, main,
-          {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Guides", "url": SITE + "/guides/", "publisher": org}))
+          {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Guides", "url": SITE + "/guides/", "publisher": org}, slug=""))
+    build_langs(org)
     for g in G:
         print(len(re.sub(r"<[^>]+>", " ", g["body"]).split()), "words ", g["slug"])
 
@@ -451,6 +491,7 @@ def build():
     sm = OUT.parent / "sitemap.xml"
     t = re.sub(r"  <url><loc>[^<]*/guides/[^<]*</loc>.*?</url>\n", "", sm.read_text(encoding="utf-8"))
     rows = "".join(f"  <url><loc>{SITE}/guides/{s}</loc><lastmod>{DATE[0]}</lastmod></url>\n" for s in [""] + [g["slug"] for g in G])
+    rows += "".join(f"  <url><loc>{SITE}/guides/{s}</loc><lastmod>{TR_DATE}</lastmod></url>\n" for c in UI for s in [f"{c}/"] + [f'{c}/{g["slug"]}' for g in TR if g["lang"] == c])
     sm.write_text(t.replace("</urlset>", rows + "</urlset>"), encoding="utf-8", newline="\n")
 
 if __name__ == "__main__":

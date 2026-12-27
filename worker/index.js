@@ -161,6 +161,9 @@ async function catalog(env, url) {
   for (const m of sitemap.matchAll(/<loc>https?:\/\/[^/<]+(\/[^<]*)<\/loc>/g)) {
     const path = m[1];
     if (path === '/' || path.startsWith('/admin')) continue;
+    // Guides in other languages: name them from the address, so the dashboard does not open one more page for each.
+    const tr = path.match(/^\/guides\/([a-z]{2})\/([a-z0-9-]*)$/);
+    if (tr) { pages.push({ path, name: `Guide (${tr[1]}): ${tr[2] || 'list'}` }); continue; }
     const page = await env.ASSETS.fetch(new Request(new URL(path, url), { method: 'GET', redirect: 'follow' }));
     const title = page.ok ? (((await page.text()).match(/<title>([^<]*)<\/title>/) || [, ''])[1]) : '';
     pages.push({ path, name: decode(title) || path });

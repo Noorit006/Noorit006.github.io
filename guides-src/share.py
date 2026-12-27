@@ -1,6 +1,7 @@
 """Draws the 1200 x 630 pictures that WhatsApp, Facebook and others show for a link:  py guides-src/share.py
-Writes assets/share/*.jpg with headless Edge (Windows). Run it again after adding a guide or changing a title."""
-import concurrent.futures, html, pathlib, subprocess, tempfile
+Writes assets/share/*.jpg with headless Edge (Windows). Run it again after adding a guide or changing a title.
+Add words to draw only the names that contain one of them:  py guides-src/share.py ja- hi-"""
+import concurrent.futures, html, pathlib, subprocess, sys, tempfile, unicodedata
 import build
 
 ROOT = build.OUT.parent
@@ -9,10 +10,11 @@ EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 uri = lambda p: (ROOT / p).as_uri()
 APPS = ["assets/home/icon-converter.svg", "shahvoice/icon.svg", "noorscan/icon.svg", "noorprint/icon.svg", "assets/home/icon-splitnest.webp", "assets/home/icon-salon.svg"]
 
-def page(kicker, title, sub="", side=""):
-    size = 84 if len(title) < 30 else 70 if len(title) < 48 else 60
+def page(kicker, title, sub="", side="", font=""):
+    n = sum(2 if unicodedata.east_asian_width(c) in "WF" else 0 if unicodedata.category(c) == "Mn" else 1 for c in title)
+    size = 84 if n < 30 else 70 if n < 48 else 60
     return f"""<!DOCTYPE html><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&display=block" rel="stylesheet">
-<style>*{{box-sizing:border-box;margin:0}}body{{width:1200px;height:630px;overflow:hidden;background:linear-gradient(#12305c,#0b1f3f);color:#fff;font-family:Manrope,"Segoe UI",sans-serif;display:flex;align-items:center;gap:56px;padding:64px 72px 104px}}
+<style>*{{box-sizing:border-box;margin:0}}body{{width:1200px;height:630px;overflow:hidden;background:linear-gradient(#12305c,#0b1f3f);color:#fff;font-family:Manrope,{font}"Segoe UI",sans-serif;display:flex;align-items:center;gap:56px;padding:64px 72px 104px}}
 .t{{flex:1}}.k{{font-size:28px;font-weight:700;color:#ffc533;margin-bottom:18px}}h1{{font-size:{size}px;line-height:1.12;letter-spacing:-.03em;text-wrap:balance}}p{{font-size:32px;line-height:1.4;color:#c6d4ea;margin-top:24px}}
 .b{{position:absolute;left:72px;bottom:46px;display:flex;align-items:center;gap:16px;font-size:28px;font-weight:700}}.b img{{width:48px;height:48px;border-radius:10px}}.u{{position:absolute;right:72px;bottom:52px;font-size:26px;color:#c6d4ea}}
 .g{{display:grid;grid-template-columns:repeat(2,132px);gap:22px}}.g img{{width:132px;height:132px;border-radius:30px;box-shadow:0 0 0 1px #ffffff24}}
@@ -28,6 +30,7 @@ PICS = {
     "noorscan": page("NoorScan", "Scan papers into clean PDFs", "Your scans stay on your phone", phone("assets/home/noorscan.webp")),
     "guides": page("Free guides", "Clear answers to everyday problems", "Video, documents, sound and shared bills"),
     **{g["slug"]: page("Free guide", g["title"], g["card"]) for g in build.G},
+    **{f'{g["lang"]}-{g["slug"]}': page(build.UI[g["lang"]]["free"], g["title"], g["card"], font=build.UI[g["lang"]]["font"]) for g in build.TR},
 }
 
 def shoot(tmp, name):
@@ -37,6 +40,8 @@ def shoot(tmp, name):
                     "--virtual-time-budget=6000", f"--screenshot={tmp / (name + '.png')}", src.as_uri()], check=True, capture_output=True, timeout=60)
 
 if __name__ == "__main__":
+    if sys.argv[1:]:
+        PICS = {n: p for n, p in PICS.items() if any(w in n for w in sys.argv[1:])}
     OUT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
         tmp = pathlib.Path(t)
