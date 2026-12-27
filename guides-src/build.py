@@ -169,6 +169,7 @@ guide("scan-documents-with-phone", "How to scan documents with your phone so the
 <ol><li>All four corners are visible.</li><li>Zoom in on the smallest text, usually at the bottom. Can you read it?</li><li>Numbers such as passport and account numbers are clear, with no glare on them.</li><li>Pages are in the right order and the right way up.</li><li>The file name says what it is: <code>passport-ahmed-khan.pdf</code>, not <code>IMG_4821.pdf</code>.</li></ol>
 <h2>Keep private papers private</h2>
 <p>A scan of a passport is enough for someone to misuse your name. Some free scanning apps copy your pages to their own servers, so check the privacy page before scanning an ID. When you send an ID copy for one purpose, write that purpose and the date across a blank part of the copy, if the office accepts it. Delete old ID scans from chats when they are no longer needed.</p>
+<p>We are testing our own scanner, <a href="/noorscan/">NoorScan</a>. It puts both sides of an ID card on one page and keeps your scans on the phone. It is not out yet.</p>
 """, "Documents")
 
 guide("make-pdf-smaller-for-upload", "How to make a PDF small enough for an online form",
@@ -241,6 +242,8 @@ guide("print-from-android-to-network-printer", "How to print from an Android pho
 <tr><td>Colour comes out grey</td><td>Check the colour setting in the preview. Some offices also block colour for some users.</td></tr></table>
 <h2>Print Word and Excel files as PDF</h2>
 <p>An Office file can look different on a phone, because the phone may not have the same fonts. Export it as a PDF first and check it. A PDF keeps every line where it was. In Excel, set the print area and choose "fit to one page wide" before you export, or one table may spread over twelve sheets.</p>
+<h2>One app for every brand</h2>
+<p>If you use printers of different makes, a separate app for each one gets tiring. We are testing <a href="/noorprint/">NoorPrint</a>, an Android app that prints to network printers of any brand that accept a standard way of printing. It is not out yet, so try the steps above first.</p>
 <h2>A note on privacy</h2>
 <p>Paper in the tray can be read by anyone who walks past. For payslips and ID copies, stand at the printer before you tap Print, or use the printer's private or PIN printing if it has it.</p>
 """, "Documents")
@@ -379,7 +382,7 @@ footer a{color:var(--mute)}"""
 
 e = html.escape
 
-def shell(path, title, desc, main, ld):
+def shell(path, title, desc, main, ld, pic="guides"):
     url = SITE + path
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -393,6 +396,9 @@ def shell(path, title, desc, main, ld):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/assets/share/{pic}.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#12305c">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" type="image/svg+xml" href="/icon.svg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -430,7 +436,7 @@ def build():
               "datePublished": DATE[0], "dateModified": DATE[0], "author": org, "publisher": org, "mainEntityOfPage": SITE + path}
         write(g["slug"] + ".html", shell(path, g["title"], g["desc"],
               f'<article><h1>{e(g["title"])}</h1>\n<p class="date">By K.Noor Tools · {DATE[1]}</p>\n{body}</article>\n'
-              f'<div class="more"><h2>More guides</h2>{items(more)}</div>', ld))
+              f'<div class="more"><h2>More guides</h2>{items(more)}</div>', ld, g["slug"]))
     groups = list(dict.fromkeys(g["group"] for g in G))
     main = ("<h1>Guides</h1>\n<p>Clear answers to everyday problems with video, documents, sound and shared bills. "
             "Something missing? <a href=\"/contact\">Tell us</a> what you are stuck on.</p>\n"

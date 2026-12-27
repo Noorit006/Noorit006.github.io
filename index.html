@@ -3,13 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>K.Noor Tools</title>
-<meta name="description" content="K.Noor Tools makes simple apps: the free K.Noor Converter and SplitNest, the NoorScan document scanner, NoorPrint for printing from the phone, and ShahVoice audio editor for Windows, and the K.Noor Salon booking app for barbershops.">
+<title>Video Converter, Audio Editor &amp; Simple Apps · K.Noor Tools</title>
+<meta name="description" content="Simple apps from K.Noor Tools: a free video converter, the ShahVoice audio editor, SplitNest for shared bills, phone scanning and printing, and salon booking.">
 <link rel="canonical" href="https://knoortools.com/">
 <meta name="google-adsense-account" content="ca-pub-3460159052728066">
-<meta property="og:title" content="K.Noor Tools">
+<meta property="og:type" content="website">
+<meta property="og:title" content="K.Noor Tools: software that keeps everyday work simple">
+<meta property="og:description" content="Simple apps from K.Noor Tools: a free video converter, the ShahVoice audio editor, SplitNest for shared bills, phone scanning and printing, and salon booking.">
+<meta property="og:image" content="https://knoortools.com/assets/share/home.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://knoortools.com/">
 <meta name="theme-color" content="#12305c">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://knoortools.com/#org", "name": "K.Noor Tools", "url": "https://knoortools.com/", "logo": "https://knoortools.com/apple-touch-icon.png"}, {"@type": "WebSite", "name": "K.Noor Tools", "url": "https://knoortools.com/", "publisher": {"@id": "https://knoortools.com/#org"}}]}</script>
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" type="image/svg+xml" href="/icon.svg?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,7 +36,7 @@ h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.025em;line-height:1.15;font-weight
 [dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{letter-spacing:0;line-height:1.35}
 a{color:inherit}img{display:block;max-width:100%}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #6ea0ff;outline-offset:3px}
-.in{width:100%;max-width:1280px;margin:0 auto;padding-inline:max(16px,3vw)}
+.in{width:100%;max-width:1280px;margin:0 auto;padding-inline:var(--pad)}
 .band{padding-block:clamp(48px,6vw,88px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 24px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid transparent;transition:background .15s,border-color .15s}
 .btn.blue{background:var(--blue);color:#fff}.btn.blue:hover{background:#0f46ae}
@@ -52,7 +58,7 @@ nav .l{display:flex;gap:28px;margin-inline-start:auto;font-size:15px}nav .l a{te
 h1{font-size:clamp(32px,3.7vw,50px);line-height:1.08;letter-spacing:-.035em;max-width:11.5em;text-wrap:balance}
 .head p{max-width:380px;color:var(--pale)}
 /* slides: one app at a time, a new one every 3 seconds (script at the end) */
-.dev{position:relative;height:430px;direction:ltr;overflow:hidden;margin-inline:calc(-1*max(16px,3vw));padding-inline:max(16px,3vw)}
+.dev{position:relative;height:430px;direction:ltr;overflow:hidden;margin-inline:calc(-1*var(--pad));padding-inline:var(--pad)}
 .slide{position:absolute;inset:0;padding-inline:inherit;display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:56px;transform:translateX(100%);visibility:hidden;transition:transform .7s cubic-bezier(.3,.7,.2,1),visibility 0s .7s}
 .slide.on{transform:none;visibility:visible;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
 .slide.past{transform:translateX(-100%)}
@@ -64,7 +70,7 @@ h1{font-size:clamp(32px,3.7vw,50px);line-height:1.08;letter-spacing:-.035em;max-
 .win{width:min(100%,790px);flex:none;border-radius:12px;overflow:hidden;background:#0b0b0f;box-shadow:0 24px 50px -18px #0009}
 .phone{width:236px;flex:none;border:8px solid #14141a;border-radius:36px;overflow:hidden;background:#14141a;box-shadow:0 24px 50px -18px #0009}.phone img{border-radius:28px 28px 0 0}
 .phone+.phone{margin-top:44px}
-.ctl{position:absolute;z-index:2;left:max(16px,3vw);bottom:104px;display:flex;align-items:center;gap:2px}
+.ctl{position:absolute;z-index:2;left:var(--pad);bottom:104px;display:flex;align-items:center;gap:2px}
 .ctl[hidden]{display:none}
 .ctl button{background:none;border:0;padding:12px 4px;cursor:pointer;color:#fff}
 .ctl .dot::before{content:"";display:block;width:10px;height:6px;border-radius:9px;background:#ffffff59;transition:width .3s}.ctl .dot:hover::before{background:#ffffff9c}
@@ -75,11 +81,12 @@ h1{font-size:clamp(32px,3.7vw,50px);line-height:1.08;letter-spacing:-.035em;max-
 .ctl .pp{padding:8px 10px;margin-left:4px}.ctl svg{display:block;width:16px;height:16px;fill:currentColor}
 .ctl .pp .play,.dev.stop .pp .pause{display:none}.dev.stop .pp .play{display:block}
 /* floating WhatsApp button */
-.wafab{position:fixed;z-index:20;right:max(20px,calc((100vw/var(--z1) - 1280px)/2 - 60px));bottom:20px;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 10px 26px -6px #0b1f3f80;animation:wafloat 3s ease-in-out infinite;transition:background .15s}
+.wafab{position:fixed;z-index:20;right:max(8px,calc((100vw/var(--z1) - 1280px)/2 - 130px));bottom:8px;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 10px 26px -6px #0b1f3f80;animation:wafloat 3s ease-in-out infinite;transition:background .15s,opacity .2s,visibility .2s}
 .wafab:hover{background:#1ebe5a}.wafab:hover,.wafab:focus-visible{animation-play-state:paused}.wafab svg{width:34px;height:34px;fill:currentColor}
 @keyframes wafloat{50%{transform:translateY(-16px)}}
-@media(min-width:1440px){.wafab{bottom:23vh}}
-@media(max-width:760px){.wafab{right:16px;bottom:16px;width:54px;height:54px}.wafab svg{width:30px;height:30px}}
+@media(min-width:1440px){.wafab{bottom:9vh}}
+@media(max-width:760px){.wafab{right:8px;bottom:8px;width:54px;height:54px}.wafab svg{width:30px;height:30px}}
+@media(max-width:999px){.wafab.away{visibility:hidden;opacity:0}}
 /* app cards */
 #apps{position:relative;margin-top:-76px}
 .cards{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 50px -24px #0b1f3f66;overflow:hidden;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
@@ -132,12 +139,14 @@ footer{border-top:1px solid var(--line);padding-block:26px;color:var(--mute);fon
 @media(max-width:520px){.guides{grid-template-columns:1fr}.cta .btn{width:100%}}
 /* the first screen fits the window: --z is the page size (script at the top), --h the window height at that size,
    --vis the room for the app picture, so that the app cards below it are on screen too */
-body{--z1:var(--z,1);zoom:var(--z1);--h:calc(100vh/var(--z1))}
+body{--z1:var(--z,1);--pad:max(16px,3vw);zoom:var(--z1);--h:calc(100vh/var(--z1))}
 @media(min-width:761px){.stage{--vis:max(290px,min(480px,var(--h) - 446px,40vw/var(--z1)))}
 nav{height:clamp(52px,calc(var(--h)*.09),68px)}.head{padding-block:clamp(8px,calc(var(--h)*.026),26px) clamp(14px,calc(var(--h)*.034),34px)}h1{font-size:min(clamp(32px,calc(3.7vw/var(--z1)),50px),max(30px,calc(var(--h)*.068)))}
 .dev{height:calc(var(--vis) + 76px)}.about{padding-top:clamp(4px,calc((var(--vis) - 290px)/2),34px)}.about h2{margin-top:14px}.about .btn{margin-top:10px}.ctl{bottom:84px}
 .win{width:min(100%,calc((var(--vis) - 26px)*1.58))}.phone{width:calc((var(--vis) - 42px)/1.722 + 16px)}.phone img{border-radius:28px}.phone+.phone{margin-top:0}}
 @media(max-width:760px){.phone{width:138px}.phone img{border-radius:20px}.phone+.phone{margin-top:0}}
+/* room at the sides for the WhatsApp button, so that it never lies on the cards */
+@media(min-width:1000px){body{--pad:max(3vw,calc(82px - max(0px,(100vw/var(--z1) - 1280px)/2)))}.cards{grid-template-columns:repeat(auto-fit,minmax(178px,1fr))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -233,9 +242,13 @@ nav{height:clamp(52px,calc(var(--h)*.09),68px)}.head{padding-block:clamp(8px,cal
 <section class="band" id="faq" data-adm="sec-faq" data-adm-name="Section: Questions (FAQ)"><div class="in faq">
   <div class="sec-h" style="margin:0"><h2 data-t="fh">Questions</h2><p data-t="fp">Still unsure? Message us on WhatsApp.</p></div>
   <div>
-    <details open><summary data-t="q1">Does it really work without internet?</summary><p data-t="r1">Yes. K.Noor Salon runs on your device and saves data there. Internet is only for downloading and updates.</p></details>
-    <details><summary data-t="q2">What do I need to run it?</summary><p data-t="r2">Any Windows PC, laptop or tablet with a modern browser. Android tablets work too.</p></details>
-    <details><summary data-t="q3">Can I try it first?</summary><p data-t="r3">Yes. Message us and we'll show you a live demo with your salon's name.</p></details>
+    <details open><summary data-t="q1">Which apps are free?</summary><p data-t="r1">K.Noor Converter and SplitNest are free. ShahVoice has a free version, and every new user gets a 7-day Pro trial. K.Noor Salon is paid once.</p></details>
+    <details><summary data-t="q2">Are my files uploaded anywhere?</summary><p data-t="r2">Not to convert a video, edit audio or print. That work happens on your own device. SplitNest keeps the shared bills on our server, so that everyone in the house sees the same list.</p></details>
+    <details><summary data-t="q3">What do I need to run them?</summary><p data-t="r3">The converter opens in any modern browser, on a phone or a computer. ShahVoice needs Windows 10 or 11. SplitNest is for Android. K.Noor Salon runs on a Windows PC or laptop, or on a tablet.</p></details>
+    <details><summary data-t="q4">When can I get NoorScan and NoorPrint?</summary><p data-t="r4">Both are being tested on Android phones now. Send us a WhatsApp message and we will tell you when they are out.</p></details>
+    <details><summary data-t="q5">Can I get my money back for ShahVoice?</summary><p data-t="r5">Yes, within 14 days of buying it.</p></details>
+    <details><summary data-t="q6">Does K.Noor Salon work without internet?</summary><p data-t="r6">Yes. It runs on your device and saves data there. Internet is only for downloading and updates.</p></details>
+    <details><summary data-t="q7">Can I try K.Noor Salon first?</summary><p data-t="r7">Yes. Message us and we'll show you a live demo with your salon's name.</p></details>
   </div>
 </div></section>
 
@@ -271,9 +284,13 @@ nav{height:clamp(52px,calc(var(--h)*.09),68px)}.head{padding-block:clamp(8px,cal
     a5:"تقرير يومي", b5:"الحجوزات والدخل لليوم ولكل حلاق.",
     a6:"نسخ احتياطي بضغطة", b6:"بياناتك معك. لا شيء على خوادمنا.",
     fh:"الأسئلة الشائعة", fp:"لست متأكدًا؟ راسلنا على واتساب.",
-    q1:"هل يعمل فعلًا بدون إنترنت؟", r1:"نعم. K.Noor Salon يعمل على جهازك ويحفظ البيانات عليه. الإنترنت فقط للتنزيل والتحديثات.",
-    q2:"ماذا أحتاج لتشغيله؟", r2:"أي كمبيوتر أو لابتوب أو تابلت ويندوز بمتصفح حديث. تابلت أندرويد يعمل أيضًا.",
-    q3:"هل أستطيع تجربته أولًا؟", r3:"نعم. راسلنا وسنعرض لك نسخة تجريبية باسم صالونك.",
+    q1:"ما التطبيقات المجانية؟", r1:"K.Noor Converter وSplitNest مجانيان. ShahVoice له نسخة مجانية، وكل مستخدم جديد يحصل على تجربة Pro لمدة 7 أيام. K.Noor Salon يُدفع ثمنه مرة واحدة.",
+    q2:"هل تُرفع ملفاتي إلى أي مكان؟", r2:"لا، ليس لتحويل الفيديو أو تعديل الصوت أو الطباعة. هذا العمل يتم على جهازك. يحفظ SplitNest الفواتير المشتركة على خادمنا حتى يرى كل من في البيت القائمة نفسها.",
+    q3:"ماذا أحتاج لتشغيلها؟", r3:"يعمل المحوّل في أي متصفح حديث على الهاتف أو الكمبيوتر. يحتاج ShahVoice إلى ويندوز 10 أو 11. تطبيق SplitNest لأجهزة أندرويد. يعمل K.Noor Salon على كمبيوتر أو لابتوب ويندوز أو على تابلت.",
+    q4:"متى يتوفر NoorScan وNoorPrint؟", r4:"نختبرهما الآن على هواتف أندرويد. أرسل لنا رسالة على واتساب وسنخبرك عند صدورهما.",
+    q5:"هل يمكنني استرداد ثمن ShahVoice؟", r5:"نعم، خلال 14 يومًا من الشراء.",
+    q6:"هل يعمل K.Noor Salon بدون إنترنت؟", r6:"نعم. يعمل على جهازك ويحفظ البيانات عليه. الإنترنت فقط للتنزيل والتحديثات.",
+    q7:"هل أستطيع تجربة K.Noor Salon أولًا؟", r7:"نعم. راسلنا وسنعرض لك نسخة تجريبية باسم صالونك.",
     ch:"تريد K.Noor Salon في محلك؟", cp:"أرسل رسالة. نرد بالعربية أو الإنجليزية أو الأردو.", wa:"تواصل عبر واتساب",
     tm:"شهري", ty:"سنوي", tl:"مدى الحياة", ph:"أسعار ShahVoice", pp:"ابدأ مجانًا. كل مستخدم جديد يحصل على تجربة Pro لمدة 7 أيام بدون بطاقة.", p1:"مجاني", w1:"للتجربة والتعديل الخفيف", u1:"للأبد", p1a:"قص وتقليم وتلاشي وضبط الصوت", p1b:"مسارات موسيقى ونسخ ولصق وتسجيل", p1c:"إزالة الضوضاء", p1d:"التعديل بالنص: 30 دقيقة شهريًا", p1e:"صوت الاستوديو: 3 ملفات شهريًا", p1f:"المعالجة الجماعية: 5 ملفات في المرة", bf:"تنزيل مجاني", p2:"Pro شهري", w2:"لصنّاع المحتوى المنتظمين", u2:"/ شهر", v1:"تعديل بالنص بلا حدود", v2:"مؤثرات الاستوديو والماكرو", v3:"صوت الاستوديو بلا حدود", v4:"معالجة جماعية بلا حدود مع وصفات محفوظة", v5:"ترجمات نصية (SRT وVTT)", v6:"فصل الصوت عن الموسيقى", bm:"اشترِ الشهري", save:"وفّر 36%", p3:"Pro سنوي", w3:"أفضل قيمة للمحررين", u3:"/ سنة", by:"اشترِ السنوي", lo:"عرض الإطلاق", p4:"مدى الحياة", w4:"ادفع مرة واحدة", u4:"دفعة واحدة", p4a:"كل ما في Pro", p4b:"يستمر في العمل للأبد", p4c:"سنة من الميزات ونماذج الذكاء الاصطناعي الجديدة", p4d:"للاستخدام على جهازين", p4e:"متاح فقط خلال عرض الإطلاق", bl:"اشترِ مدى الحياة", pn:"ويندوز 10 و11. الأسعار بالدولار الأمريكي، وقد تُضاف الضريبة عند الدفع حسب بلدك.", pr:"استرداد خلال 14 يومًا", pm:"كل تفاصيل الخطط",
   };
@@ -319,6 +336,13 @@ nav{height:clamp(52px,calc(var(--h)*.09),68px)}.head{padding-block:clamp(8px,cal
     bar.onclick = e => { const b = e.target.closest("button"); if (b) show(b.dataset.k); };
     show("yearly");
   }
+}
+{ // on phones and tablets the WhatsApp button steps aside while it would cover the app cards
+  const b = document.querySelector(".wafab"), cards = document.querySelector(".cards");
+  let due = 0;
+  const check = () => { due = 0; const r = cards.getBoundingClientRect(); b.classList.toggle("away", r.top < innerHeight - 8 && r.bottom > innerHeight - 90); };
+  const ask = () => { due ||= requestAnimationFrame(check); };
+  if (b && cards) { check(); addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); }
 }
 { // slides: the white bar in the active dot fills in 3s, then the next app comes in.
   // Waits while the mouse or keyboard focus is on a slide; no moving by itself with "reduce motion".
