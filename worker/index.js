@@ -36,6 +36,10 @@ export default {
       const to = 'https://knoortools.com/shahvoice' + (known.includes(path) ? path : '/') + url.search;
       return new Response(null, { status: 301, headers: { location: to, 'cache-control': 'public, max-age=3600' } });
     }
+    // One address for the whole site, so search engines do not see every page twice.
+    if (host === 'www.knoortools.com' && (req.method === 'GET' || req.method === 'HEAD')) {
+      return new Response(null, { status: 301, headers: { location: 'https://knoortools.com' + url.pathname + url.search, 'cache-control': 'public, max-age=3600' } });
+    }
     if (url.pathname.startsWith('/api/admin/')) return admin(req, env, url);
     if (req.method !== 'GET' && req.method !== 'HEAD') return env.ASSETS.fetch(req);
     if (url.pathname.startsWith('/admin')) return env.ASSETS.fetch(req);
