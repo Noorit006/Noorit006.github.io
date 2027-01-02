@@ -106,6 +106,7 @@ section{padding:80px 0}
 .pc .buy{margin-top:auto;justify-content:center;padding:12px 18px}
 .pc.hi .buy{background:var(--gold);color:#0f1115}.pc.hi .buy:hover{background:#f8c76d}
 .dlnote{color:var(--mute);font-size:13px;margin:12px 0 0}.dlnote b{color:var(--text);font-weight:500}
+.wg code{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 10px;margin:2px 4px;color:var(--text);font:13px Consolas,ui-monospace,monospace;user-select:all}.wg button{background:none;border:1px solid #3a4150;border-radius:8px;color:var(--teal);font:inherit;padding:4px 12px;cursor:pointer}.wg button:hover{border-color:var(--teal)}
 .pnote{color:var(--mute);font-size:14px;margin-top:18px}
 
 .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -146,6 +147,7 @@ footer a{color:var(--mute)}
   </div>
   <p class="dlnote">Free · Windows 10 and 11 (64-bit) · 7-day Pro trial, no card needed · <a href="https://wa.me/966510361730?text=Hello%2C%20please%20tell%20me%20when%20ShahVoice%20for%20Mac%20is%20ready">Tell me when the Mac version is ready</a></p>
   <p class="dlnote">If Windows says <b>“Windows protected your PC”</b>, click <b>More info</b>, then <b>Run anyway</b>. This shows for new apps from small makers. The <a href="https://apps.microsoft.com/detail/9NWR6T7KXCZ3" style="color:inherit">Microsoft Store</a> version installs without this message.</p>
+  <p class="dlnote wg">Prefer the terminal? <code id="wg">winget install KNoorTools.ShahVoice</code> <button type="button" id="wgc">Copy</button></p>
   <p class="note">English, Urdu, Hindi, Arabic and many more languages · Your audio never leaves your computer</p>
 
   <div class="shot" role="img" aria-label="ShahVoice editor: a transcript where the filler word umm and a repeated word are crossed out, a waveform below it, and an AI clean up panel on the right with noise removal at 70 percent.">
@@ -284,6 +286,10 @@ footer a{color:var(--mute)}
   out += '<rect x="' + (38 * w) + '" y="0" width="2" height="70" fill="#E8EAED"/>';
   svg.innerHTML = out;
 })();
+document.getElementById("wgc").onclick=function(){var b=this,c=document.getElementById("wg");
+  function pick(){var r=document.createRange();r.selectNodeContents(c);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+  if(!navigator.clipboard)return pick();
+  navigator.clipboard.writeText(c.textContent).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},2000)},pick)};
 </script>
 </body>
 </html>
